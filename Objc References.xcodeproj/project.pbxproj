@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		48388A20287FA9C500B2DD3B /* StringConcat.m in Sources */ = {isa = PBXBuildFile; fileRef = 48388A1F287FA9C500B2DD3B /* StringConcat.m */; };
 		48DD230D28597AF8002085E1 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 48DD230C28597AF8002085E1 /* AppDelegate.m */; };
 		48DD231028597AF8002085E1 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 48DD230F28597AF8002085E1 /* SceneDelegate.m */; };
 		48DD231628597AF8002085E1 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 48DD231428597AF8002085E1 /* Main.storyboard */; };
@@ -17,6 +18,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		48388A1E287FA9C500B2DD3B /* StringConcat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StringConcat.h; sourceTree = "<group>"; };
+		48388A1F287FA9C500B2DD3B /* StringConcat.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StringConcat.m; sourceTree = "<group>"; };
 		48DD230828597AF8002085E1 /* Objc References.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Objc References.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		48DD230B28597AF8002085E1 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		48DD230C28597AF8002085E1 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
@@ -42,6 +45,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		48388A21287FA9CC00B2DD3B /* String Concat */ = {
+			isa = PBXGroup;
+			children = (
+				48388A1E287FA9C500B2DD3B /* StringConcat.h */,
+				48388A1F287FA9C500B2DD3B /* StringConcat.m */,
+			);
+			path = "String Concat";
+			sourceTree = "<group>";
+		};
 		48DD22FF28597AF8002085E1 = {
 			isa = PBXGroup;
 			children = (
@@ -87,6 +99,7 @@
 			isa = PBXGroup;
 			children = (
 				48DD232928597B5D002085E1 /* Dispatch Groups */,
+				48388A21287FA9CC00B2DD3B /* String Concat */,
 			);
 			path = Frontends;
 			sourceTree = "<group>";
@@ -170,6 +183,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				48388A20287FA9C500B2DD3B /* StringConcat.m in Sources */,
 				48DD230D28597AF8002085E1 /* AppDelegate.m in Sources */,
 				48DD232828597B5B002085E1 /* TestDispatch.m in Sources */,
 				48DD231E28597AF8002085E1 /* main.m in Sources */,
