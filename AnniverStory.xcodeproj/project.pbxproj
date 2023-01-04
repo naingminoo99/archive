@@ -58,9 +58,10 @@
 		76799F7C2965BB8600E2923C /* AnniverStory */ = {
 			isa = PBXGroup;
 			children = (
-				76799F7D2965BB8600E2923C /* AppDelegate.swift */,
-				76799F7F2965BB8600E2923C /* SceneDelegate.swift */,
-				76799F812965BB8600E2923C /* ViewController.swift */,
+				76799F962965BCF000E2923C /* Models */,
+				76799F952965BCE500E2923C /* Controllers */,
+				76799F942965BCD000E2923C /* Views */,
+				76799F972965BCFB00E2923C /* Shared */,
 				76799F832965BB8600E2923C /* Main.storyboard */,
 				76799F892965BB8700E2923C /* Assets.xcassets */,
 				76799F8B2965BB8700E2923C /* LaunchScreen.storyboard */,
@@ -68,6 +69,37 @@
 				76799F862965BB8600E2923C /* AnniverStory.xcdatamodeld */,
 			);
 			path = AnniverStory;
+			sourceTree = "<group>";
+		};
+		76799F942965BCD000E2923C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		76799F952965BCE500E2923C /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				76799F812965BB8600E2923C /* ViewController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		76799F962965BCF000E2923C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		76799F972965BCFB00E2923C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				76799F7D2965BB8600E2923C /* AppDelegate.swift */,
+				76799F7F2965BB8600E2923C /* SceneDelegate.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
