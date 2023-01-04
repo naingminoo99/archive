@@ -14,6 +14,7 @@
 		76799F882965BB8600E2923C /* AnniverStory.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 76799F862965BB8600E2923C /* AnniverStory.xcdatamodeld */; };
 		76799F8A2965BB8700E2923C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 76799F892965BB8700E2923C /* Assets.xcassets */; };
 		76799F8D2965BB8700E2923C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 76799F8B2965BB8700E2923C /* LaunchScreen.storyboard */; };
+		76799F992965C8C700E2923C /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 76799F982965C8C700E2923C /* README.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		76799F892965BB8700E2923C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		76799F8C2965BB8700E2923C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		76799F8E2965BB8700E2923C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		76799F982965C8C700E2923C /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +69,7 @@
 				76799F8B2965BB8700E2923C /* LaunchScreen.storyboard */,
 				76799F8E2965BB8700E2923C /* Info.plist */,
 				76799F862965BB8600E2923C /* AnniverStory.xcdatamodeld */,
+				76799F982965C8C700E2923C /* README.md */,
 			);
 			path = AnniverStory;
 			sourceTree = "<group>";
@@ -162,6 +165,7 @@
 			files = (
 				76799F8D2965BB8700E2923C /* LaunchScreen.storyboard in Resources */,
 				76799F8A2965BB8700E2923C /* Assets.xcassets in Resources */,
+				76799F992965C8C700E2923C /* README.md in Resources */,
 				76799F852965BB8600E2923C /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
