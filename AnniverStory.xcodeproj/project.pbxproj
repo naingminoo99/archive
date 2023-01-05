@@ -15,6 +15,7 @@
 		76799F8A2965BB8700E2923C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 76799F892965BB8700E2923C /* Assets.xcassets */; };
 		76799F8D2965BB8700E2923C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 76799F8B2965BB8700E2923C /* LaunchScreen.storyboard */; };
 		76799F992965C8C700E2923C /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 76799F982965C8C700E2923C /* README.md */; };
+		76DCA1772966FFE000271775 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DCA1762966FFE000271775 /* HomeViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 		76799F8C2965BB8700E2923C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		76799F8E2965BB8700E2923C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		76799F982965C8C700E2923C /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = SOURCE_ROOT; };
+		76DCA1762966FFE000271775 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				76799F812965BB8600E2923C /* ViewController.swift */,
+				76DCA1762966FFE000271775 /* HomeViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -177,6 +180,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				76DCA1772966FFE000271775 /* HomeViewController.swift in Sources */,
 				76799F822965BB8600E2923C /* ViewController.swift in Sources */,
 				76799F882965BB8600E2923C /* AnniverStory.xcdatamodeld in Sources */,
 				76799F7E2965BB8600E2923C /* AppDelegate.swift in Sources */,

@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -41,21 +42,125 @@
             </objects>
             <point key="canvasLocation" x="1088" y="1337"/>
         </scene>
-        <!--Home-->
+        <!--It's Been-->
         <scene sceneID="Wgv-Eb-9rL">
             <objects>
-                <viewController id="4wP-r4-wC0" sceneMemberID="viewController">
+                <viewController id="4wP-r4-wC0" customClass="HomeViewController" customModule="AnniverStory" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ebh-g1-5BQ">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="9F2-wW-uvP" userLabel="Wrap">
+                                <rect key="frame" x="0.0" y="155" width="393" height="614"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="ejg-oB-rhs" userLabel="Image stack">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="191.66666666666666"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person1" translatesAutoresizingMaskIntoConstraints="NO" id="sx9-NA-VkS" userLabel="Person 1">
+                                                <rect key="frame" x="10" y="10" width="171.66666666666666" height="171.66666666666666"/>
+                                            </imageView>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person2" translatesAutoresizingMaskIntoConstraints="NO" id="tEF-Jr-wAX" userLabel="Person 2">
+                                                <rect key="frame" x="211.66666666666663" y="10" width="171.33333333333337" height="171.66666666666666"/>
+                                            </imageView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="tEF-Jr-wAX" firstAttribute="height" secondItem="sx9-NA-VkS" secondAttribute="width" id="Rzn-CD-RhS"/>
+                                        </constraints>
+                                        <directionalEdgeInsets key="directionalLayoutMargins" top="10" leading="10" bottom="10" trailing="10"/>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="tp9-Ur-F4g" userLabel="Name Stack">
+                                        <rect key="frame" x="0.0" y="191.66666666666669" width="393" height="20.333333333333343"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ryan" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9sc-mZ-5md">
+                                                <rect key="frame" x="10" y="0.0" width="171.66666666666666" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ashley" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="u11-Xl-zVU">
+                                                <rect key="frame" x="211.66666666666663" y="0.0" width="171.33333333333337" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <directionalEdgeInsets key="directionalLayoutMargins" top="0.0" leading="10" bottom="0.0" trailing="10"/>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dmN-By-Fy3" userLabel="padding 50">
+                                        <rect key="frame" x="0.0" y="212" width="393" height="50"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="xVD-cs-pci"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="QsC-SH-hBJ" userLabel="status stack">
+                                        <rect key="frame" x="0.0" y="262" width="393" height="65"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Together For" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TMM-7b-z9l" userLabel="Together For">
+                                                <rect key="frame" x="0.0" y="0.0" width="393" height="19.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCallout"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3 Year 5 Month 9 Day" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxm-5V-k2n">
+                                                <rect key="frame" x="0.0" y="24.333333333333311" width="393" height="40.666666666666657"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="J5G-ox-KIl" userLabel="padding 20">
+                                        <rect key="frame" x="0.0" y="327" width="393" height="20"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="20" id="Ic7-pG-fDV"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="yGo-rO-vxv" userLabel="progress stack">
+                                        <rect key="frame" x="0.0" y="347" width="393" height="20"/>
+                                        <subviews>
+                                            <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="9Ei-7E-VSR">
+                                                <rect key="frame" x="30" y="8" width="333" height="4"/>
+                                            </progressView>
+                                        </subviews>
+                                        <directionalEdgeInsets key="directionalLayoutMargins" top="8" leading="30" bottom="8" trailing="30"/>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5bL-Ck-JO8">
+                                        <rect key="frame" x="0.0" y="367" width="393" height="247"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="9sc-mZ-5md" firstAttribute="centerX" secondItem="sx9-NA-VkS" secondAttribute="centerX" id="Y1e-xU-hGs"/>
+                                    <constraint firstItem="u11-Xl-zVU" firstAttribute="centerX" secondItem="tEF-Jr-wAX" secondAttribute="centerX" id="ate-mE-wfp"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="BHM-Yk-mko"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="9F2-wW-uvP" firstAttribute="top" secondItem="BHM-Yk-mko" secondAttribute="top" id="QIc-1u-7er"/>
+                            <constraint firstItem="BHM-Yk-mko" firstAttribute="trailing" secondItem="9F2-wW-uvP" secondAttribute="trailing" id="b2s-Xc-oPV"/>
+                            <constraint firstItem="BHM-Yk-mko" firstAttribute="bottom" secondItem="9F2-wW-uvP" secondAttribute="bottom" id="egS-54-Mrn"/>
+                            <constraint firstItem="9F2-wW-uvP" firstAttribute="leading" secondItem="BHM-Yk-mko" secondAttribute="leading" id="pwC-gv-dNE"/>
+                        </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Home" image="heart.text.square" catalog="system" selectedImage="heart.text.square.fill" id="zse-ib-ATf"/>
+                    <navigationItem key="navigationItem" title="It's Been" id="2c4-7B-Vka">
+                        <barButtonItem key="rightBarButtonItem" id="ADq-CN-m4S">
+                            <imageReference key="image" image="calendar" catalog="system" symbolScale="large"/>
+                            <imageReference key="landscapeImage" image="calendar" catalog="system" symbolScale="large"/>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="btnSortDate" destination="ADq-CN-m4S" id="YXx-ey-pTu"/>
+                        <outlet property="imgPerson1" destination="sx9-NA-VkS" id="Mdu-NN-5rw"/>
+                        <outlet property="imgPerson2" destination="tEF-Jr-wAX" id="XEw-Vq-BE1"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ukP-h4-EZx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1088" y="-352"/>
+            <point key="canvasLocation" x="2014.5038167938931" y="-352.11267605633805"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="Aas-5q-4B5">
@@ -70,7 +175,7 @@
                         <tabBarAppearance key="scrollEdgeAppearance"/>
                     </tabBar>
                     <connections>
-                        <segue destination="4wP-r4-wC0" kind="relationship" relationship="viewControllers" id="8V9-BV-aSM"/>
+                        <segue destination="J5Y-Ix-INj" kind="relationship" relationship="viewControllers" id="8V9-BV-aSM"/>
                         <segue destination="doz-J7-FEH" kind="relationship" relationship="viewControllers" id="QLB-lI-Lzw"/>
                         <segue destination="mYZ-aN-OQ8" kind="relationship" relationship="viewControllers" id="gFR-Kg-kN6"/>
                     </connections>
@@ -79,12 +184,34 @@
             </objects>
             <point key="canvasLocation" x="184" y="12"/>
         </scene>
+        <!--Home-->
+        <scene sceneID="mm6-hl-n6c">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="J5Y-Ix-INj" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="heart.text.square" catalog="system" selectedImage="heart.text.square.fill" id="zse-ib-ATf"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="mCs-Ri-q4q">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="4wP-r4-wC0" kind="relationship" relationship="rootViewController" id="Sl1-kb-nnj"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ft9-Ow-QTO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1087.7862595419847" y="-352.11267605633805"/>
+        </scene>
     </scenes>
     <resources>
+        <image name="calendar" catalog="system" width="128" height="107"/>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="gearshape.fill" catalog="system" width="128" height="123"/>
         <image name="heart.text.square" catalog="system" width="128" height="114"/>
         <image name="heart.text.square.fill" catalog="system" width="128" height="114"/>
+        <image name="person1" width="421" height="421"/>
+        <image name="person2" width="640" height="640"/>
         <image name="photo.fill.on.rectangle.fill" catalog="system" width="128" height="98"/>
         <image name="photo.on.rectangle.angled" catalog="system" width="128" height="98"/>
         <systemColor name="systemBackgroundColor">
