@@ -1,7 +1,5 @@
 import Cocoa
 
-import Cocoa
-
 var greeting = "Hello, playground"
 
 let temperature = 32.0
@@ -28,4 +26,45 @@ for number in numbers {
     }
 }
 
+// Day 7 - String Check
 
+func checkSameText(string1 : String, string2: String) -> Bool {
+    string1.sorted() == string2.sorted()
+}
+
+checkSameText(string1: "bca", string2: "acb")
+
+ Day 8 - String Check
+
+enum squareRootError : Error {
+    case outOfbounds , cannotFind
+}
+
+func findSquareRootOf(_ x: Int) throws -> Int {
+    if x < 0 || x > 10000 {
+        throw squareRootError.outOfbounds
+    }
+    for i in 1...100{
+        if i*i == x {
+            return i
+        }
+    }
+    throw squareRootError.cannotFind
+}
+
+var result = Int()
+
+do {
+    try result = findSquareRootOf(5)
+    print(result)
+}
+catch squareRootError.outOfbounds{
+    print("Your provided Number is out of range")
+}
+
+catch squareRootError.cannotFind {
+    print("Cannot find a square root for your number")
+}
+
+
+//
