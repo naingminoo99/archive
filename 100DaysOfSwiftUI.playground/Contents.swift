@@ -92,3 +92,50 @@ var toyota = Car(model: "Toyota", numberOfSeats: 4)
 toyota.changeGear(gear: 9)
 toyota.changeGear(gear: 12)
 toyota.changeGear(gear: 3)
+
+// Day 12 - Checkpoint 7
+
+class Animal {
+    var numberOfLegs : Int
+    
+    init(leg : Int) {
+        numberOfLegs = leg
+    }
+}
+
+class Dog : Animal {
+    func speak () -> Void {
+        print("Woof Woof !")
+    }
+}
+
+class Corgi : Dog {
+    override func speak() {
+        print("Ooooof Oooooooof !")
+    }
+}
+
+class Cat : Animal {
+    func speak () -> Void {
+        print("Meow Meowwwwwww -_-")
+    }
+}
+
+class Lion : Cat {
+    override func speak() {
+        print("Roaaaaaaar Roaaaaaaaaaaaaar !!!!!!")
+    }
+}
+
+
+var dog = Dog(leg: 4)
+dog.speak()
+
+var corgi = Corgi(leg: 4)
+corgi.speak()
+
+var cat = Cat(leg: 4)
+cat.speak()
+
+var lion = Lion(leg: 4)
+lion.speak()
