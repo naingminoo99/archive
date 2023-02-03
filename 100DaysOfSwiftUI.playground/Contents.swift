@@ -34,7 +34,7 @@ func checkSameText(string1 : String, string2: String) -> Bool {
 
 checkSameText(string1: "bca", string2: "acb")
 
- Day 8 - String Check
+// Day 8 - String Check
 
 enum squareRootError : Error {
     case outOfbounds , cannotFind
@@ -67,4 +67,28 @@ catch squareRootError.cannotFind {
 }
 
 
-//
+// Day 11 - Checkpoint 6
+
+struct Car {
+    let model : String
+    let numberOfSeats : Int
+    var currentGear : Int = 0 {
+        didSet {
+            print("Gear chnaged from \(oldValue) to \(currentGear)")
+        }
+    }
+    
+    mutating func changeGear (gear : Int) -> Void {
+        if gear >= 0 && gear <= 10 {
+            currentGear = gear
+        }
+        else {
+            print("Invalid gear mode")
+        }
+    }
+}
+
+var toyota = Car(model: "Toyota", numberOfSeats: 4)
+toyota.changeGear(gear: 9)
+toyota.changeGear(gear: 12)
+toyota.changeGear(gear: 3)
