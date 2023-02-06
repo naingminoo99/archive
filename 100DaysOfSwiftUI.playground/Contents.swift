@@ -139,3 +139,43 @@ cat.speak()
 
 var lion = Lion(leg: 4)
 lion.speak()
+
+
+// Day 13 - Checkpoint 8
+
+protocol Building {
+    var numberOfRoom : Int {get set}
+    var cost : Int {get set}
+    var salesAgent : String {get set}
+    
+    func salesSummary () -> Void
+}
+
+extension Building {
+    func salesSummary () -> Void {
+        print("The Building has \(numberOfRoom) room and Tottal price is \(cost). For More info please contact our sales agent \(salesAgent)")
+    }
+}
+
+struct House : Building {
+    var numberOfRoom: Int
+    var cost: Int
+    var salesAgent: String
+}
+
+struct Office : Building {
+    var numberOfRoom: Int
+    var cost: Int
+    var salesAgent: String
+    
+    func salesSummary() {
+        print("The Office space has \(numberOfRoom) room and very near Silicon Valley.Tottal price is \(cost). For More info please contact our sales agent \(salesAgent)")
+    }
+}
+
+let home = House(numberOfRoom: 3, cost: 100000, salesAgent: "Ryan")
+home.salesSummary()
+
+let office = Office(numberOfRoom: 7, cost: 9999999999, salesAgent: "Ashley")
+office.salesSummary()
+
