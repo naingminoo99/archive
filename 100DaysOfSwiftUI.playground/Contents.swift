@@ -179,3 +179,11 @@ home.salesSummary()
 let office = Office(numberOfRoom: 7, cost: 9999999999, salesAgent: "Ashley")
 office.salesSummary()
 
+// Day 14 - Checkpoint 9
+
+func randomMaster (array:[Int]?) -> Int {
+    return array?.randomElement() ?? Int.random(in: 1...1000)
+}
+
+let number = randomMaster(array: nil);
+print(number)
