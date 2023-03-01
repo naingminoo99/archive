@@ -8,7 +8,7 @@ const Data = () => {
       </h1>
       <h3 className="home__subtitle">Application Developer</h3>
       <p className="home__description">
-      Building Innovative Mobile Experiences: An iOS Developer's Journey
+      The iOS developer you didn't know you needed, until now
       </p>
 
       <a href="#contact" className="button button--flex">

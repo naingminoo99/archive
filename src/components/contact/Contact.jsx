@@ -59,13 +59,13 @@ const Contact = () => {
             </div>
 
             <div className="contact__card">
-              <i className="bx bxl-telegram contact__card-icon"></i>
+              <i className="bx bxl-linkedin contact__card-icon"></i>
 
-              <h3 className="contact__card-title">Telegram</h3>
-              <span className="contact__card-data">@naingminoo</span>
+              <h3 className="contact__card-title">LinkedIn</h3>
+              <span className="contact__card-data">@naingminoo-ryan</span>
 
-              <a href="https://t.me/naingminoo" className="contact__button">
-                Write me{" "}
+              <a href="https://www.linkedin.com/in/naingminoo-ryan" className="contact__button">
+                Add me{" "}
                 <i className="bx bx-right-arrow-alt contact__button-icon"></i>
               </a>
             </div>

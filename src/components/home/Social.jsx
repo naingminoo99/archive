@@ -4,11 +4,11 @@ const Social = () => {
   return (
     <div className="home__social">
       <a
-        href="https://t.me/naingminoo"
+        href="https://api.whatsapp.com/send?phone=+6584687792&text=Hello!"
         className="home__social-icon"
         target="_blank"
       >
-        <i className="uil uil-telegram-alt"></i>
+        <i className="uil uil-whatsapp"></i>
       </a>
 
       <a
