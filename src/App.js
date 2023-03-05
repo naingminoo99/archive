@@ -20,10 +20,10 @@ const App = () => {
     <main className='main'>
       <Home />
       <About />
-      <Skills />
+      {/* <Skills />
       <Services />
       <Qualification />
-      <Work />
+      <Work /> */}
       {/* <Testimonials /> */}
       <Contact />
     </main>
