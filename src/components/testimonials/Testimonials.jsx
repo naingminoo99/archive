@@ -2,7 +2,7 @@ import React from "react";
 import "./testimonial.css";
 import { Data } from "./Data";
 // Import Swiper React components
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
 
 // Import Swiper styles
 import "swiper/css";
