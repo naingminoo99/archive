@@ -14,6 +14,10 @@ struct ContentView: View {
     @State var amountOfSleep = 8.0
     @State var cupOfCoffee = 1
     
+    @State var alertTitle = ""
+    @State var alertMessage = ""
+    @State var showAlert = false
+    
     var body: some View {
         NavigationView {
             Form {
@@ -41,6 +45,9 @@ struct ContentView: View {
             .toolbar {
                 Button("Calculate", action: calculateBedTime)
             }
+            .alert(alertTitle, isPresented: $showAlert) {} message: {
+                Text(alertMessage)
+            }
         }
     }
     
@@ -56,10 +63,15 @@ struct ContentView: View {
             let prediction = try model.prediction(wake: Double(hour+minute), estimatedSleep: amountOfSleep, coffee: Double(cupOfCoffee))
             let sleepTime = wakeUpTime - prediction.actualSleep
             
+            alertTitle = "Your ideal bedtime is..."
+            alertMessage = sleepTime.formatted(date: .omitted, time: .shortened)
         }
         catch{
-            
+            alertTitle = "Error"
+            alertMessage =  "Something went wrong while preditcing your bedtime"
         }
+        
+        showAlert = true
     }
 }
 
