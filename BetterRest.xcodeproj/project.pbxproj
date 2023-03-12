@@ -11,6 +11,7 @@
 		765C85C529BDA441000D5D47 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765C85C429BDA441000D5D47 /* ContentView.swift */; };
 		765C85C729BDA443000D5D47 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 765C85C629BDA443000D5D47 /* Assets.xcassets */; };
 		765C85CA29BDA443000D5D47 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 765C85C929BDA443000D5D47 /* Preview Assets.xcassets */; };
+		765C85D129BDAE29000D5D47 /* SleepCalculator.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 765C85D029BDAE29000D5D47 /* SleepCalculator.mlmodel */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		765C85C429BDA441000D5D47 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		765C85C629BDA443000D5D47 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		765C85C929BDA443000D5D47 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		765C85D029BDAE29000D5D47 /* SleepCalculator.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = SleepCalculator.mlmodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +55,7 @@
 			children = (
 				765C85C229BDA441000D5D47 /* BetterRestApp.swift */,
 				765C85C429BDA441000D5D47 /* ContentView.swift */,
+				765C85D029BDAE29000D5D47 /* SleepCalculator.mlmodel */,
 				765C85C629BDA443000D5D47 /* Assets.xcassets */,
 				765C85C829BDA443000D5D47 /* Preview Content */,
 			);
@@ -138,6 +141,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				765C85C529BDA441000D5D47 /* ContentView.swift in Sources */,
+				765C85D129BDAE29000D5D47 /* SleepCalculator.mlmodel in Sources */,
 				765C85C329BDA441000D5D47 /* BetterRestApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
