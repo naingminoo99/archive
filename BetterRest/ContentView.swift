@@ -5,6 +5,7 @@
 //  Created by Ryan on 12/3/23.
 //
 
+import CoreML
 import SwiftUI
 
 struct ContentView: View {
@@ -44,7 +45,21 @@ struct ContentView: View {
     }
     
     func calculateBedTime() {
-        
+        do{
+            let config = MLModelConfiguration()
+            let model = try SleepCalculator(configuration: config)
+            
+            let components = Calendar.current.dateComponents([.hour,.minute], from: wakeUpTime)
+            let hour = components.hour ?? 0
+            let minute = components.minute ?? 0
+            
+            let prediction = try model.prediction(wake: Double(hour+minute), estimatedSleep: amountOfSleep, coffee: Double(cupOfCoffee))
+            let sleepTime = wakeUpTime - prediction.actualSleep
+            
+        }
+        catch{
+            
+        }
     }
 }
 
