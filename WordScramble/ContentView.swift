@@ -12,6 +12,10 @@ struct ContentView: View {
     @State var rootWord = ""
     @State var newWord = ""
     
+    @State var alertTitle = ""
+    @State var alertMessage = ""
+    @State var showingAlert = false
+
     var body: some View {
         NavigationView {
             List {
@@ -32,6 +36,11 @@ struct ContentView: View {
             .navigationTitle($rootWord)
             .onSubmit(addNewWord)
             .onAppear(perform: startGame)
+            .alert(alertTitle, isPresented: $showingAlert) {
+                Button("OK", role: .cancel, action: {})
+            } message: {
+                Text(alertMessage)
+            }
         }
     }
     
@@ -40,6 +49,20 @@ struct ContentView: View {
         guard answer.count > 0 else { return }
         
         // Extra Validation to Come
+        guard isOriginal(word: answer) else {
+            showErrorAlert(title: "Word used already", message: "Be more original")
+            return
+        }
+        
+        guard isPossible(word: answer) else {
+            showErrorAlert(title: "Word not possible", message: "Cannot spell \(rootWord) from \(answer)")
+            return
+        }
+        
+        guard isReal(word: answer) else {
+            showErrorAlert(title: "Word not recognised", message: "You can't just make them up!")
+            return
+        }
         
         withAnimation {
             usedWords.insert(answer, at: 0)
@@ -54,6 +77,37 @@ struct ContentView: View {
                  rootWord = allWords.randomElement() ?? "silkworm"
              }
         }
+    }
+    
+    func isOriginal(word:String) -> Bool {
+        !usedWords.contains(word)
+    }
+    
+    func isPossible(word:String) -> Bool {
+        var tempWord = rootWord
+        for letter in word {
+            if let pos = tempWord.firstIndex(of: letter){
+                tempWord.remove(at: pos)
+            }
+            else {
+                return false
+            }
+        }
+        return true
+    }
+    
+    func isReal(word:String) -> Bool {
+        let checker = UITextChecker()
+        let range = NSRange(location: 0, length: word.utf16.count)
+        let mispelledRange = checker.rangeOfMisspelledWord(in: word, range: range, startingAt: 0, wrap: false, language: "en")
+        
+        return mispelledRange.location == NSNotFound
+    }
+    
+    func showErrorAlert(title:String,message:String){
+        alertTitle = title
+        alertMessage = message
+        showingAlert = true
     }
 }
 
