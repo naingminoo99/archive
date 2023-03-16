@@ -13,6 +13,7 @@
 		484E144429C29E8E0033582D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 484E144329C29E8E0033582D /* Preview Assets.xcassets */; };
 		484E144B29C29F180033582D /* ExpenseItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E144A29C29F180033582D /* ExpenseItem.swift */; };
 		484E144D29C29F7C0033582D /* Expenses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E144C29C29F7C0033582D /* Expenses.swift */; };
+		484E144F29C2A6A70033582D /* AddExpense.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E144E29C2A6A70033582D /* AddExpense.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		484E144329C29E8E0033582D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		484E144A29C29F180033582D /* ExpenseItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseItem.swift; sourceTree = "<group>"; };
 		484E144C29C29F7C0033582D /* Expenses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Expenses.swift; sourceTree = "<group>"; };
+		484E144E29C2A6A70033582D /* AddExpense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddExpense.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,6 +61,7 @@
 				484E143E29C29E8D0033582D /* ContentView.swift */,
 				484E144A29C29F180033582D /* ExpenseItem.swift */,
 				484E144C29C29F7C0033582D /* Expenses.swift */,
+				484E144E29C2A6A70033582D /* AddExpense.swift */,
 				484E144029C29E8E0033582D /* Assets.xcassets */,
 				484E144229C29E8E0033582D /* Preview Content */,
 			);
@@ -143,6 +146,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				484E144F29C2A6A70033582D /* AddExpense.swift in Sources */,
 				484E144D29C29F7C0033582D /* Expenses.swift in Sources */,
 				484E143F29C29E8D0033582D /* ContentView.swift in Sources */,
 				484E144B29C29F180033582D /* ExpenseItem.swift in Sources */,

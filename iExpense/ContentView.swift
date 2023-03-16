@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     
     @StateObject var expenses = Expenses()
+    @State private var showingAddSheet = false
     
     var body: some View {
         NavigationView {
@@ -27,6 +28,9 @@ struct ContentView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
+            }
+            .sheet(isPresented: $showingAddSheet){
+                AddExpense()
             }
         }
     }
