@@ -8,14 +8,32 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @StateObject var expenses = Expenses()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!")
+        NavigationView {
+            List {
+                ForEach(expenses.items , id: \.name){ item in
+                    Text(item.name)
+                }
+                .onDelete(perform: removeItems)
+            }
+            .navigationTitle("iExpense")
+            .toolbar {
+                Button {
+                    let item = ExpensItem(name: "Test", type: "Personal", amount: 5.0)
+                    expenses.items.insert(item, at: 0)
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
+            
         }
-        .padding()
+    }
+    
+    func removeItems (at offsets : IndexSet) {
+        expenses.items.remove(atOffsets: offsets)
     }
 }
 
