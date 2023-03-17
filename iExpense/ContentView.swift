@@ -23,14 +23,13 @@ struct ContentView: View {
             .navigationTitle("iExpense")
             .toolbar {
                 Button {
-                    let item = ExpensItem(name: "Test", type: "Personal", amount: 5.0)
-                    expenses.items.insert(item, at: 0)
+                    showingAddSheet = true
                 } label: {
                     Image(systemName: "plus")
                 }
             }
             .sheet(isPresented: $showingAddSheet){
-                AddExpense()
+                AddExpense(expenses: expenses)
             }
         }
     }
