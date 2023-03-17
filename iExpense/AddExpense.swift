@@ -29,6 +29,12 @@ struct AddExpense: View {
                 TextField("Amount", value: $amount , format: .currency(code: "USD"))
             }
             .navigationTitle("Add Expense")
+            .toolbar {
+                Button("Save") {
+                    let item = ExpenseItem(name: name, type: type, amount: amount)
+                    expenses.items.insert(item, at: 0)
+                }
+            }
         }
     }
 }
