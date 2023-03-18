@@ -13,6 +13,8 @@
 		7646FB1729C5C9ED00B1B2F5 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7646FB1629C5C9ED00B1B2F5 /* Preview Assets.xcassets */; };
 		7646FB1F29C5D1BE00B1B2F5 /* astronauts.json in Resources */ = {isa = PBXBuildFile; fileRef = 7646FB1D29C5D1BE00B1B2F5 /* astronauts.json */; };
 		7646FB2029C5D1BE00B1B2F5 /* missions.json in Resources */ = {isa = PBXBuildFile; fileRef = 7646FB1E29C5D1BE00B1B2F5 /* missions.json */; };
+		7646FB2329C5D4FF00B1B2F5 /* Astronaut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */; };
+		7646FB2529C5D55E00B1B2F5 /* Bundle-Decode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +25,8 @@
 		7646FB1629C5C9ED00B1B2F5 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		7646FB1D29C5D1BE00B1B2F5 /* astronauts.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = astronauts.json; sourceTree = "<group>"; };
 		7646FB1E29C5D1BE00B1B2F5 /* missions.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = missions.json; sourceTree = "<group>"; };
+		7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Astronaut.swift; sourceTree = "<group>"; };
+		7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle-Decode.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -57,6 +61,8 @@
 			children = (
 				7646FB0F29C5C9ED00B1B2F5 /* MoonShotApp.swift */,
 				7646FB1129C5C9ED00B1B2F5 /* ContentView.swift */,
+				7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */,
+				7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */,
 				7646FB2129C5D1C400B1B2F5 /* jsons */,
 				7646FB1329C5C9ED00B1B2F5 /* Assets.xcassets */,
 				7646FB1529C5C9ED00B1B2F5 /* Preview Content */,
@@ -153,6 +159,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7646FB2329C5D4FF00B1B2F5 /* Astronaut.swift in Sources */,
+				7646FB2529C5D55E00B1B2F5 /* Bundle-Decode.swift in Sources */,
 				7646FB1229C5C9ED00B1B2F5 /* ContentView.swift in Sources */,
 				7646FB1029C5C9ED00B1B2F5 /* MoonShotApp.swift in Sources */,
 			);
