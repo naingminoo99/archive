@@ -28,6 +28,9 @@ struct MissionView: View {
                         .frame(width: geo.size.width * 0.6)
                         .padding(.top)
                     
+                    Divider()
+                        .padding(.top)
+                    
                     VStack(alignment: .leading, content: {
                         Text("Mission Hightlighs")
                             .font(.title.bold())
@@ -35,6 +38,9 @@ struct MissionView: View {
                     })
                     .padding()
                     
+                    Divider()
+                        .padding(.bottom)
+
                     // Crew List Scroll
                     ScrollView(.horizontal,showsIndicators: false) {
                         HStack {
