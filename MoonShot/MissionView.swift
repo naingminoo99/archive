@@ -35,12 +35,14 @@ struct MissionView: View {
                         Text("Mission Hightlighs")
                             .font(.title.bold())
                         Text(mission.description)
-                    })
-                    .padding()
-                    
-                    Divider()
-                        .padding(.bottom)
+                        
+                        Divider()
+                        Text("Crew")
+                            .font(.title.bold())
 
+                    })
+                    .padding(.horizontal)
+                    
                     // Crew List Scroll
                     ScrollView(.horizontal,showsIndicators: false) {
                         HStack {
