@@ -19,18 +19,26 @@ struct ContentView: View {
             ScrollView {
                 LazyVGrid(columns: columns) {
                     ForEach(missions) { mission in
-                        // Cell
-                        VStack {
-                            Image(mission.imageName)
-                                .resizable()
-                                .scaledToFit()
-                                .frame( width: 100 , height: 100)
-                            
+                        NavigationLink {
+                            Text("Details View")
+                        } label: {
+                            // Cell
                             VStack {
-                                Text(mission.displayName)
-                                    .font(.headline)
-                                Text(mission.launchDate ?? "N/A")
+                                Image(mission.imageName)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame( width: 100 , height: 100)
+                                
+                                VStack {
+                                    Text(mission.displayName)
+                                        .font(.headline)
+                                    Text(mission.launchDate ?? "N/A")
+                                        .font(.caption)
+                                }
+                                .frame(maxWidth : .infinity)
                             }
+                            
+                            // End Of Cell
                         }
                     }
                 }
