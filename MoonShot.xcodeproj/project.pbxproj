@@ -16,6 +16,7 @@
 		7646FB2329C5D4FF00B1B2F5 /* Astronaut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */; };
 		7646FB2529C5D55E00B1B2F5 /* Bundle-Decode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */; };
 		7646FB2B29C5DB9400B1B2F5 /* Mission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2A29C5DB9400B1B2F5 /* Mission.swift */; };
+		7646FB2D29C5E81A00B1B2F5 /* Color-Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2C29C5E81A00B1B2F5 /* Color-Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,6 +30,7 @@
 		7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Astronaut.swift; sourceTree = "<group>"; };
 		7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle-Decode.swift"; sourceTree = "<group>"; };
 		7646FB2A29C5DB9400B1B2F5 /* Mission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mission.swift; sourceTree = "<group>"; };
+		7646FB2C29C5E81A00B1B2F5 /* Color-Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color-Theme.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,6 +68,7 @@
 				7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */,
 				7646FB2A29C5DB9400B1B2F5 /* Mission.swift */,
 				7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */,
+				7646FB2C29C5E81A00B1B2F5 /* Color-Theme.swift */,
 				7646FB2129C5D1C400B1B2F5 /* jsons */,
 				7646FB1329C5C9ED00B1B2F5 /* Assets.xcassets */,
 				7646FB1529C5C9ED00B1B2F5 /* Preview Content */,
@@ -163,6 +166,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7646FB2329C5D4FF00B1B2F5 /* Astronaut.swift in Sources */,
+				7646FB2D29C5E81A00B1B2F5 /* Color-Theme.swift in Sources */,
 				7646FB2529C5D55E00B1B2F5 /* Bundle-Decode.swift in Sources */,
 				7646FB1229C5C9ED00B1B2F5 /* ContentView.swift in Sources */,
 				7646FB2B29C5DB9400B1B2F5 /* Mission.swift in Sources */,
