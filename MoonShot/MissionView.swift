@@ -9,7 +9,13 @@ import SwiftUI
 
 struct MissionView: View {
     
+    struct CrewMember {
+        let astronaut : Astronaut
+        let role : String
+    }
+    
     let mission : Mission
+    let crew : [CrewMember]
     
     var body: some View {
         GeometryReader { geo in
@@ -35,13 +41,27 @@ struct MissionView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
     }
+    
+    init(mission: Mission, astronauts: [String : Astronaut]) {
+        self.mission = mission
+        
+        self.crew = mission.crew.map({ member in
+            if let astronaut = astronauts[member.name]{
+                return CrewMember(astronaut: astronaut, role: member.role)
+            }
+            else{
+                fatalError("Cannot find \(member.name)")
+            }
+        })
+    }
 }
 
 struct MissionView_Previews: PreviewProvider {
     static var astronauts : [String : Astronaut] = Bundle.main.decode("astronauts.json")
     static var missions : [Mission] = Bundle.main.decode("missions.json")
+    
     static var previews: some View {
-        MissionView(mission: missions[0])
+        MissionView(mission: missions[0], astronauts: astronauts)
             .preferredColorScheme(.dark)
     }
 }
