@@ -15,15 +15,19 @@ struct Mission : Codable,Identifiable {
     }
 
     let id : Int
-    let launchDate : String?
+    let launchDate : Date?
     let crew : [CrewRole]
     let description : String
     
     var displayName : String {
-        return ("Apollo \(id)")
+        ("Apollo \(id)")
     }
     
     var imageName : String {
-        return ("apollo\(id)")
+        ("apollo\(id)")
+    }
+    
+    var formattedLaunchDate : String {
+        launchDate?.formatted(date: .abbreviated, time: .omitted) ?? "N/A"
     }
 }
