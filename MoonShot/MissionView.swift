@@ -34,6 +34,38 @@ struct MissionView: View {
                         Text(mission.description)
                     })
                     .padding()
+                    
+                    // Crew List Scroll
+                    ScrollView(.horizontal,showsIndicators: false) {
+                        HStack {
+                            ForEach(crew,id: \.role) { crew in
+                                NavigationLink {
+                                    Text("Astronaut View")
+                                } label: {
+                                    // Astronaut Cell
+                                    HStack {
+                                        Image(crew.astronaut.id)
+                                            .resizable()
+                                            .frame(width: 104,height: 73)
+                                            .clipShape(Capsule())
+                                            .overlay {
+                                                Capsule()
+                                                    .strokeBorder(lineWidth: 0.3)
+                                            }
+                                        
+                                        VStack(alignment: .leading){
+                                            Text(crew.astronaut.name)
+                                                .foregroundColor(.white)
+                                                .font(.headline)
+                                            Text(crew.role)
+                                                .foregroundColor(.secondary)
+                                        }
+                                    }
+                                    .padding(.horizontal)
+                                }
+                            }
+                        }
+                    }
                 }
                 
             }
