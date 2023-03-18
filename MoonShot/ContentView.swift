@@ -20,7 +20,7 @@ struct ContentView: View {
                 LazyVGrid(columns: columns) {
                     ForEach(missions) { mission in
                         NavigationLink {
-                            Text("Details View")
+                            MissionView(mission: mission)
                         } label: {
                             // Cell
                             VStack {
