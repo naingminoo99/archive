@@ -18,6 +18,7 @@
 		7646FB2B29C5DB9400B1B2F5 /* Mission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2A29C5DB9400B1B2F5 /* Mission.swift */; };
 		7646FB2D29C5E81A00B1B2F5 /* Color-Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7646FB2C29C5E81A00B1B2F5 /* Color-Theme.swift */; };
 		76EE7D9429C5EE1100DAFAB4 /* MissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EE7D9329C5EE1100DAFAB4 /* MissionView.swift */; };
+		76EE7D9629C5FEA100DAFAB4 /* AstronautView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EE7D9529C5FEA100DAFAB4 /* AstronautView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +34,7 @@
 		7646FB2A29C5DB9400B1B2F5 /* Mission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mission.swift; sourceTree = "<group>"; };
 		7646FB2C29C5E81A00B1B2F5 /* Color-Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color-Theme.swift"; sourceTree = "<group>"; };
 		76EE7D9329C5EE1100DAFAB4 /* MissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionView.swift; sourceTree = "<group>"; };
+		76EE7D9529C5FEA100DAFAB4 /* AstronautView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstronautView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,6 +70,7 @@
 				7646FB0F29C5C9ED00B1B2F5 /* MoonShotApp.swift */,
 				7646FB1129C5C9ED00B1B2F5 /* ContentView.swift */,
 				76EE7D9329C5EE1100DAFAB4 /* MissionView.swift */,
+				76EE7D9529C5FEA100DAFAB4 /* AstronautView.swift */,
 				7646FB2229C5D4FF00B1B2F5 /* Astronaut.swift */,
 				7646FB2A29C5DB9400B1B2F5 /* Mission.swift */,
 				7646FB2429C5D55E00B1B2F5 /* Bundle-Decode.swift */,
@@ -170,6 +173,7 @@
 			files = (
 				76EE7D9429C5EE1100DAFAB4 /* MissionView.swift in Sources */,
 				7646FB2329C5D4FF00B1B2F5 /* Astronaut.swift in Sources */,
+				76EE7D9629C5FEA100DAFAB4 /* AstronautView.swift in Sources */,
 				7646FB2D29C5E81A00B1B2F5 /* Color-Theme.swift in Sources */,
 				7646FB2529C5D55E00B1B2F5 /* Bundle-Decode.swift in Sources */,
 				7646FB1229C5C9ED00B1B2F5 /* ContentView.swift in Sources */,

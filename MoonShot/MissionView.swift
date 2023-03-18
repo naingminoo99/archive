@@ -48,7 +48,7 @@ struct MissionView: View {
                         HStack {
                             ForEach(crew,id: \.role) { crew in
                                 NavigationLink {
-                                    Text("Astronaut View")
+                                    AstronautView(astronaut: crew.astronaut)
                                 } label: {
                                     // Astronaut Cell
                                     HStack {
@@ -77,6 +77,7 @@ struct MissionView: View {
                 }
                 
             }
+            .background(.darkBackground)
             .navigationTitle(mission.displayName)
             .navigationBarTitleDisplayMode(.inline)
         }
