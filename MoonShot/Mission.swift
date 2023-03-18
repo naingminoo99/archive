@@ -11,7 +11,7 @@ struct Mission : Codable,Identifiable {
     
     struct CrewRole : Codable {
         let name : String
-        let roile : String
+        let role : String
     }
 
     let id : Int
