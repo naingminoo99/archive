@@ -37,8 +37,11 @@ struct MissionView: View {
     }
 }
 
-//struct MissionView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        MissionView()
-//    }
-//}
+struct MissionView_Previews: PreviewProvider {
+    static var astronauts : [String : Astronaut] = Bundle.main.decode("astronauts.json")
+    static var missions : [Mission] = Bundle.main.decode("missions.json")
+    static var previews: some View {
+        MissionView(mission: missions[0])
+            .preferredColorScheme(.dark)
+    }
+}
