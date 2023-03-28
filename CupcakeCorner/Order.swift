@@ -21,7 +21,7 @@ class Order : ObservableObject {
             }
         }
     }
-
+    
     @Published var extraFrosting = false
     @Published var addSprinkle = false
     
@@ -29,5 +29,11 @@ class Order : ObservableObject {
     @Published var street = ""
     @Published var city = ""
     @Published var zip = ""
-
+    
+    var hasValidAddress : Bool {
+        if name.isEmpty || street.isEmpty || city.isEmpty || zip.isEmpty {
+            return false
+        }
+        return true
+    }
 }
