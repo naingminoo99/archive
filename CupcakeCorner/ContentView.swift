@@ -32,6 +32,9 @@ struct ContentView: View {
                 }
             }
         }
+        .task {
+            await loadData()
+        }
     }
     
     func loadData() async {
