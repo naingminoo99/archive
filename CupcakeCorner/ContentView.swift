@@ -7,15 +7,31 @@
 
 import SwiftUI
 
+
+struct Response : Codable {
+    var results : [Result]
+}
+
+struct Result : Codable {
+    var trakID : Int
+    var trackName : String
+    var collectionName : String
+}
+
 struct ContentView: View {
+    
+    @State private var results = [Result]()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!")
+        List {
+            ForEach(results, id: \.trakID) { item in
+                VStack (alignment: .leading) {
+                    Text(item.trackName)
+                        .font(.headline)
+                    Text(item.collectionName)
+                }
+            }
         }
-        .padding()
     }
 }
 
