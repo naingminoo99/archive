@@ -12,6 +12,7 @@
 		486B618F29D2740500144564 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 486B618E29D2740500144564 /* Assets.xcassets */; };
 		486B619229D2740500144564 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 486B619129D2740500144564 /* Preview Assets.xcassets */; };
 		76FBD3CD29D337F500D3E875 /* Order.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FBD3CC29D337F500D3E875 /* Order.swift */; };
+		76FBD3CF29D33D6E00D3E875 /* AddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FBD3CE29D33D6E00D3E875 /* AddressView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -21,6 +22,7 @@
 		486B618E29D2740500144564 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		486B619129D2740500144564 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		76FBD3CC29D337F500D3E875 /* Order.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Order.swift; sourceTree = "<group>"; };
+		76FBD3CE29D33D6E00D3E875 /* AddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +58,7 @@
 				486B618A29D2740400144564 /* CupcakeCornerApp.swift */,
 				486B618C29D2740400144564 /* ContentView.swift */,
 				76FBD3CC29D337F500D3E875 /* Order.swift */,
+				76FBD3CE29D33D6E00D3E875 /* AddressView.swift */,
 				486B618E29D2740500144564 /* Assets.xcassets */,
 				486B619029D2740500144564 /* Preview Content */,
 			);
@@ -141,6 +144,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				76FBD3CD29D337F500D3E875 /* Order.swift in Sources */,
+				76FBD3CF29D33D6E00D3E875 /* AddressView.swift in Sources */,
 				486B618D29D2740400144564 /* ContentView.swift in Sources */,
 				486B618B29D2740400144564 /* CupcakeCornerApp.swift in Sources */,
 			);
