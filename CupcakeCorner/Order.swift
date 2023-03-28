@@ -24,4 +24,10 @@ class Order : ObservableObject {
 
     @Published var extraFrosting = false
     @Published var addSprinkle = false
+    
+    @Published var name = ""
+    @Published var street = ""
+    @Published var city = ""
+    @Published var zip = ""
+
 }
