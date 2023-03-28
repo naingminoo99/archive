@@ -20,37 +20,11 @@ struct Result: Codable {
 
 struct ContentView: View {
     
-    @State private var results = [Result]()
+    @StateObject var order = Order()
     
     var body: some View {
-        List {
-            ForEach(results, id: \.trackId) { item in
-                VStack (alignment: .leading) {
-                    Text(item.trackName)
-                        .font(.headline)
-                    Text(item.collectionName)
-                }
-            }
-        }
-        .task {
-            await loadData()
-        }
-    }
-    
-    func loadData() async {
-        guard let url = URL(string: "https://itunes.apple.com/search?term=taylor+swift&entity=song") else {
-            print("Invalid URL")
-            return
-        }
-        
-        do {
-            let (data, _) = try await URLSession.shared.data(from: url)
-            if let decodedData = try? JSONDecoder().decode(Response.self, from: data) {
-                results = decodedData.results
-            }
-        }
-        catch {
-            print("Invalid Data")
+        VStack{
+            
         }
     }
 }
