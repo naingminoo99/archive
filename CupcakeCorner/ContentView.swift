@@ -8,14 +8,14 @@
 import SwiftUI
 
 
-struct Response : Codable {
-    var results : [Result]
+struct Response: Codable {
+    var results: [Result]
 }
 
-struct Result : Codable {
-    var trakID : Int
-    var trackName : String
-    var collectionName : String
+struct Result: Codable {
+    var trackId: Int
+    var trackName: String
+    var collectionName: String
 }
 
 struct ContentView: View {
@@ -24,7 +24,7 @@ struct ContentView: View {
     
     var body: some View {
         List {
-            ForEach(results, id: \.trakID) { item in
+            ForEach(results, id: \.trackId) { item in
                 VStack (alignment: .leading) {
                     Text(item.trackName)
                         .font(.headline)
@@ -38,8 +38,7 @@ struct ContentView: View {
     }
     
     func loadData() async {
-        guard let url = URL(string: "https://itunes.apple.com/search?term=taylor+swift&entity=song")
-        else{
+        guard let url = URL(string: "https://itunes.apple.com/search?term=taylor+swift&entity=song") else {
             print("Invalid URL")
             return
         }
