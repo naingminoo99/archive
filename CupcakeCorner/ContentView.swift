@@ -33,6 +33,24 @@ struct ContentView: View {
             }
         }
     }
+    
+    func loadData() async {
+        guard let url = URL(string: "https://itunes.apple.com/search?term=taylor+swift&entity=song")
+        else{
+            print("Invalid URL")
+            return
+        }
+        
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            if let decodedData = try? JSONDecoder().decode(Response.self, from: data) {
+                results = decodedData.results
+            }
+        }
+        catch {
+            print("Invalid Data")
+        }
+    }
 }
 
 struct ContentView_Previews: PreviewProvider {
