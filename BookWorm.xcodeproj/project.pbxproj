@@ -14,6 +14,7 @@
 		763C02F329D4852C00D3F83C /* Bookworm.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */; };
 		763C02F529D4856000D3F83C /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763C02F429D4856000D3F83C /* DataController.swift */; };
 		763C02F729D48BB600D3F83C /* AddBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763C02F629D48BB600D3F83C /* AddBookView.swift */; };
+		763C02F929D495DF00D3F83C /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763C02F829D495DF00D3F83C /* RatingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +26,7 @@
 		763C02F229D4852C00D3F83C /* Bookworm.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Bookworm.xcdatamodel; sourceTree = "<group>"; };
 		763C02F429D4856000D3F83C /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
 		763C02F629D48BB600D3F83C /* AddBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBookView.swift; sourceTree = "<group>"; };
+		763C02F829D495DF00D3F83C /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -60,6 +62,7 @@
 				4862AEC229D3F52C00C09991 /* BookWormApp.swift */,
 				4862AEC429D3F52C00C09991 /* ContentView.swift */,
 				763C02F629D48BB600D3F83C /* AddBookView.swift */,
+				763C02F829D495DF00D3F83C /* RatingView.swift */,
 				763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */,
 				763C02F429D4856000D3F83C /* DataController.swift */,
 				4862AEC629D3F52D00C09991 /* Assets.xcassets */,
@@ -149,6 +152,7 @@
 				4862AEC529D3F52C00C09991 /* ContentView.swift in Sources */,
 				763C02F529D4856000D3F83C /* DataController.swift in Sources */,
 				763C02F329D4852C00D3F83C /* Bookworm.xcdatamodeld in Sources */,
+				763C02F929D495DF00D3F83C /* RatingView.swift in Sources */,
 				4862AEC329D3F52C00C09991 /* BookWormApp.swift in Sources */,
 				763C02F729D48BB600D3F83C /* AddBookView.swift in Sources */,
 			);
