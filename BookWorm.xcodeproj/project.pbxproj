@@ -11,6 +11,8 @@
 		4862AEC529D3F52C00C09991 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4862AEC429D3F52C00C09991 /* ContentView.swift */; };
 		4862AEC729D3F52D00C09991 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4862AEC629D3F52D00C09991 /* Assets.xcassets */; };
 		4862AECA29D3F52D00C09991 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4862AEC929D3F52D00C09991 /* Preview Assets.xcassets */; };
+		763C02F329D4852C00D3F83C /* Bookworm.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */; };
+		763C02F529D4856000D3F83C /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763C02F429D4856000D3F83C /* DataController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +21,8 @@
 		4862AEC429D3F52C00C09991 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4862AEC629D3F52D00C09991 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4862AEC929D3F52D00C09991 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		763C02F229D4852C00D3F83C /* Bookworm.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Bookworm.xcdatamodel; sourceTree = "<group>"; };
+		763C02F429D4856000D3F83C /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +57,8 @@
 			children = (
 				4862AEC229D3F52C00C09991 /* BookWormApp.swift */,
 				4862AEC429D3F52C00C09991 /* ContentView.swift */,
+				763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */,
+				763C02F429D4856000D3F83C /* DataController.swift */,
 				4862AEC629D3F52D00C09991 /* Assets.xcassets */,
 				4862AEC829D3F52D00C09991 /* Preview Content */,
 			);
@@ -138,6 +144,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				4862AEC529D3F52C00C09991 /* ContentView.swift in Sources */,
+				763C02F529D4856000D3F83C /* DataController.swift in Sources */,
+				763C02F329D4852C00D3F83C /* Bookworm.xcdatamodeld in Sources */,
 				4862AEC329D3F52C00C09991 /* BookWormApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -339,6 +347,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				763C02F229D4852C00D3F83C /* Bookworm.xcdatamodel */,
+			);
+			currentVersion = 763C02F229D4852C00D3F83C /* Bookworm.xcdatamodel */;
+			path = Bookworm.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 4862AEB729D3F52C00C09991 /* Project object */;
 }
