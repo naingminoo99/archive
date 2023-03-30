@@ -19,7 +19,7 @@ struct ContentView: View {
             List {
                 ForEach(books){ book in
                     NavigationLink {
-                        Text(book.title ?? "Unknown")
+                        DetailView(book: book)
                     } label: {
                         HStack {
                             EmojiRatingView(rating: book.rating)
