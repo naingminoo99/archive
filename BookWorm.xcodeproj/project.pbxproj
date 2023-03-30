@@ -64,13 +64,13 @@
 			isa = PBXGroup;
 			children = (
 				4862AEC229D3F52C00C09991 /* BookWormApp.swift */,
-				488E78C929D511BB0078A445 /* EmojiRatingView.swift */,
-				4862AEC429D3F52C00C09991 /* ContentView.swift */,
 				763C02F629D48BB600D3F83C /* AddBookView.swift */,
+				4862AEC429D3F52C00C09991 /* ContentView.swift */,
 				488E78CB29D517150078A445 /* DetailView.swift */,
+				488E78C929D511BB0078A445 /* EmojiRatingView.swift */,
 				763C02F829D495DF00D3F83C /* RatingView.swift */,
-				763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */,
 				763C02F429D4856000D3F83C /* DataController.swift */,
+				763C02F129D4852C00D3F83C /* Bookworm.xcdatamodeld */,
 				4862AEC629D3F52D00C09991 /* Assets.xcassets */,
 				4862AEC829D3F52D00C09991 /* Preview Content */,
 			);

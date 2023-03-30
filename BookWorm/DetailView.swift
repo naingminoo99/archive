@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct DetailView: View {
+    @Environment(\.dismiss) var dismiss
+    @Environment(\.managedObjectContext) var moc
+    @State private var showingAlert = false
     
     let book : Book
     
@@ -42,5 +45,24 @@ struct DetailView: View {
         }
         .navigationTitle(book.title ?? "Unknown Book")
         .navigationBarTitleDisplayMode(.inline)
+        .alert("Delete book?", isPresented: $showingAlert) {
+            Button("Delete", role: .destructive,action: deleteBook)
+            Button("Cancel", role: .cancel){}
+        } message: {
+            Text("Are you sure?")
+        }
+        .toolbar {
+            Button{
+                showingAlert.toggle()
+            } label: {
+                Label("Delete book", systemImage: "trash")
+            }
+        }
+    }
+    
+    func deleteBook() {
+        moc.delete(book)
+        try? moc.save()
+        dismiss()
     }
 }

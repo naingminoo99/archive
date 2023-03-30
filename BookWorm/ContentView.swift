@@ -63,7 +63,7 @@ struct ContentView: View {
             let book = books[offset]
             moc.delete(book)
         }
-        moc.save()
+        try? moc.save()
     }
 }
 
