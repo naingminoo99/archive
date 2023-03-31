@@ -11,6 +11,8 @@
 		487DDEE729D662EE00A14E09 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487DDEE629D662EE00A14E09 /* ContentView.swift */; };
 		487DDEE929D662EE00A14E09 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 487DDEE829D662EE00A14E09 /* Assets.xcassets */; };
 		487DDEEC29D662EE00A14E09 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 487DDEEB29D662EE00A14E09 /* Preview Assets.xcassets */; };
+		487DDEF329D6631300A14E09 /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487DDEF229D6631300A14E09 /* DataController.swift */; };
+		487DDEF629D6647800A14E09 /* CoreDataProject.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 487DDEF429D6647800A14E09 /* CoreDataProject.xcdatamodeld */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +21,8 @@
 		487DDEE629D662EE00A14E09 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		487DDEE829D662EE00A14E09 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		487DDEEB29D662EE00A14E09 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		487DDEF229D6631300A14E09 /* DataController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
+		487DDEF529D6647800A14E09 /* CoreDataProject.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = CoreDataProject.xcdatamodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +57,8 @@
 			children = (
 				487DDEE429D662EE00A14E09 /* CoreDataProjectApp.swift */,
 				487DDEE629D662EE00A14E09 /* ContentView.swift */,
+				487DDEF229D6631300A14E09 /* DataController.swift */,
+				487DDEF429D6647800A14E09 /* CoreDataProject.xcdatamodeld */,
 				487DDEE829D662EE00A14E09 /* Assets.xcassets */,
 				487DDEEA29D662EE00A14E09 /* Preview Content */,
 			);
@@ -138,6 +144,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				487DDEE729D662EE00A14E09 /* ContentView.swift in Sources */,
+				487DDEF329D6631300A14E09 /* DataController.swift in Sources */,
+				487DDEF629D6647800A14E09 /* CoreDataProject.xcdatamodeld in Sources */,
 				487DDEE529D662EE00A14E09 /* CoreDataProjectApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -339,6 +347,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		487DDEF429D6647800A14E09 /* CoreDataProject.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				487DDEF529D6647800A14E09 /* CoreDataProject.xcdatamodel */,
+			);
+			currentVersion = 487DDEF529D6647800A14E09 /* CoreDataProject.xcdatamodel */;
+			path = CoreDataProject.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 487DDED929D662EE00A14E09 /* Project object */;
 }
