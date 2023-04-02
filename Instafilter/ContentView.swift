@@ -13,7 +13,7 @@ struct ContentView: View {
     @State private var image : Image?
     @State private var inputImage : UIImage?
     @State private var intencity = 0.5
-    @State private var currentFilter = CIFilter.sepiaTone()
+    @State private var currentFilter : CIFilter = CIFilter()
     @State private var showingPicker = false
     
     let context = CIContext()
@@ -81,7 +81,7 @@ struct ContentView: View {
     }
     
     func applyFilter() {
-        currentFilter.intensity = Float(intencity)
+        currentFilter.setValue(Float(intencity), forKey: kCIInputIntensityKey)
         guard let outputImage = currentFilter.outputImage else { return }
         if let cgImg = context.createCGImage(outputImage, from: outputImage.extent) {
             let uiImg = UIImage(cgImage: cgImg)
