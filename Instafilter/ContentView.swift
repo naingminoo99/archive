@@ -13,7 +13,7 @@ struct ContentView: View {
     @State private var image : Image?
     @State private var inputImage : UIImage?
     @State private var intencity = 0.5
-    @State private var currentFilter : CIFilter = CIFilter()
+    @State private var currentFilter : CIFilter = CIFilter.sepiaTone()
     @State private var showingPicker = false
     
     let context = CIContext()
@@ -36,10 +36,55 @@ struct ContentView: View {
                     VStack {
                         Text("Filter Intensity : \(intencity, specifier: "%.1f")")
                             .font(.caption2)
-                        Slider(value: $intencity, in: 0...1)
+                        Slider(value: $intencity, in: 0.1...1)
                             .onChange(of: intencity, perform: {_ in applyFilter()})
                         
-                        Button("Change filter", action: applyFilter)
+                        ScrollView(.horizontal){
+                            HStack(spacing : 10){
+                                Button("Crystallize") { setFilter(CIFilter.crystallize()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                                Button("Edges") { setFilter(CIFilter.edges()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                                Button("Gaussian Blur") { setFilter(CIFilter.gaussianBlur()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                                Button("Pixellate") { setFilter(CIFilter.pixellate()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                                Button("Sepia Tone") { setFilter(CIFilter.sepiaTone()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                                Button("Unsharp Mask") { setFilter(CIFilter.unsharpMask()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                                Button("Vignette") { setFilter(CIFilter.vignette()) }
+                                    .padding()
+                                    .background(Color.indigo)
+                                    .foregroundColor(Color.black)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+                            }
+                            .frame(height:100)
+                        }
                     }
                     .padding()
                 }
@@ -66,6 +111,11 @@ struct ContentView: View {
         }
     }
     
+    func setFilter(_ filter: CIFilter) {
+        currentFilter = filter
+        loadImage()
+    }
+
     func loadImage() {
         guard let inputImage = inputImage else {return}
         
@@ -73,15 +123,14 @@ struct ContentView: View {
         currentFilter.setValue(beginImg, forKey: kCIInputImageKey)
         applyFilter()
     }
-    
-    func saveImage() {
-        guard let inputImage = inputImage else {return}
-        let imageSaver = ImageSaver()
-        imageSaver.saveImage(image: inputImage)
-    }
-    
+        
     func applyFilter() {
-        currentFilter.setValue(Float(intencity), forKey: kCIInputIntensityKey)
+        let inputKeys = currentFilter.inputKeys
+
+        if inputKeys.contains(kCIInputIntensityKey) { currentFilter.setValue(intencity, forKey: kCIInputIntensityKey) }
+        if inputKeys.contains(kCIInputRadiusKey) { currentFilter.setValue(intencity * 200, forKey: kCIInputRadiusKey) }
+        if inputKeys.contains(kCIInputScaleKey) { currentFilter.setValue(intencity * 10, forKey: kCIInputScaleKey) }
+        
         guard let outputImage = currentFilter.outputImage else { return }
         if let cgImg = context.createCGImage(outputImage, from: outputImage.extent) {
             let uiImg = UIImage(cgImage: cgImg)
@@ -89,6 +138,13 @@ struct ContentView: View {
             image = Image(uiImage: uiImg)
         }
     }
+    
+    func saveImage() {
+        guard let inputImage = inputImage else {return}
+        let imageSaver = ImageSaver()
+        imageSaver.saveImage(image: inputImage)
+    }
+
 }
 
 
