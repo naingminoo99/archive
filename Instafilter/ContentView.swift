@@ -32,14 +32,18 @@ struct ContentView: View {
                 }
                 Spacer()
                 // Image Editing Stack
-                VStack {
-                    HStack(spacing : 20){
-                        Text("Intensity")
+                Group{
+                    VStack {
+                        Text("Filter Intensity : \(intencity, specifier: "%.1f")")
+                            .font(.caption2)
                         Slider(value: $intencity, in: 0...1)
+                            .onChange(of: intencity, perform: {_ in applyFilter()})
+                        
+                        Button("Change filter", action: applyFilter)
                     }
-                    Button("Change filter", action: applyFilter)
+                    .padding()
                 }
-                .padding()
+                .background(.ultraThinMaterial)
                 .opacity(image == nil ? 0 : 1)
                 // End Of Edit Option Stack
             }
