@@ -13,6 +13,7 @@ struct ContentView: View {
     
     @State private var image : Image?
     @State private var inputImage : UIImage?
+    @State private var processedImage : UIImage?
     @State private var intencity = 0.5
     @State private var currentFilter : CIFilter = CIFilter.sepiaTone()
     @State private var showingPicker = false
@@ -38,7 +39,7 @@ struct ContentView: View {
                     VStack {
                         Text("Filter Intensity : \(intencity, specifier: "%.1f")")
                             .font(.caption2)
-                        Slider(value: $intencity, in: 0.1...1)
+                        Slider(value: $intencity, in: 0...1)
                             .onChange(of: intencity, perform: {_ in applyFilter()})
                         
                         ScrollView(.horizontal){
@@ -137,15 +138,22 @@ struct ContentView: View {
         guard let outputImage = currentFilter.outputImage else { return }
         if let cgImg = context.createCGImage(outputImage, from: outputImage.extent) {
             let uiImg = UIImage(cgImage: cgImg)
-            
             image = Image(uiImage: uiImg)
+            processedImage = uiImg
         }
     }
     
     func saveImage() {
-        guard let inputImage = inputImage else {return}
+        guard let processedImage = processedImage else {return}
         let imageSaver = ImageSaver()
-        imageSaver.saveImage(image: inputImage)
+        imageSaver.successHandler = {
+            print("Success!")
+        }
+
+        imageSaver.errorHandler = {
+            print("Oops: \($0.localizedDescription)")
+        }
+        imageSaver.saveImage(image: processedImage)
     }
     
 }
