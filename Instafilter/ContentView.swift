@@ -14,26 +14,40 @@ struct ContentView: View {
     @State private var showingPicker = false
     
     var body: some View {
-        VStack {
-            image?
-                .resizable()
-                .scaledToFit()
-            
-            Button("Select Image"){
-                showingPicker = true
+        NavigationView {
+            VStack {
+                image?
+                    .resizable()
+                    .scaledToFit()
             }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button(action: {showingPicker = true}) {
+                        Label("Select Image", systemImage: "plus")
+                    }
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: {
+                        guard let inputImage = inputImage else {return}
+                        let imageSaver = ImageSaver()
+                        imageSaver.saveImage(image: inputImage)
+                    }) {
+                        Label("Save", systemImage: "square.and.arrow.down")
+                    }
+                    
+                }
+            }
+            .sheet(isPresented: $showingPicker) {
+                ImagePicker(image: $inputImage)
+            }
+            .onChange(of: inputImage){ _ in loadImage() }
         }
-        .sheet(isPresented: $showingPicker) {
-            ImagePicker(image: $inputImage)
-        }
-        .onChange(of: inputImage){ _ in loadImage() }
     }
     
     func loadImage() {
         guard let inputImage = inputImage else {return}
         image = Image(uiImage: inputImage)
     }
-
 }
 
 
