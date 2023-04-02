@@ -4,7 +4,8 @@
 //
 //  Created by Ryan on 2/4/23.
 //
-
+import CoreImage
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 struct ContentView: View {
@@ -12,7 +13,10 @@ struct ContentView: View {
     @State private var image : Image?
     @State private var inputImage : UIImage?
     @State private var intencity = 0.5
+    @State private var currentFilter = CIFilter.sepiaTone()
     @State private var showingPicker = false
+    
+    let context = CIContext()
     
     var body: some View {
         NavigationView {
@@ -33,12 +37,13 @@ struct ContentView: View {
                         Text("Intensity")
                         Slider(value: $intencity, in: 0...1)
                     }
-                    Button("Change filter", action: changeFilter)
+                    Button("Change filter", action: applyFilter)
                 }
                 .padding()
                 .opacity(image == nil ? 0 : 1)
                 // End Of Edit Option Stack
             }
+            .navigationTitle("Instafilter")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button(action: {showingPicker = true}) {
@@ -59,7 +64,10 @@ struct ContentView: View {
     
     func loadImage() {
         guard let inputImage = inputImage else {return}
-        image = Image(uiImage: inputImage)
+        
+        let beginImg = CIImage(image: inputImage)
+        currentFilter.setValue(beginImg, forKey: kCIInputImageKey)
+        applyFilter()
     }
     
     func saveImage() {
@@ -68,8 +76,14 @@ struct ContentView: View {
         imageSaver.saveImage(image: inputImage)
     }
     
-    func changeFilter() {
-        
+    func applyFilter() {
+        currentFilter.intensity = Float(intencity)
+        guard let outputImage = currentFilter.outputImage else { return }
+        if let cgImg = context.createCGImage(outputImage, from: outputImage.extent) {
+            let uiImg = UIImage(cgImage: cgImg)
+            
+            image = Image(uiImage: uiImg)
+        }
     }
 }
 
