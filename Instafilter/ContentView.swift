@@ -11,11 +11,13 @@ struct ContentView: View {
     
     @State private var image : Image?
     @State private var inputImage : UIImage?
+    @State private var intencity = 0.5
     @State private var showingPicker = false
     
     var body: some View {
         NavigationView {
             VStack {
+                Spacer()
                 ZStack {
                     Text("Select an Image first")
                         .font(.headline)
@@ -24,8 +26,18 @@ struct ContentView: View {
                         .resizable()
                         .scaledToFit()
                 }
-                
-                
+                Spacer()
+                // Image Editing Stack
+                VStack {
+                    HStack(spacing : 20){
+                        Text("Intensity")
+                        Slider(value: $intencity, in: 0...1)
+                    }
+                    Button("Change filter", action: changeFilter)
+                }
+                .padding()
+                .opacity(image == nil ? 0 : 1)
+                // End Of Edit Option Stack
             }
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
@@ -54,6 +66,10 @@ struct ContentView: View {
         guard let inputImage = inputImage else {return}
         let imageSaver = ImageSaver()
         imageSaver.saveImage(image: inputImage)
+    }
+    
+    func changeFilter() {
+        
     }
 }
 
