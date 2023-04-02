@@ -6,6 +6,7 @@
 //
 import CoreImage
 import CoreImage.CIFilterBuiltins
+
 import SwiftUI
 
 struct ContentView: View {
@@ -17,7 +18,8 @@ struct ContentView: View {
     @State private var showingPicker = false
     
     let context = CIContext()
-    
+        
+    // End Filter Array
     var body: some View {
         NavigationView {
             VStack {
@@ -46,37 +48,37 @@ struct ContentView: View {
                                     .background(Color.indigo)
                                     .foregroundColor(Color.black)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
-
+                                
                                 Button("Edges") { setFilter(CIFilter.edges()) }
                                     .padding()
                                     .background(Color.indigo)
                                     .foregroundColor(Color.black)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
-
+                                
                                 Button("Gaussian Blur") { setFilter(CIFilter.gaussianBlur()) }
                                     .padding()
                                     .background(Color.indigo)
                                     .foregroundColor(Color.black)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
-
+                                
                                 Button("Pixellate") { setFilter(CIFilter.pixellate()) }
                                     .padding()
                                     .background(Color.indigo)
                                     .foregroundColor(Color.black)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
-
+                                
                                 Button("Sepia Tone") { setFilter(CIFilter.sepiaTone()) }
                                     .padding()
                                     .background(Color.indigo)
                                     .foregroundColor(Color.black)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
-
+                                
                                 Button("Unsharp Mask") { setFilter(CIFilter.unsharpMask()) }
                                     .padding()
                                     .background(Color.indigo)
                                     .foregroundColor(Color.black)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
-
+                                
                                 Button("Vignette") { setFilter(CIFilter.vignette()) }
                                     .padding()
                                     .background(Color.indigo)
@@ -84,6 +86,7 @@ struct ContentView: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
                             }
                             .frame(height:100)
+                            
                         }
                     }
                     .padding()
@@ -115,7 +118,7 @@ struct ContentView: View {
         currentFilter = filter
         loadImage()
     }
-
+    
     func loadImage() {
         guard let inputImage = inputImage else {return}
         
@@ -123,10 +126,10 @@ struct ContentView: View {
         currentFilter.setValue(beginImg, forKey: kCIInputImageKey)
         applyFilter()
     }
-        
+    
     func applyFilter() {
         let inputKeys = currentFilter.inputKeys
-
+        
         if inputKeys.contains(kCIInputIntensityKey) { currentFilter.setValue(intencity, forKey: kCIInputIntensityKey) }
         if inputKeys.contains(kCIInputRadiusKey) { currentFilter.setValue(intencity * 200, forKey: kCIInputRadiusKey) }
         if inputKeys.contains(kCIInputScaleKey) { currentFilter.setValue(intencity * 10, forKey: kCIInputScaleKey) }
@@ -144,7 +147,7 @@ struct ContentView: View {
         let imageSaver = ImageSaver()
         imageSaver.saveImage(image: inputImage)
     }
-
+    
 }
 
 
