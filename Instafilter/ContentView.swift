@@ -16,9 +16,16 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             VStack {
-                image?
-                    .resizable()
-                    .scaledToFit()
+                ZStack {
+                    Text("Select an Image first")
+                        .font(.headline)
+                        .foregroundColor(.secondary)
+                    image?
+                        .resizable()
+                        .scaledToFit()
+                }
+                
+                
             }
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
@@ -27,14 +34,8 @@ struct ContentView: View {
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {
-                        guard let inputImage = inputImage else {return}
-                        let imageSaver = ImageSaver()
-                        imageSaver.saveImage(image: inputImage)
-                    }) {
-                        Label("Save", systemImage: "square.and.arrow.down")
-                    }
-                    
+                    Button(action: saveImage) {Label("Save", systemImage: "square.and.arrow.down")}
+                        .disabled(image == nil ? true : false)
                 }
             }
             .sheet(isPresented: $showingPicker) {
@@ -47,6 +48,12 @@ struct ContentView: View {
     func loadImage() {
         guard let inputImage = inputImage else {return}
         image = Image(uiImage: inputImage)
+    }
+    
+    func saveImage() {
+        guard let inputImage = inputImage else {return}
+        let imageSaver = ImageSaver()
+        imageSaver.saveImage(image: inputImage)
     }
 }
 
