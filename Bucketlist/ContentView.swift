@@ -14,10 +14,6 @@ struct ContentView: View {
         .onTapGesture {
             let str = "Test Message"
             let url = getDocumentsDirectory().appendingPathComponent("message.txt")
-            do {
-                
-            }
-
         }
     }
     
