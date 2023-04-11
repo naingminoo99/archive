@@ -16,7 +16,15 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             Map(coordinateRegion: $mapRegion, annotationItems:locations) { location in
-                MapMarker(coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude))
+                MapAnnotation(coordinate: location.coordinate) {
+                    VStack{
+                        Image(systemName: "mappin.circle.fill")
+                            .frame(width: 44, height: 44)
+                            .background(.ultraThinMaterial)
+                            .foregroundColor(.red)
+                            .clipShape(Circle())
+                    }
+                }
             }
                 .ignoresSafeArea()
             
@@ -31,7 +39,7 @@ struct ContentView: View {
                 HStack {
                     Spacer()
                     Button {
-                        var location = Location(id: UUID(), name: "New Location", description: "", latitude: mapRegion.center.latitude, longitude: mapRegion.center.longitude)
+                        let location = Location(id: UUID(), name: "New Location", description: "", latitude: mapRegion.center.latitude, longitude: mapRegion.center.longitude)
                         locations.append(location)
                     } label: {
                         Image(systemName: "plus")
