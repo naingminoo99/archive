@@ -11,6 +11,7 @@
 		48BC176429DBE35B004018BA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BC176329DBE35B004018BA /* ContentView.swift */; };
 		48BC176629DBE35C004018BA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48BC176529DBE35C004018BA /* Assets.xcassets */; };
 		48BC176929DBE35C004018BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48BC176829DBE35C004018BA /* Preview Assets.xcassets */; };
+		76F0A84229E5B5A800B564D3 /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F0A84129E5B5A800B564D3 /* Location.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		48BC176329DBE35B004018BA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		48BC176529DBE35C004018BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		48BC176829DBE35C004018BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		76F0A84129E5B5A800B564D3 /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -35,6 +37,7 @@
 		48BC175529DBE35B004018BA = {
 			isa = PBXGroup;
 			children = (
+				76F0A84129E5B5A800B564D3 /* Location.swift */,
 				48BC176029DBE35B004018BA /* Bucketlist */,
 				48BC175F29DBE35B004018BA /* Products */,
 			);
@@ -138,6 +141,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				48BC176429DBE35B004018BA /* ContentView.swift in Sources */,
+				76F0A84229E5B5A800B564D3 /* Location.swift in Sources */,
 				48BC176229DBE35B004018BA /* BucketlistApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
