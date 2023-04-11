@@ -5,26 +5,44 @@
 //  Created by Ryan on 4/4/23.
 //
 
+import MapKit
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State private var mapRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 50, longitude: 0), span: MKCoordinateSpan(latitudeDelta: 25, longitudeDelta: 25))
+    
     var body: some View {
-        Text("Hello, world!")
-        .padding()
-        .onTapGesture {
-            let str = "Test Message"
-            let url = getDocumentsDirectory().appendingPathComponent("message.txt")
+        ZStack {
+            Map(coordinateRegion: $mapRegion)
+                .ignoresSafeArea()
+            
+            Circle()
+                .fill(.blue)
+                .opacity(0.4)
+                .frame(width: 32, height: 32)
+
+            
+            VStack {
+                Spacer()
+                HStack {
+                    Spacer()
+                    Button {
+                        //
+                    } label: {
+                        Image(systemName: "plus")
+                            .padding()
+                            .background(.thickMaterial)
+                            .foregroundStyle(.secondary)
+                            .font(.title)
+                            .clipShape(Circle())
+                            .padding(.trailing)
+                    }
+                }
+            }
         }
     }
     
-    func getDocumentsDirectory() -> URL {
-        // find all possible documents directories for this user
-        let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
-
-        // just send back the first one, which ought to be the only one
-        return paths[0]
-    }
-
 }
 
 struct ContentView_Previews: PreviewProvider {
