@@ -30,6 +30,7 @@ struct EditView: View {
                     var newLocation = location
                     newLocation.name = name
                     newLocation.description = description
+                    onSave(newLocation)
                     dismiss()
                 }
             }
