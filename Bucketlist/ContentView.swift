@@ -10,15 +10,12 @@ import SwiftUI
 
 struct ContentView: View {
     
-    @State private var mapRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 50, longitude: 0), span: MKCoordinateSpan(latitudeDelta: 25, longitudeDelta: 25))
-    @State private var locations = [Location]()
-    
-    @State private var selectedLocation : Location?
+    @StateObject private var viewModel = ViewModel()
     
     var body: some View {
         // Wrap ZStack
         ZStack {
-            Map(coordinateRegion: $mapRegion, annotationItems:locations) { location in
+            Map(coordinateRegion: $viewModel.mapRegion, annotationItems:viewModel.locations) { location in
                 MapAnnotation(coordinate: location.coordinate) {
                     VStack{
                         Image(systemName: "mappin.circle.fill")
@@ -28,7 +25,7 @@ struct ContentView: View {
                             .clipShape(Circle())
                     }
                     .onTapGesture{
-                        selectedLocation = location
+                        viewModel.selectedLocation = location
                     }
                 }
             }
@@ -45,8 +42,7 @@ struct ContentView: View {
                 HStack {
                     Spacer()
                     Button {
-                        let location = Location(id: UUID(), name: "New Location", description: "", latitude: mapRegion.center.latitude, longitude: mapRegion.center.longitude)
-                        locations.append(location)
+                        viewModel.addLocation()
                     } label: {
                         Image(systemName: "plus")
                             .padding()
@@ -59,11 +55,9 @@ struct ContentView: View {
                 }
             }
         }
-        .sheet(item: $selectedLocation) { place in
-            EditView(location: place) { newLocation in
-                if let index = locations.firstIndex(of: place) {
-                    locations[index] = newLocation
-                }
+        .sheet(item: $viewModel.selectedLocation) { place in
+            EditView(location: place) {
+                viewModel.updateLocation(location: $0)
             }
         }
         // End ZStack

@@ -13,6 +13,7 @@
 		48BC176929DBE35C004018BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48BC176829DBE35C004018BA /* Preview Assets.xcassets */; };
 		76F0A84229E5B5A800B564D3 /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F0A84129E5B5A800B564D3 /* Location.swift */; };
 		94C004CC29E664EF00F8239B /* EditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C004CB29E664EF00F8239B /* EditView.swift */; };
+		94C004CE29E6702500F8239B /* ContentView-ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C004CD29E6702500F8239B /* ContentView-ViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		48BC176829DBE35C004018BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		76F0A84129E5B5A800B564D3 /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
 		94C004CB29E664EF00F8239B /* EditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditView.swift; sourceTree = "<group>"; };
+		94C004CD29E6702500F8239B /* ContentView-ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView-ViewModel.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,6 +60,7 @@
 			children = (
 				48BC176129DBE35B004018BA /* BucketlistApp.swift */,
 				48BC176329DBE35B004018BA /* ContentView.swift */,
+				94C004CD29E6702500F8239B /* ContentView-ViewModel.swift */,
 				94C004CB29E664EF00F8239B /* EditView.swift */,
 				48BC176529DBE35C004018BA /* Assets.xcassets */,
 				48BC176729DBE35C004018BA /* Preview Content */,
@@ -145,6 +148,7 @@
 			files = (
 				48BC176429DBE35B004018BA /* ContentView.swift in Sources */,
 				76F0A84229E5B5A800B564D3 /* Location.swift in Sources */,
+				94C004CE29E6702500F8239B /* ContentView-ViewModel.swift in Sources */,
 				94C004CC29E664EF00F8239B /* EditView.swift in Sources */,
 				48BC176229DBE35B004018BA /* BucketlistApp.swift in Sources */,
 			);
