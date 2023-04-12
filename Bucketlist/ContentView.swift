@@ -13,7 +13,10 @@ struct ContentView: View {
     @State private var mapRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 50, longitude: 0), span: MKCoordinateSpan(latitudeDelta: 25, longitudeDelta: 25))
     @State private var locations = [Location]()
     
+    @State private var selectedLocation : Location?
+    
     var body: some View {
+        // Wrap ZStack
         ZStack {
             Map(coordinateRegion: $mapRegion, annotationItems:locations) { location in
                 MapAnnotation(coordinate: location.coordinate) {
@@ -23,6 +26,9 @@ struct ContentView: View {
                             .background(.ultraThinMaterial)
                             .foregroundColor(.red)
                             .clipShape(Circle())
+                    }
+                    .onTapGesture{
+                        selectedLocation = location
                     }
                 }
             }
@@ -53,6 +59,10 @@ struct ContentView: View {
                 }
             }
         }
+        .sheet(item: $selectedLocation) { place in
+            Text("New Location")
+        }
+        // End ZStack
     }
     
 }
