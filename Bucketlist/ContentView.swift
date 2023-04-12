@@ -60,7 +60,11 @@ struct ContentView: View {
             }
         }
         .sheet(item: $selectedLocation) { place in
-            Text("New Location")
+            EditView(location: place) { newLocation in
+                if let index = locations.firstIndex(of: place) {
+                    locations[index] = newLocation
+                }
+            }
         }
         // End ZStack
     }
