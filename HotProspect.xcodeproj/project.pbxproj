@@ -13,6 +13,7 @@
 		76B622BA29EAED4B00288AE1 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 76B622B929EAED4B00288AE1 /* Preview Assets.xcassets */; };
 		76B622C129EB08EB00288AE1 /* ProspectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622C029EB08EB00288AE1 /* ProspectsView.swift */; };
 		76B622C329EB08F000288AE1 /* MeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622C229EB08F000288AE1 /* MeView.swift */; };
+		76B622C529EB0C4E00288AE1 /* Prospect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622C429EB0C4E00288AE1 /* Prospect.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		76B622B929EAED4B00288AE1 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		76B622C029EB08EB00288AE1 /* ProspectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProspectsView.swift; sourceTree = "<group>"; };
 		76B622C229EB08F000288AE1 /* MeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeView.swift; sourceTree = "<group>"; };
+		76B622C429EB0C4E00288AE1 /* Prospect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prospect.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,6 +63,7 @@
 				76B622C229EB08F000288AE1 /* MeView.swift */,
 				76B622B629EAED4B00288AE1 /* Assets.xcassets */,
 				76B622B829EAED4B00288AE1 /* Preview Content */,
+				76B622C429EB0C4E00288AE1 /* Prospect.swift */,
 			);
 			path = HotProspect;
 			sourceTree = "<group>";
@@ -144,6 +147,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				76B622C329EB08F000288AE1 /* MeView.swift in Sources */,
+				76B622C529EB0C4E00288AE1 /* Prospect.swift in Sources */,
 				76B622C129EB08EB00288AE1 /* ProspectsView.swift in Sources */,
 				76B622B529EAED4A00288AE1 /* ContentView.swift in Sources */,
 				76B622B329EAED4A00288AE1 /* HotProspectApp.swift in Sources */,
