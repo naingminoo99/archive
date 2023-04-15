@@ -14,11 +14,23 @@ struct ProspectsView: View {
     }
     
     let filterType : FilterType
+    @EnvironmentObject var prospects : Prospects
     
     var body: some View {
         NavigationView {
-            Text("Hello, World!")
+            Text("people : \(prospects.people.count)")
                 .navigationTitle(title)
+                .toolbar {
+                    Button {
+                        let prospect = Prospect()
+                        prospect.name = "Ryan"
+                        prospect.emailAddress = "naingminoo.ryan@gmail.com"
+                        prospects.people.append(prospect)
+                        
+                    } label: {
+                        Label("Scan QR", systemImage: "qrcode.viewfinder")
+                    }
+                }
         }
     }
     
@@ -37,5 +49,6 @@ struct ProspectsView: View {
 struct ProspectsView_Previews: PreviewProvider {
     static var previews: some View {
         ProspectsView(filterType: .none)
+            .environmentObject(Prospects())
     }
 }
