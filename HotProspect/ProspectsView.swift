@@ -44,6 +44,17 @@ struct ProspectsView: View {
             return "Uncontacted"
         }
     }
+    
+    var filteredPprospects : [Prospect] {
+        switch filterType {
+        case .none:
+            return prospects.people
+        case .contacted:
+            return prospects.people.filter { $0.isContacted }
+        case .uncontacted:
+            return prospects.people.filter {!$0.isContacted }
+        }
+    }
 }
 
 struct ProspectsView_Previews: PreviewProvider {
