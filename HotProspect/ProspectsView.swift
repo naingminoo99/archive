@@ -18,19 +18,28 @@ struct ProspectsView: View {
     
     var body: some View {
         NavigationView {
-            Text("people : \(prospects.people.count)")
-                .navigationTitle(title)
-                .toolbar {
-                    Button {
-                        let prospect = Prospect()
-                        prospect.name = "Ryan"
-                        prospect.emailAddress = "naingminoo.ryan@gmail.com"
-                        prospects.people.append(prospect)
-                        
-                    } label: {
-                        Label("Scan QR", systemImage: "qrcode.viewfinder")
+            List {
+                ForEach(filteredProspects) {prospect in
+                    VStack(alignment: .leading){
+                        Text(prospect.name)
+                            .font(.headline)
+                        Text(prospect.emailAddress)
+                            .foregroundColor(.secondary)
                     }
                 }
+            }
+            .navigationTitle(title)
+            .toolbar {
+                Button {
+                    let prospect = Prospect()
+                    prospect.name = "Naing Min Oo"
+                    prospect.emailAddress = "naingminoo.ryan@gmail.com"
+                    prospects.people.append(prospect)
+                    
+                } label: {
+                    Label("Scan QR", systemImage: "qrcode.viewfinder")
+                }
+            }
         }
     }
     
@@ -45,7 +54,7 @@ struct ProspectsView: View {
         }
     }
     
-    var filteredPprospects : [Prospect] {
+    var filteredProspects : [Prospect] {
         switch filterType {
         case .none:
             return prospects.people
