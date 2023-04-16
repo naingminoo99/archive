@@ -72,6 +72,7 @@ struct ProspectsView: View {
             person.name = details[0]
             person.emailAddress = details[1]
             prospects.people.append(person)
+            prospects.save()
             
         case .failure(let failure):
             print("Scanning failed \(failure.localizedDescription)")
