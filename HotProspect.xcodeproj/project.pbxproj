@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		764059DB29EBBDF500D3B73D /* CodeScanner in Frameworks */ = {isa = PBXBuildFile; productRef = 764059DA29EBBDF500D3B73D /* CodeScanner */; };
+		764059DD29EBE8AE00D3B73D /* ImageSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764059DC29EBE8AE00D3B73D /* ImageSaver.swift */; };
 		76B622B329EAED4A00288AE1 /* HotProspectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622B229EAED4A00288AE1 /* HotProspectApp.swift */; };
 		76B622B529EAED4A00288AE1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622B429EAED4A00288AE1 /* ContentView.swift */; };
 		76B622B729EAED4B00288AE1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 76B622B629EAED4B00288AE1 /* Assets.xcassets */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		764059DC29EBE8AE00D3B73D /* ImageSaver.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageSaver.swift; sourceTree = "<group>"; };
 		76B622AF29EAED4A00288AE1 /* HotProspect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HotProspect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		76B622B229EAED4A00288AE1 /* HotProspectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotProspectApp.swift; sourceTree = "<group>"; };
 		76B622B429EAED4A00288AE1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -64,6 +66,7 @@
 				76B622C029EB08EB00288AE1 /* ProspectsView.swift */,
 				76B622C229EB08F000288AE1 /* MeView.swift */,
 				76B622C429EB0C4E00288AE1 /* Prospect.swift */,
+				764059DC29EBE8AE00D3B73D /* ImageSaver.swift */,
 				76B622B629EAED4B00288AE1 /* Assets.xcassets */,
 				76B622B829EAED4B00288AE1 /* Preview Content */,
 			);
@@ -155,6 +158,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				76B622C329EB08F000288AE1 /* MeView.swift in Sources */,
+				764059DD29EBE8AE00D3B73D /* ImageSaver.swift in Sources */,
 				76B622C529EB0C4E00288AE1 /* Prospect.swift in Sources */,
 				76B622C129EB08EB00288AE1 /* ProspectsView.swift in Sources */,
 				76B622B529EAED4A00288AE1 /* ContentView.swift in Sources */,
@@ -291,6 +295,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need to scan QR Codes.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We want to save your QR Code";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -321,6 +326,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need to scan QR Codes.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We want to save your QR Code";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
