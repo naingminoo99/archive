@@ -28,11 +28,15 @@ struct MeView: View {
                 }
                 
                 Section {
-                    Image(uiImage: generateQrCode(string: "\(name)\n\(emailAddress)"))
-                        .resizable()
-                        .interpolation(.none)
-                        .scaledToFit()
-                        .frame(width: 200, height: 200)
+                    HStack {
+                        Image(uiImage: generateQrCode(string: "\(name)\n\(emailAddress)"))
+                            .resizable()
+                            .interpolation(.none)
+                            .scaledToFit()
+                            .frame(width: 200, height: 200)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
                 } footer: {
                     Text("Simply update the name and email adddress to generate the new QR Code.")
                 }
