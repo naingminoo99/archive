@@ -5,11 +5,50 @@
 //  Created by Ryan on 16/4/23.
 //
 
+import CoreImage
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 struct MeView: View {
+    
+    @State private var name = "Annoymus"
+    @State private var emailAddress = "Unknown"
+    
+    let context = CIContext()
+    let filter = CIFilter.qrCodeGenerator()
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationView {
+            Form {
+                Section {
+                    TextField("Name", text: $name)
+                        .textContentType(.name)
+                    TextField("Email", text: $emailAddress)
+                        .textContentType(.emailAddress)
+                }
+                
+                Section {
+                    Image(uiImage: generateQrCode(string: "\(name)\n\(emailAddress)"))
+                        .resizable()
+                        .interpolation(.none)
+                        .scaledToFit()
+                        .frame(width: 200, height: 200)
+                } footer: {
+                    Text("Simply update the name and email adddress to generate the new QR Code.")
+                }
+            }
+            .navigationTitle("My Info")
+        }
+    }
+    
+    func generateQrCode(string : String) -> UIImage {
+        filter.message = Data(string.utf8)
+        if let outputImage = filter.outputImage {
+            if let cgImg = context.createCGImage(outputImage, from: outputImage.extent) {
+                return UIImage(cgImage: cgImg)
+            }
+        }
+        return UIImage(systemName: "xmark.circle") ?? UIImage()
     }
 }
 
