@@ -63,9 +63,9 @@
 				76B622B429EAED4A00288AE1 /* ContentView.swift */,
 				76B622C029EB08EB00288AE1 /* ProspectsView.swift */,
 				76B622C229EB08F000288AE1 /* MeView.swift */,
+				76B622C429EB0C4E00288AE1 /* Prospect.swift */,
 				76B622B629EAED4B00288AE1 /* Assets.xcassets */,
 				76B622B829EAED4B00288AE1 /* Preview Content */,
-				76B622C429EB0C4E00288AE1 /* Prospect.swift */,
 			);
 			path = HotProspect;
 			sourceTree = "<group>";
