@@ -13,6 +13,7 @@ struct MeView: View {
     
     @State private var name = "Annoymus"
     @State private var emailAddress = "Unknown"
+    @State private var qrCode = UIImage()
     
     let context = CIContext()
     let filter = CIFilter.qrCodeGenerator()
@@ -29,20 +30,34 @@ struct MeView: View {
                 
                 Section {
                     HStack {
-                        Image(uiImage: generateQrCode(string: "\(name)\n\(emailAddress)"))
+                        Image(uiImage: qrCode)
                             .resizable()
                             .interpolation(.none)
                             .scaledToFit()
                             .frame(width: 200, height: 200)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                    .contextMenu {
+                        Button {
+                            ImageSaver().saveImage(image: qrCode)
+                        } label: {
+                            Label("Save to Photos", systemImage: "square.and.arrow.down")
+                        }
+                    }
 
                 } footer: {
                     Text("Simply update the name and email adddress to generate the new QR Code.")
                 }
             }
             .navigationTitle("My Info")
+            .onAppear(perform: updateQRCode)
+            .onChange(of: name) {_ in updateQRCode()}
+            .onChange(of: emailAddress) {_ in updateQRCode()}
         }
+    }
+    
+    func updateQRCode() {
+        qrCode = generateQrCode(string: "\(name)\n\(emailAddress)")
     }
     
     func generateQrCode(string : String) -> UIImage {
