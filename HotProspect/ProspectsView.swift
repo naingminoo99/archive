@@ -5,6 +5,7 @@
 //  Created by Ryan on 16/4/23.
 //
 
+import CodeScanner
 import SwiftUI
 
 struct ProspectsView: View {
@@ -15,6 +16,7 @@ struct ProspectsView: View {
     
     let filterType : FilterType
     @EnvironmentObject var prospects : Prospects
+    @State private var isScannerShowing = false
     
     var body: some View {
         NavigationView {
@@ -31,15 +33,30 @@ struct ProspectsView: View {
             .navigationTitle(title)
             .toolbar {
                 Button {
-                    let prospect = Prospect()
-                    prospect.name = "Naing Min Oo"
-                    prospect.emailAddress = "naingminoo.ryan@gmail.com"
-                    prospects.people.append(prospect)
-                    
+                    isScannerShowing = true
                 } label: {
                     Label("Scan QR", systemImage: "qrcode.viewfinder")
                 }
             }
+            .sheet(isPresented: $isScannerShowing) {
+                CodeScannerView(codeTypes: [.qr], completion: handleScan)
+            }
+        }
+    }
+    
+    func handleScan(result : Result<ScanResult,ScanError>) {
+        isScannerShowing = false
+        switch result {
+        case .success(let result):
+            let details = result.string.components(separatedBy: "\n")
+            guard details.count == 2 else { return }
+            let person = Prospect()
+            person.name = details[0]
+            person.emailAddress = details[1]
+            prospects.people.append(person)
+            
+        case .failure(let failure):
+            print("Scanning failed \(failure.localizedDescription)")
         }
     }
     
