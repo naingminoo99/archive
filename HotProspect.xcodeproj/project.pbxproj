@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		764059DB29EBBDF500D3B73D /* CodeScanner in Frameworks */ = {isa = PBXBuildFile; productRef = 764059DA29EBBDF500D3B73D /* CodeScanner */; };
 		76B622B329EAED4A00288AE1 /* HotProspectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622B229EAED4A00288AE1 /* HotProspectApp.swift */; };
 		76B622B529EAED4A00288AE1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B622B429EAED4A00288AE1 /* ContentView.swift */; };
 		76B622B729EAED4B00288AE1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 76B622B629EAED4B00288AE1 /* Assets.xcassets */; };
@@ -32,6 +33,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				764059DB29EBBDF500D3B73D /* CodeScanner in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +94,9 @@
 			dependencies = (
 			);
 			name = HotProspect;
+			packageProductDependencies = (
+				764059DA29EBBDF500D3B73D /* CodeScanner */,
+			);
 			productName = HotProspect;
 			productReference = 76B622AF29EAED4A00288AE1 /* HotProspect.app */;
 			productType = "com.apple.product-type.application";
@@ -120,6 +125,9 @@
 				Base,
 			);
 			mainGroup = 76B622A629EAED4A00288AE1;
+			packageReferences = (
+				764059D929EBBDF500D3B73D /* XCRemoteSwiftPackageReference "CodeScanner" */,
+			);
 			productRefGroup = 76B622B029EAED4A00288AE1 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -282,6 +290,7 @@
 				DEVELOPMENT_TEAM = 497C76SCYN;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need to scan QR Codes.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -311,6 +320,7 @@
 				DEVELOPMENT_TEAM = 497C76SCYN;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need to scan QR Codes.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -351,6 +361,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		764059D929EBBDF500D3B73D /* XCRemoteSwiftPackageReference "CodeScanner" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/twostraws/CodeScanner";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		764059DA29EBBDF500D3B73D /* CodeScanner */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 764059D929EBBDF500D3B73D /* XCRemoteSwiftPackageReference "CodeScanner" */;
+			productName = CodeScanner;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 76B622A729EAED4A00288AE1 /* Project object */;
 }
