@@ -45,6 +45,13 @@ struct ProspectsView: View {
                                 Label("Contacted", systemImage: "person.crop.circle.fill.badge.checkmark")
                             }
                             .tint(.green)
+                            
+                            Button {
+                                addNotification(for: prospect)
+                            } label: {
+                                Label("Remaind Me", systemImage: "bell")
+                            }
+                            .tint(.orange )
                         }
                     }
                 }
