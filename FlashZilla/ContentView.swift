@@ -21,6 +21,9 @@ struct ContentView: View {
     var body: some View {
         // Background
         ZStack {
+            Image("background")
+                .resizable()
+                .ignoresSafeArea()
             // Wrapper View
             VStack {
                 // Card View
