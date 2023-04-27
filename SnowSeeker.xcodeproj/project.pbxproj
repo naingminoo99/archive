@@ -11,6 +11,7 @@
 		94AD5C5D29F9FD6500CD0D82 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AD5C5C29F9FD6500CD0D82 /* ContentView.swift */; };
 		94AD5C5F29F9FD6600CD0D82 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 94AD5C5E29F9FD6600CD0D82 /* Assets.xcassets */; };
 		94AD5C6329F9FD6600CD0D82 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 94AD5C6229F9FD6600CD0D82 /* Preview Assets.xcassets */; };
+		94AD5C6A29FA0D7A00CD0D82 /* resorts.json in Resources */ = {isa = PBXBuildFile; fileRef = 94AD5C6929FA0D7A00CD0D82 /* resorts.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,6 +21,7 @@
 		94AD5C5E29F9FD6600CD0D82 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		94AD5C6029F9FD6600CD0D82 /* SnowSeeker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SnowSeeker.entitlements; sourceTree = "<group>"; };
 		94AD5C6229F9FD6600CD0D82 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		94AD5C6929FA0D7A00CD0D82 /* resorts.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = resorts.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -54,6 +56,7 @@
 			children = (
 				94AD5C5A29F9FD6500CD0D82 /* SnowSeekerApp.swift */,
 				94AD5C5C29F9FD6500CD0D82 /* ContentView.swift */,
+				94AD5C6929FA0D7A00CD0D82 /* resorts.json */,
 				94AD5C5E29F9FD6600CD0D82 /* Assets.xcassets */,
 				94AD5C6029F9FD6600CD0D82 /* SnowSeeker.entitlements */,
 				94AD5C6129F9FD6600CD0D82 /* Preview Content */,
@@ -127,6 +130,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				94AD5C6A29FA0D7A00CD0D82 /* resorts.json in Resources */,
 				94AD5C6329F9FD6600CD0D82 /* Preview Assets.xcassets in Resources */,
 				94AD5C5F29F9FD6600CD0D82 /* Assets.xcassets in Resources */,
 			);
