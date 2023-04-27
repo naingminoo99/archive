@@ -26,7 +26,7 @@ struct ContentView: View {
             return allNames
         }
         else {
-            return allNames.filter {$0.contains(searchText)}
+            return allNames.filter {$0.localizedCaseInsensitiveContains(searchText)}
         }
     }
 }
