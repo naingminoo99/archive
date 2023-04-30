@@ -17,6 +17,14 @@ struct ResortView: View {
                 Image(decorative: resort.id)
                     .resizable()
                     .scaledToFit()
+                
+                HStack {
+                    ResortDetailView(resort: resort)
+                    SkiDetailView(resort: resort)
+                }
+                .padding(.vertical)
+                .background(.primary.opacity(0.1))
+                
                 Group {
                     Text(resort.description)
                         .padding(.vertical)
@@ -24,7 +32,7 @@ struct ResortView: View {
                     Text("Facilities")
                         .font(.headline)
 
-                    Text(resort.facilities.joined(separator: ", "))
+                    Text(resort.facilities, format: .list(type: .and))
                         .padding(.vertical)
                 }
                 .padding(.horizontal)
