@@ -21,6 +21,22 @@ struct Resort : Codable,Identifiable {
     let runs: Int
     let facilities: [String]
     
+    var resortSize : String {
+        switch size {
+        case 2 :
+            return "Medium"
+        case 3 :
+            return "Large"
+        default:
+            return "Small"
+        }
+    }
+    
+    var priceIndicator : String {
+        String(repeating: "$", count: price)
+    }
+    
+    
     static let allResorts: [Resort] = Bundle.main.decode("resort.json")
     static let example = allResorts[0]
 }
