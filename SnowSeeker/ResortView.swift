@@ -12,7 +12,9 @@ struct ResortView: View {
     let resort : Resort
     @Environment (\.horizontalSizeClass) var sizeClass
     @Environment (\.dynamicTypeSize) var typeClass
-
+    @State private var isShowingAlert = false
+    @State private var selectedFacility : Facility?
+    
     var body: some View {
         ScrollView {
             VStack (alignment: .leading, spacing: 0) {
@@ -40,8 +42,13 @@ struct ResortView: View {
                         .font(.headline)
                     HStack {
                         ForEach(resort.facilityType) { facility in
-                            facility.icon
-                                .font(.largeTitle)
+                            Button {
+                                isShowingAlert = true
+                                selectedFacility = facility
+                            } label: {
+                                facility.icon
+                                    .font(.largeTitle)
+                            }
                         }
                     }
                 }
@@ -50,6 +57,10 @@ struct ResortView: View {
         }
         .navigationTitle("\(resort.name), \(resort.country)")
         .navigationBarTitleDisplayMode(.inline)
+        .alert(selectedFacility?.name ?? "More information", isPresented: $isShowingAlert, presenting: selectedFacility) { _ in
+        } message : { facility in
+            Text(facility.description)
+        }
     }
 }
 
