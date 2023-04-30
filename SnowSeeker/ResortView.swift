@@ -12,6 +12,7 @@ struct ResortView: View {
     let resort : Resort
     @Environment (\.horizontalSizeClass) var sizeClass
     @Environment (\.dynamicTypeSize) var typeClass
+    @EnvironmentObject var favourite : Favourites
     @State private var isShowingAlert = false
     @State private var selectedFacility : Facility?
     

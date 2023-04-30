@@ -21,6 +21,7 @@ extension View {
 struct ContentView: View {
 
     let resorts : [Resort] = Bundle.main.decode("resorts.json")
+    @StateObject private var favorites = Favourites()
     @State private var searchText = ""
     
     var body: some View {
@@ -29,21 +30,40 @@ struct ContentView: View {
                 NavigationLink {
                     ResortView(resort: resort)
                 } label: {
-                    Image(resort.country)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 40, height: 20)
-                        .clipShape(RoundedRectangle(cornerRadius: 5))
-                        .overlay (
-                            RoundedRectangle(cornerRadius: 5)
-                                .stroke(lineWidth: 0.7)
-                        )
-                    VStack(alignment: .leading, content: {
-                        Text(resort.name)
-                            .font(.headline)
-                        Text("\(resort.runs) runs")
-                            .foregroundColor(.secondary)
-                    })
+                    HStack {
+                        Image(resort.country)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 40, height: 20)
+                            .clipShape(RoundedRectangle(cornerRadius: 5))
+                            .overlay (
+                                RoundedRectangle(cornerRadius: 5)
+                                    .stroke(lineWidth: 0.7)
+                            )
+                        VStack(alignment: .leading, content: {
+                            Text(resort.name)
+                                .font(.headline)
+                            Text("\(resort.runs) runs")
+                                .foregroundColor(.secondary)
+                        })
+                    }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                        if favorites.contain(resort) {
+                            Button {
+                                favorites.remove(resort)
+                            } label: {
+                                Label("Remove from favourite", systemImage: "heart.slash")
+                            }
+                            .tint(.red)
+                        } else {
+                            Button {
+                                favorites.add(resort)
+                            } label: {
+                                Label("Add to favourite", systemImage: "heart.fill")
+                            }
+                            .tint(.green)
+                        }
+                    }
                 }
             }
             .navigationTitle("Resorts")
@@ -52,6 +72,7 @@ struct ContentView: View {
             WelcomeView()
         }
         .phoneOnlyView()
+        .environmentObject(favorites)
     }
     
     var filteredList : [Resort] {
