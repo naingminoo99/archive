@@ -20,12 +20,12 @@ struct Facility : Identifiable {
         "Family": "person.3"
     ]
     
-    private let descriptions = [
-        "Accommodation": "This resort has popular on-site accommodation.",
-        "Beginners": "This resort has lots of ski schools.",
-        "Cross-country": "This resort has many cross-country ski routes.",
-        "Eco-friendly": "This resort has won an award for environmental friendliness.",
-        "Family": "This resort is popular with families."
+    let descriptions = [
+        "Accommodation": "This resort offers a variety of on-site accommodations to suit different preferences and budgets.",
+        "Beginners": "This resort is ideal for beginners with a wide range of ski schools and beginner-friendly slopes.",
+        "Cross-country": "This resort has an extensive network of cross-country ski routes with breathtaking views of the surrounding nature.",
+        "Eco-friendly": "This resort is committed to sustainability and has received recognition for its environmentally friendly practices.",
+        "Family": "This resort is perfect for families with activities and amenities that cater to both kids and adults."
     ]
 
     var icon : some View {
