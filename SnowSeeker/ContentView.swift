@@ -46,20 +46,26 @@ struct ContentView: View {
                             Text("\(resort.runs) runs")
                                 .foregroundColor(.secondary)
                         })
+                        
+                        if favorites.contain(resort) {
+                            Spacer()
+                            Image(systemName: "star.circle.fill")
+                                .foregroundColor(.indigo)
+                        }
                     }
                     .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                         if favorites.contain(resort) {
                             Button {
                                 favorites.remove(resort)
                             } label: {
-                                Label("Remove from favourite", systemImage: "heart.slash")
+                                Label("Remove from favourite", systemImage: "star.slash")
                             }
                             .tint(.red)
                         } else {
                             Button {
                                 favorites.add(resort)
                             } label: {
-                                Label("Add to favourite", systemImage: "heart.fill")
+                                Label("Add to favourite", systemImage: "star.fill")
                             }
                             .tint(.green)
                         }
