@@ -10,7 +10,9 @@ import SwiftUI
 struct ResortView: View {
     
     let resort : Resort
-    
+    @Environment (\.horizontalSizeClass) var sizeClass
+    @Environment (\.dynamicTypeSize) var typeClass
+
     var body: some View {
         ScrollView {
             VStack (alignment: .leading, spacing: 0) {
@@ -19,8 +21,13 @@ struct ResortView: View {
                     .scaledToFit()
                 
                 HStack {
-                    ResortDetailView(resort: resort)
-                    SkiDetailView(resort: resort)
+                    if sizeClass == .compact && typeClass > .large {
+                        VStack (spacing: 10) { ResortDetailView(resort: resort)}
+                        VStack (spacing: 10) { SkiDetailView(resort: resort)}
+                    } else {
+                        ResortDetailView(resort: resort)
+                        SkiDetailView(resort: resort)
+                    }
                 }
                 .padding(.vertical)
                 .background(.primary.opacity(0.1))
