@@ -38,9 +38,12 @@ struct ResortView: View {
 
                     Text("Facilities")
                         .font(.headline)
-
-                    Text(resort.facilities, format: .list(type: .and))
-                        .padding(.vertical)
+                    HStack {
+                        ForEach(resort.facilityType) { facility in
+                            facility.icon
+                                .font(.largeTitle)
+                        }
+                    }
                 }
                 .padding(.horizontal)
             }

@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 struct Facility : Identifiable {
-    var id = UUID()
+    let id = UUID()
     var name : String
     
     private let icons = [

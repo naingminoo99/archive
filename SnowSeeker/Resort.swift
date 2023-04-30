@@ -21,6 +21,10 @@ struct Resort : Codable,Identifiable {
     let runs: Int
     let facilities: [String]
     
+    var facilityType : [Facility] {
+        facilities.map(Facility.init)
+    }
+    
     var resortSize : String {
         switch size {
         case 2 :
