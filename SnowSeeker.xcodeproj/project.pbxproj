@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		767C57D529FE023F00D7C64A /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767C57D429FE023F00D7C64A /* WelcomeView.swift */; };
 		94AD5C5B29F9FD6500CD0D82 /* SnowSeekerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AD5C5A29F9FD6500CD0D82 /* SnowSeekerApp.swift */; };
 		94AD5C5D29F9FD6500CD0D82 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AD5C5C29F9FD6500CD0D82 /* ContentView.swift */; };
 		94AD5C5F29F9FD6600CD0D82 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 94AD5C5E29F9FD6600CD0D82 /* Assets.xcassets */; };
@@ -17,6 +18,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		767C57D429FE023F00D7C64A /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		94AD5C5729F9FD6500CD0D82 /* SnowSeeker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnowSeeker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		94AD5C5A29F9FD6500CD0D82 /* SnowSeekerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnowSeekerApp.swift; sourceTree = "<group>"; };
 		94AD5C5C29F9FD6500CD0D82 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -60,6 +62,7 @@
 			children = (
 				94AD5C5A29F9FD6500CD0D82 /* SnowSeekerApp.swift */,
 				94AD5C5C29F9FD6500CD0D82 /* ContentView.swift */,
+				767C57D429FE023F00D7C64A /* WelcomeView.swift */,
 				94AD5C6B29FA15E500CD0D82 /* Resort.swift */,
 				94AD5C6D29FA162900CD0D82 /* Bundle-Decodable.swift */,
 				94AD5C6929FA0D7A00CD0D82 /* resorts.json */,
@@ -149,6 +152,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				767C57D529FE023F00D7C64A /* WelcomeView.swift in Sources */,
 				94AD5C5D29F9FD6500CD0D82 /* ContentView.swift in Sources */,
 				94AD5C6C29FA15E500CD0D82 /* Resort.swift in Sources */,
 				94AD5C5B29F9FD6500CD0D82 /* SnowSeekerApp.swift in Sources */,
