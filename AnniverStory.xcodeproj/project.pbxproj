@@ -14,6 +14,7 @@
 		944E97E92A2449010084A932 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97E82A2449010084A932 /* HomeView.swift */; };
 		944E97EB2A24490C0084A932 /* MemoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EA2A24490C0084A932 /* MemoriesView.swift */; };
 		944E97ED2A2449140084A932 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EC2A2449140084A932 /* SettingsView.swift */; };
+		944E97EF2A2475F40084A932 /* PulsatingHeartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EE2A2475F40084A932 /* PulsatingHeartView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		944E97E82A2449010084A932 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		944E97EA2A24490C0084A932 /* MemoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoriesView.swift; sourceTree = "<group>"; };
 		944E97EC2A2449140084A932 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		944E97EE2A2475F40084A932 /* PulsatingHeartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulsatingHeartView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +85,7 @@
 				944E97E82A2449010084A932 /* HomeView.swift */,
 				944E97EA2A24490C0084A932 /* MemoriesView.swift */,
 				944E97EC2A2449140084A932 /* SettingsView.swift */,
+				944E97EE2A2475F40084A932 /* PulsatingHeartView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -167,6 +170,7 @@
 				944E97ED2A2449140084A932 /* SettingsView.swift in Sources */,
 				944E97E92A2449010084A932 /* HomeView.swift in Sources */,
 				944E97EB2A24490C0084A932 /* MemoriesView.swift in Sources */,
+				944E97EF2A2475F40084A932 /* PulsatingHeartView.swift in Sources */,
 				944E97DA2A24489A0084A932 /* ContentView.swift in Sources */,
 				944E97D82A24489A0084A932 /* AnniverStoryApp.swift in Sources */,
 			);

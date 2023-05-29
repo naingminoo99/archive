@@ -38,6 +38,10 @@ struct HomeView: View {
             //            }
             // Wrap
             VStack {
+                
+                Spacer()
+                Spacer()
+
                 // 2 Image Stack
                 HStack (spacing: 20) {
                     Image("person1")
@@ -45,6 +49,10 @@ struct HomeView: View {
                         .scaledToFill()
                         .clipShape(Circle())
                         .frame(width: 160, height: 160)
+                    
+                    Image(systemName: "heart.fill")
+                        .font(.headline)
+                        .tint(.accentColor)
                     
                     Image("person2")
                         .resizable()
@@ -56,16 +64,20 @@ struct HomeView: View {
                 
                 Spacer()
                 
-                // Date Time LAbel
-                Text("4 Years 2 Months")
-                    .font(.largeTitle)
-                    .padding()
+                // Date Time Label
+                VStack (spacing: 20){
+                    Text("Together for")
+                        .font(.title)
+                    Text("4 Years 2 Months")
+                        .font(.largeTitle)
+                }
+                .padding()
                 
                 Spacer()
-                
+                Spacer()
+
             } // End Of Wrap
             .padding()
-            .navigationTitle("Together For")
         }
         
     }
