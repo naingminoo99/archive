@@ -14,8 +14,9 @@ struct WelcomeView: View {
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .padding(.top, 50)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
             
-            Text("Welcome to Our Anniversary App")
+            Text("Welcome to Anniverstory")
                 .font(.title)
                 .fontWeight(.bold)
                 .padding(.top, 30)
@@ -23,7 +24,7 @@ struct WelcomeView: View {
             Text("Celebrate and cherish your special moments with our anniversary app. Keep track of important dates, create memories, and make your anniversary truly memorable.")
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 20)
-                .padding()
+                .padding(.top, 20)
             
             Spacer()
             
