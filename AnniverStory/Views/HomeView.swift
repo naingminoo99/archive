@@ -45,7 +45,7 @@ struct HomeView: View {
                         .scaledToFill()
                         .clipShape(Circle())
                         .frame(width: 160, height: 160)
-
+                    
                     Image("person2")
                         .resizable()
                         .scaledToFill()
@@ -53,6 +53,13 @@ struct HomeView: View {
                         .frame(width: 150, height: 150)
                 }
                 .padding()
+                
+                Spacer()
+                
+                // Date Time LAbel
+                Text("4 Years 2 Months")
+                    .font(.largeTitle)
+                    .padding()
                 
                 Spacer()
                 
