@@ -24,7 +24,7 @@ struct WelcomeView: View {
             Text("Celebrate and cherish your special moments with our anniversary app. Keep track of important dates, create memories, and make your anniversary truly memorable.")
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 20)
-                .padding(.top, 20)
+                .padding(.vertical, 20)
             
             Spacer()
             
@@ -38,7 +38,7 @@ struct WelcomeView: View {
             .padding(.bottom, 40)
 
         }
-        .padding(.horizontal, 20)
+        .padding()
     }
 }
 
