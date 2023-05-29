@@ -7,9 +7,18 @@
 
 import Foundation
 
-enum Gender : String, Codable{
+enum Gender : String, Codable, CaseIterable{
     case male
     case female
+
+    func genderString() -> String {
+        switch self {
+        case .male:
+            return  "Male"
+        default:
+            return "Female"
+        }
+     }
 }
 
 
