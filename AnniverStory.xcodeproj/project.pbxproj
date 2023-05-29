@@ -11,6 +11,9 @@
 		944E97DA2A24489A0084A932 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97D92A24489A0084A932 /* ContentView.swift */; };
 		944E97DC2A24489B0084A932 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 944E97DB2A24489B0084A932 /* Assets.xcassets */; };
 		944E97E02A24489B0084A932 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 944E97DF2A24489B0084A932 /* Preview Assets.xcassets */; };
+		944E97E92A2449010084A932 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97E82A2449010084A932 /* HomeView.swift */; };
+		944E97EB2A24490C0084A932 /* MemoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EA2A24490C0084A932 /* MemoriesView.swift */; };
+		944E97ED2A2449140084A932 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EC2A2449140084A932 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,6 +23,9 @@
 		944E97DB2A24489B0084A932 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		944E97DD2A24489B0084A932 /* AnniverStory.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AnniverStory.entitlements; sourceTree = "<group>"; };
 		944E97DF2A24489B0084A932 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		944E97E82A2449010084A932 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		944E97EA2A24490C0084A932 /* MemoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoriesView.swift; sourceTree = "<group>"; };
+		944E97EC2A2449140084A932 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,8 +58,9 @@
 		944E97D62A24489A0084A932 /* AnniverStory */ = {
 			isa = PBXGroup;
 			children = (
+				944E97E72A2448C80084A932 /* Models */,
+				944E97E62A2448C30084A932 /* Views */,
 				944E97D72A24489A0084A932 /* AnniverStoryApp.swift */,
-				944E97D92A24489A0084A932 /* ContentView.swift */,
 				944E97DB2A24489B0084A932 /* Assets.xcassets */,
 				944E97DD2A24489B0084A932 /* AnniverStory.entitlements */,
 				944E97DE2A24489B0084A932 /* Preview Content */,
@@ -67,6 +74,24 @@
 				944E97DF2A24489B0084A932 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		944E97E62A2448C30084A932 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				944E97D92A24489A0084A932 /* ContentView.swift */,
+				944E97E82A2449010084A932 /* HomeView.swift */,
+				944E97EA2A24490C0084A932 /* MemoriesView.swift */,
+				944E97EC2A2449140084A932 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		944E97E72A2448C80084A932 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -139,6 +164,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				944E97ED2A2449140084A932 /* SettingsView.swift in Sources */,
+				944E97E92A2449010084A932 /* HomeView.swift in Sources */,
+				944E97EB2A24490C0084A932 /* MemoriesView.swift in Sources */,
 				944E97DA2A24489A0084A932 /* ContentView.swift in Sources */,
 				944E97D82A24489A0084A932 /* AnniverStoryApp.swift in Sources */,
 			);
