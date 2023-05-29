@@ -12,9 +12,16 @@ class Together : ObservableObject,Codable {
     let startDate : Date
     let person1 : Person
     let person2 : Person
-        
+    
     private let savePath = FileManager.documentDirectory.appendingPathComponent("savedData")
     
+    
+    var isEmpty : Bool {
+        return self.person1.name.count == 0
+    }
+    
+    
+    // - Data Load and Write
     init() {
         do {
             let data = try Data(contentsOf: savePath)

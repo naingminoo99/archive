@@ -10,6 +10,7 @@
 		941FE5FB2A247D1900209F38 /* Together.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941FE5FA2A247D1900209F38 /* Together.swift */; };
 		941FE5FD2A247D5C00209F38 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941FE5FC2A247D5C00209F38 /* Person.swift */; };
 		941FE5FF2A24868600209F38 /* FileManager-Directory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941FE5FE2A24868600209F38 /* FileManager-Directory.swift */; };
+		941FE6022A248D6000209F38 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941FE6012A248D6000209F38 /* WelcomeView.swift */; };
 		944E97D82A24489A0084A932 /* AnniverStoryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97D72A24489A0084A932 /* AnniverStoryApp.swift */; };
 		944E97DA2A24489A0084A932 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97D92A24489A0084A932 /* ContentView.swift */; };
 		944E97DC2A24489B0084A932 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 944E97DB2A24489B0084A932 /* Assets.xcassets */; };
@@ -24,6 +25,7 @@
 		941FE5FA2A247D1900209F38 /* Together.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Together.swift; sourceTree = "<group>"; };
 		941FE5FC2A247D5C00209F38 /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
 		941FE5FE2A24868600209F38 /* FileManager-Directory.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FileManager-Directory.swift"; sourceTree = "<group>"; };
+		941FE6012A248D6000209F38 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		944E97D42A24489A0084A932 /* AnniverStory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AnniverStory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		944E97D72A24489A0084A932 /* AnniverStoryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnniverStoryApp.swift; sourceTree = "<group>"; };
 		944E97D92A24489A0084A932 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -47,6 +49,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		941FE6002A248D4100209F38 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				941FE6012A248D6000209F38 /* WelcomeView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
 		944E97CB2A24489A0084A932 = {
 			isa = PBXGroup;
 			children = (
@@ -68,6 +78,7 @@
 			children = (
 				944E97E72A2448C80084A932 /* Models */,
 				944E97E62A2448C30084A932 /* Views */,
+				941FE6002A248D4100209F38 /* Onboarding */,
 				944E97D72A24489A0084A932 /* AnniverStoryApp.swift */,
 				941FE5FE2A24868600209F38 /* FileManager-Directory.swift */,
 				944E97DB2A24489B0084A932 /* Assets.xcassets */,
@@ -181,6 +192,7 @@
 				944E97EB2A24490C0084A932 /* MemoriesView.swift in Sources */,
 				944E97EF2A2475F40084A932 /* PulsatingHeartView.swift in Sources */,
 				944E97DA2A24489A0084A932 /* ContentView.swift in Sources */,
+				941FE6022A248D6000209F38 /* WelcomeView.swift in Sources */,
 				941FE5FF2A24868600209F38 /* FileManager-Directory.swift in Sources */,
 				941FE5FB2A247D1900209F38 /* Together.swift in Sources */,
 				941FE5FD2A247D5C00209F38 /* Person.swift in Sources */,

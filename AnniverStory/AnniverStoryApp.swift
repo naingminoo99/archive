@@ -9,9 +9,21 @@ import SwiftUI
 
 @main
 struct AnniverStoryApp: App {
+    
+    let appData = Together()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            
+            // New State
+            if(appData.isEmpty){
+                WelcomeView()
+            }
+            
+            // Has Data
+            else {
+                ContentView()
+            }
         }
     }
 }
