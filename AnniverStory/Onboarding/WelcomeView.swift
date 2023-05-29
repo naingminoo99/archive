@@ -9,7 +9,35 @@ import SwiftUI
 
 struct WelcomeView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            Image("logo")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .padding(.top, 50)
+            
+            Text("Welcome to Our Anniversary App")
+                .font(.title)
+                .fontWeight(.bold)
+                .padding(.top, 30)
+            
+            Text("Celebrate and cherish your special moments with our anniversary app. Keep track of important dates, create memories, and make your anniversary truly memorable.")
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 20)
+                .padding()
+            
+            Spacer()
+            
+            Button {
+                
+            } label: {
+                Label("Get Started", systemImage: "arrow.right")
+            }
+            .tint(.accentColor)
+            .buttonStyle(.borderedProminent)
+            .padding(.bottom, 40)
+
+        }
+        .padding(.horizontal, 20)
     }
 }
 
