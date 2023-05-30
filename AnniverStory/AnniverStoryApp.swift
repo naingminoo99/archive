@@ -23,6 +23,7 @@ struct AnniverStoryApp: App {
             // Has Data
             else {
                 ContentView()
+                    .environmentObject(appData)
             }
         }
     }

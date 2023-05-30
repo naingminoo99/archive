@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct HomeView: View {
+    
+    @EnvironmentObject var appData : Together
+    
     var body: some View {
         NavigationView {
             //            GeometryReader { geometry in
