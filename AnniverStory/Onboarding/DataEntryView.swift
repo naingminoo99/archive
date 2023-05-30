@@ -61,9 +61,15 @@ struct DataEntryView: View {
     }
     
     func save() {
-        var person1 = Person(name: name1, nickName: nickname1, dob: Date.now, gender: gender1)
-        var person2 = Person(name: name2, nickName: nickname2, dob: Date.now, gender: gender2)
+        let person1 = Person(name: name1, nickName: nickname1, dob: dob1, gender: gender1)
+        let person2 = Person(name: name2, nickName: nickname2, dob: dob2, gender: gender2)
         
+        var data = Together()
+        data.startDate = startDate
+        data.person1 = person1
+        data.person2 = person2
+        
+        data.save()
     }
 }
 

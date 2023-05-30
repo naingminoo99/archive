@@ -9,9 +9,9 @@ import Foundation
 
 class Together : ObservableObject,Codable {
 
-    let startDate : Date
-    let person1 : Person
-    let person2 : Person
+    var startDate : Date
+    var person1 : Person
+    var person2 : Person
     
     private let savePath = FileManager.documentDirectory.appendingPathComponent("savedData")
     
