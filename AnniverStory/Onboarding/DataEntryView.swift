@@ -11,10 +11,12 @@ struct DataEntryView: View {
     
     @State private var name1 = ""
     @State private var nickname1 = ""
-    
+    @State private var gender1 = Gender.male
+
     @State private var name2 = ""
     @State private var nickname2 = ""
-    
+    @State private var gender2 = Gender.female
+
     @State private var startDate = Date.now
     
     
@@ -23,11 +25,21 @@ struct DataEntryView: View {
             Section("Person 1") {
                 TextField("Name", text: $name1)
                 TextField("Nickname", text: $nickname1)
+                Picker("Gender", selection: $gender1) {
+                    ForEach(Gender.allCases, id: \.self) { gender in
+                        Text(gender.genderString()).tag(gender)
+                    }
+                }
             }
             
             Section("Person 2") {
                 TextField("Name", text: $name2)
                 TextField("Nickname", text: $nickname2)
+                Picker("Gender", selection: $gender1) {
+                    ForEach(Gender.allCases, id: \.self) { gender in
+                        Text(gender.genderString()).tag(gender)
+                    }
+                }
             }
             
             Section("Date") {
@@ -45,6 +57,8 @@ struct DataEntryView: View {
     }
     
     func save() {
+        var person1 = Person(name: name1, nickName: nickname1, dob: Date.now, gender: gender1)
+        var person2 = Person(name: name2, nickName: nickname2, dob: Date.now, gender: gender2)
         
     }
 }
