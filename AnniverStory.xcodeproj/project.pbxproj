@@ -20,6 +20,7 @@
 		944E97EB2A24490C0084A932 /* MemoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EA2A24490C0084A932 /* MemoriesView.swift */; };
 		944E97ED2A2449140084A932 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EC2A2449140084A932 /* SettingsView.swift */; };
 		944E97EF2A2475F40084A932 /* PulsatingHeartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944E97EE2A2475F40084A932 /* PulsatingHeartView.swift */; };
+		94F847872A25962300D5C070 /* PersonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94F847862A25962300D5C070 /* PersonView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +39,7 @@
 		944E97EA2A24490C0084A932 /* MemoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoriesView.swift; sourceTree = "<group>"; };
 		944E97EC2A2449140084A932 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		944E97EE2A2475F40084A932 /* PulsatingHeartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulsatingHeartView.swift; sourceTree = "<group>"; };
+		94F847862A25962300D5C070 /* PersonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +109,7 @@
 				944E97EA2A24490C0084A932 /* MemoriesView.swift */,
 				944E97EC2A2449140084A932 /* SettingsView.swift */,
 				944E97EE2A2475F40084A932 /* PulsatingHeartView.swift */,
+				94F847862A25962300D5C070 /* PersonView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -199,6 +202,7 @@
 				941FE6022A248D6000209F38 /* WelcomeView.swift in Sources */,
 				941FE5FF2A24868600209F38 /* FileManager-Directory.swift in Sources */,
 				941FE5FB2A247D1900209F38 /* Together.swift in Sources */,
+				94F847872A25962300D5C070 /* PersonView.swift in Sources */,
 				941FE5FD2A247D5C00209F38 /* Person.swift in Sources */,
 				944E97D82A24489A0084A932 /* AnniverStoryApp.swift in Sources */,
 			);

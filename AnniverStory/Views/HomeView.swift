@@ -47,21 +47,15 @@ struct HomeView: View {
 
                 // 2 Image Stack
                 HStack (spacing: 20) {
-                    Image("person1")
-                        .resizable()
-                        .scaledToFill()
-                        .clipShape(Circle())
-                        .frame(width: 160, height: 160)
+                    
+                    PersonView(person: appData.person1)
                     
                     Image(systemName: "heart.fill")
                         .font(.headline)
                         .tint(.accentColor)
-                    
-                    Image("person2")
-                        .resizable()
-                        .scaledToFill()
-                        .clipShape(Circle())
-                        .frame(width: 150, height: 150)
+                                        
+                    PersonView(person: appData.person2)
+
                 }
                 .padding()
                 

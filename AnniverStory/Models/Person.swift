@@ -36,4 +36,6 @@ struct Person : Identifiable, Codable {
         self.dob = dob
         self.gender = gender
     }
+    
+    static var example = Person(name: "John Doe", nickName: "Koko", dob: Date.now, gender: .male)
 }
