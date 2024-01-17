@@ -24,7 +24,14 @@
     padding: 1rem;
     border-radius: 0.75rem;
     text-align: center;
+    text-decoration: none; /* Remove underline or other decorations */
+    color: #333; /* Set your desired text color */
 }
+
+  .contact__card:hover {
+    color: #555; /* Set your desired hover text color */
+  }
+  
 
 .contact__card-icon {
     font-size: 2rem;
