@@ -17,7 +17,7 @@ const About = () => {
           <Info />
 
           <p className="about__description">
-          Experienced iOS developer skilled in both Swift and Objective-C and have a strong attention to detail. I believe that a great app not only functions well, but also looks and feels beautiful. In addition to my iOS development work, I work with cloud technologies like AWS and Firebase to create scalable and reliable apps. I also have a strong appreciation for design and aesthetics, which allows me to create apps that are intuitive, efficient, and a pleasure to use. Beyond my iOS work, I have experience in web development and enjoy taking on new challenges.If you're seeking an iOS developer with a keen sharp eye for detail and a passion for creating beautiful, intuitive app experiences, I would love to discuss how I can contribute to your team.
+          Organized, collaborative, and highly skilled iOS developer with 2 years of professional experience in a dynamic and deadline-driven work environment. Skilled in Swift, Objective-C, iOS/Mac development, and cloud services like AWS and Firebase.
           </p>
           <a download="" href={CV} className="button button--flex">
             Download CV
