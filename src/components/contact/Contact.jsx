@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import emailjs from '@emailjs/browser';
 import "./contact.css";
 
 const Contact = () => {
@@ -7,15 +6,6 @@ const Contact = () => {
 
   const sendEmail = (e) => {
     e.preventDefault();
-
-    emailjs
-      .sendForm(
-        "service_x1hewh5",
-        "template_2ki8hlo",
-        form.current,
-        "vxDcl4UI2jbOQBn6f"
-      )
-      e.target.reset()
   };
 
   return (
