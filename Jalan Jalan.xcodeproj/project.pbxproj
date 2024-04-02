@@ -7,20 +7,34 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9489C5A02BBB9D6600FBD9AA /* Jalan_JalanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C59F2BBB9D6600FBD9AA /* Jalan_JalanApp.swift */; };
+		9489C5A02BBB9D6600FBD9AA /* JalanJalan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C59F2BBB9D6600FBD9AA /* JalanJalan.swift */; };
 		9489C5A22BBB9D6600FBD9AA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5A12BBB9D6600FBD9AA /* ContentView.swift */; };
-		9489C5A42BBB9D6600FBD9AA /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5A32BBB9D6600FBD9AA /* Item.swift */; };
 		9489C5A62BBB9D6800FBD9AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9489C5A52BBB9D6800FBD9AA /* Assets.xcassets */; };
 		9489C5A92BBB9D6800FBD9AA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9489C5A82BBB9D6800FBD9AA /* Preview Assets.xcassets */; };
+		9489C5B42BBB9E7400FBD9AA /* DateType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B32BBB9E7400FBD9AA /* DateType.swift */; };
+		9489C5B62BBB9F3200FBD9AA /* Paakto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B52BBB9F3200FBD9AA /* Paakto.swift */; };
+		9489C5B82BBBA17B00FBD9AA /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */; };
+		9489C5BA2BBBA1F200FBD9AA /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B92BBBA1F200FBD9AA /* HomeView.swift */; };
+		9489C5BC2BBBA1FB00FBD9AA /* PaaktoList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5BB2BBBA1FB00FBD9AA /* PaaktoList.swift */; };
+		9489C5BE2BBBA5D200FBD9AA /* Coordinate2D.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5BD2BBBA5D200FBD9AA /* Coordinate2D.swift */; };
+		9489C5C02BBBA6BD00FBD9AA /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5BF2BBBA6BD00FBD9AA /* Location.swift */; };
+		9489C5C22BBBAD3C00FBD9AA /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5C12BBBAD3C00FBD9AA /* LocationManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		9489C59C2BBB9D6600FBD9AA /* Jalan Jalan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Jalan Jalan.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9489C59F2BBB9D6600FBD9AA /* Jalan_JalanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Jalan_JalanApp.swift; sourceTree = "<group>"; };
+		9489C59F2BBB9D6600FBD9AA /* JalanJalan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JalanJalan.swift; sourceTree = "<group>"; };
 		9489C5A12BBB9D6600FBD9AA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		9489C5A32BBB9D6600FBD9AA /* Item.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
 		9489C5A52BBB9D6800FBD9AA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9489C5A82BBB9D6800FBD9AA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		9489C5B32BBB9E7400FBD9AA /* DateType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateType.swift; sourceTree = "<group>"; };
+		9489C5B52BBB9F3200FBD9AA /* Paakto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paakto.swift; sourceTree = "<group>"; };
+		9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
+		9489C5B92BBBA1F200FBD9AA /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		9489C5BB2BBBA1FB00FBD9AA /* PaaktoList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaaktoList.swift; sourceTree = "<group>"; };
+		9489C5BD2BBBA5D200FBD9AA /* Coordinate2D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinate2D.swift; sourceTree = "<group>"; };
+		9489C5BF2BBBA6BD00FBD9AA /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
+		9489C5C12BBBAD3C00FBD9AA /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,9 +67,12 @@
 		9489C59E2BBB9D6600FBD9AA /* Jalan Jalan */ = {
 			isa = PBXGroup;
 			children = (
-				9489C59F2BBB9D6600FBD9AA /* Jalan_JalanApp.swift */,
+				9489C5B22BBB9DC600FBD9AA /* Model */,
+				9489C5B02BBB9DA200FBD9AA /* Utilities */,
+				9489C5AF2BBB9D9C00FBD9AA /* Home */,
+				9489C5B12BBB9DA900FBD9AA /* List */,
+				9489C59F2BBB9D6600FBD9AA /* JalanJalan.swift */,
 				9489C5A12BBB9D6600FBD9AA /* ContentView.swift */,
-				9489C5A32BBB9D6600FBD9AA /* Item.swift */,
 				9489C5A52BBB9D6800FBD9AA /* Assets.xcassets */,
 				9489C5A72BBB9D6800FBD9AA /* Preview Content */,
 			);
@@ -68,6 +85,42 @@
 				9489C5A82BBB9D6800FBD9AA /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		9489C5AF2BBB9D9C00FBD9AA /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */,
+				9489C5B92BBBA1F200FBD9AA /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		9489C5B02BBB9DA200FBD9AA /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				9489C5C12BBBAD3C00FBD9AA /* LocationManager.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		9489C5B12BBB9DA900FBD9AA /* List */ = {
+			isa = PBXGroup;
+			children = (
+				9489C5BB2BBBA1FB00FBD9AA /* PaaktoList.swift */,
+			);
+			path = List;
+			sourceTree = "<group>";
+		};
+		9489C5B22BBB9DC600FBD9AA /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				9489C5BF2BBBA6BD00FBD9AA /* Location.swift */,
+				9489C5B52BBB9F3200FBD9AA /* Paakto.swift */,
+				9489C5B32BBB9E7400FBD9AA /* DateType.swift */,
+				9489C5BD2BBBA5D200FBD9AA /* Coordinate2D.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -141,8 +194,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				9489C5A22BBB9D6600FBD9AA /* ContentView.swift in Sources */,
-				9489C5A42BBB9D6600FBD9AA /* Item.swift in Sources */,
-				9489C5A02BBB9D6600FBD9AA /* Jalan_JalanApp.swift in Sources */,
+				9489C5B42BBB9E7400FBD9AA /* DateType.swift in Sources */,
+				9489C5C22BBBAD3C00FBD9AA /* LocationManager.swift in Sources */,
+				9489C5B62BBB9F3200FBD9AA /* Paakto.swift in Sources */,
+				9489C5BE2BBBA5D200FBD9AA /* Coordinate2D.swift in Sources */,
+				9489C5C02BBBA6BD00FBD9AA /* Location.swift in Sources */,
+				9489C5BC2BBBA1FB00FBD9AA /* PaaktoList.swift in Sources */,
+				9489C5BA2BBBA1F200FBD9AA /* HomeView.swift in Sources */,
+				9489C5A02BBB9D6600FBD9AA /* JalanJalan.swift in Sources */,
+				9489C5B82BBBA17B00FBD9AA /* AppTabView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -279,6 +339,9 @@
 				DEVELOPMENT_TEAM = 2ULBBVD58V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Need to show map";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Need to show map";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Need to show map";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -308,6 +371,9 @@
 				DEVELOPMENT_TEAM = 2ULBBVD58V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Need to show map";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Need to show map";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Need to show map";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

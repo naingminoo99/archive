@@ -9,10 +9,10 @@ import SwiftUI
 import SwiftData
 
 @main
-struct Jalan_JalanApp: App {
+struct JalanJalan: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Paakto.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +25,7 @@ struct Jalan_JalanApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppTabView()
         }
         .modelContainer(sharedModelContainer)
     }
