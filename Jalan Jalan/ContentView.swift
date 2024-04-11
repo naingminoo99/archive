@@ -8,7 +8,7 @@
 import SwiftUI
 import SwiftData
 
-struct ContentView: View {
+struct PaaktoList: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Paakto]
 
@@ -52,6 +52,6 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    PaaktoList()
         .modelContainer(for: Paakto.self, inMemory: true)
 }

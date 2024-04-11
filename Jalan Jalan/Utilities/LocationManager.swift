@@ -9,7 +9,7 @@ import SwiftUI
 import MapKit
 import Observation
 
-@Observable
-final class TPLocationManager: NSObject, CLLocationManagerDelegate {
-    
-}
+//@Observable
+//final class TPLocationManager: NSObject, CLLocationManagerDelegate {
+//    
+//}
