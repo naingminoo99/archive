@@ -23,7 +23,7 @@ struct SearchSuggestion: Identifiable {
 class GooglePlacesManager {
     
     // MARK: Properties
-    var places: [SearchSuggestion] = []
+    var suggestions: [SearchSuggestion] = []
     var selectedPlace: Location?
     
     static let shared = GooglePlacesManager()
@@ -60,7 +60,7 @@ class GooglePlacesManager {
                         identifier: $0.placeID
                     )
                 }
-                self.places = places
+                self.suggestions = places
             }
     }
     
@@ -75,10 +75,6 @@ class GooglePlacesManager {
             guard let googlePlace = googlePlace, error == nil else {
                 return
             }
-            let coordinate = CLLocationCoordinate2D(
-                latitude: googlePlace.coordinate.latitude,
-                longitude: googlePlace.coordinate.longitude
-            )
             self.selectedPlace = Location.init(objcPlace: googlePlace)
         }
     }

@@ -25,19 +25,28 @@ enum Tab: Int, CaseIterable {
 struct AppTabView: View {
     
     @State private var selection: Tab = .home
-    
+    @Environment(Router.self) private var router
+
     var body: some View {
+        @Bindable var router = router
         TabView(selection: $selection) {
-            HomeView()
-                .tabItem { Tab.home.label }
-                .tag(Tab.home)
-            PaaktoList()
-                .tabItem { Tab.list.label }
-                .tag(Tab.list)
+            NavigationStack(path: $router.navPath) {
+                HomeView()
+            }
+            .tabItem { Tab.home.label }
+            .tag(Tab.home)
+            NavigationStack(path: $router.navPath) {
+                PaaktoList()
+            }
+            .tabItem { Tab.list.label }
+            .tag(Tab.list)
         }
     }
 }
 
 #Preview {
     AppTabView()
+        .environment(GooglePlacesManager.shared)
+        .environment(Router())
+        .environment(ThemeManager())
 }

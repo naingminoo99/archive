@@ -9,10 +9,8 @@ import SwiftUI
 import MapKit
 
 struct SheetView: View {
-    @State private var googlePlaceManager: GooglePlacesManager = GooglePlacesManager.shared
-    @State private var locationService = LocationService(completer: .init())
+    @Environment(GooglePlacesManager.self) private var googlePlaceManager
     @State private var search: String = ""
-    @Binding var searchResults: [SearchResult]
 
     var body: some View {
         VStack {
@@ -20,11 +18,8 @@ struct SheetView: View {
                 Image(systemName: "magnifyingglass")
                 TextField("Search for a restaurant", text: $search)
                     .autocorrectionDisabled()
-                    // 2
                     .onSubmit {
-                        Task {
-                            searchResults = (try? await locationService.search(with: search)) ?? []
-                        }
+                        googlePlaceManager.findPlaces(query: search)
                     }
             }
             .modifier(TextFieldGrayBackgroundColor())
@@ -32,23 +27,13 @@ struct SheetView: View {
             Spacer()
 
             List {
-                ForEach(googlePlaceManager.places, id: \.identifier) { place in
-//                    Button(action: { didTapOnCompletion(completion) }) {
-//                        VStack(alignment: .leading, spacing: 4) {
-//                            Text(completion.title)
-//                                .font(.headline)
-//                                .fontDesign(.rounded)
-//                            Text(completion.subTitle)
-//                            // What can we show?
-//                            if let url = completion.url {
-//                                Link(url.absoluteString, destination: url)
-//                                    .lineLimit(1)
-//                            }
-//                        }
-//                    }
+                ForEach(googlePlaceManager.suggestions) { place in
                     Text(place.name)
                         .font(.headline)
                         .fontDesign(.rounded)
+                        .onTapGesture {
+                            googlePlaceManager.resolveLocation(for: place)
+                        }
                     .listRowBackground(Color.clear)
                 }
             }
@@ -64,15 +49,6 @@ struct SheetView: View {
         .presentationBackground(.regularMaterial)
         .presentationBackgroundInteraction(.enabled(upThrough: .large))
     }
-
-    // 4
-    private func didTapOnCompletion(_ completion: SearchCompletions) {
-        Task {
-            if let singleLocation = try? await locationService.search(with: "\(completion.title) \(completion.subTitle)").first {
-                searchResults = [singleLocation]
-            }
-        }
-    }
 }
 
 struct TextFieldGrayBackgroundColor: ViewModifier {
@@ -86,5 +62,8 @@ struct TextFieldGrayBackgroundColor: ViewModifier {
 }
 
 #Preview {
-    SheetView(searchResults: .constant([SearchResult]()))
+    SheetView()
+        .environment(GooglePlacesManager.shared)
+        .environment(Router())
+        .environment(ThemeManager())
 }

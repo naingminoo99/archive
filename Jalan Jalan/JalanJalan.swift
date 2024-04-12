@@ -13,9 +13,10 @@ struct JalanJalan: App {
     
     // MARK: Properties
     @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
-    @State private var router: Router = .init()
-    @State private var theme: ThemeManager = .init()
-    
+    @State private var router: Router
+    @State private var theme: ThemeManager
+    @State private var gpm: GooglePlacesManager
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Paakto.self,
@@ -28,11 +29,20 @@ struct JalanJalan: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    init() {
+        GooglePlacesManager.setUp()
+        self._router = State(initialValue: Router())
+        self._theme = State(initialValue: ThemeManager())
+        self._gpm = State(initialValue: GooglePlacesManager.shared)
+    }
+    
 
     var body: some Scene {
         WindowGroup {
             AppTabView()
         }
+        .environment(gpm)
         .environment(router)
         .environment(theme)
         .modelContainer(sharedModelContainer)

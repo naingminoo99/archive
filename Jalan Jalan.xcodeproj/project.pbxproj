@@ -29,7 +29,7 @@
 		9489C5B82BBBA17B00FBD9AA /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */; };
 		9489C5BA2BBBA1F200FBD9AA /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B92BBBA1F200FBD9AA /* HomeView.swift */; };
 		9489C5BE2BBBA5D200FBD9AA /* Coordinate2D.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5BD2BBBA5D200FBD9AA /* Coordinate2D.swift */; };
-		9489C5C02BBBA6BD00FBD9AA /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5BF2BBBA6BD00FBD9AA /* Location.swift */; };
+		9489C5C02BBBA6BD00FBD9AA /* Place.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5BF2BBBA6BD00FBD9AA /* Place.swift */; };
 		9489C5C22BBBAD3C00FBD9AA /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5C12BBBAD3C00FBD9AA /* LocationManager.swift */; };
 /* End PBXBuildFile section */
 
@@ -56,7 +56,7 @@
 		9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
 		9489C5B92BBBA1F200FBD9AA /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		9489C5BD2BBBA5D200FBD9AA /* Coordinate2D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinate2D.swift; sourceTree = "<group>"; };
-		9489C5BF2BBBA6BD00FBD9AA /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
+		9489C5BF2BBBA6BD00FBD9AA /* Place.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Place.swift; sourceTree = "<group>"; };
 		9489C5C12BBBAD3C00FBD9AA /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -198,7 +198,7 @@
 		9489C5B22BBB9DC600FBD9AA /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				9489C5BF2BBBA6BD00FBD9AA /* Location.swift */,
+				9489C5BF2BBBA6BD00FBD9AA /* Place.swift */,
 				9489C5B52BBB9F3200FBD9AA /* Paakto.swift */,
 				9489C5B32BBB9E7400FBD9AA /* DateType.swift */,
 				9489C5BD2BBBA5D200FBD9AA /* Coordinate2D.swift */,
@@ -296,7 +296,7 @@
 				943E73CA2BC7D1C60074714B /* ThemeManager.swift in Sources */,
 				943E73C72BC7D18D0074714B /* LocationPickerCell.swift in Sources */,
 				943E73D12BC7D48F0074714B /* LocationService.swift in Sources */,
-				9489C5C02BBBA6BD00FBD9AA /* Location.swift in Sources */,
+				9489C5C02BBBA6BD00FBD9AA /* Place.swift in Sources */,
 				9489C5BA2BBBA1F200FBD9AA /* HomeView.swift in Sources */,
 				940126862BC8D4A800317A67 /* Location.swift in Sources */,
 				943E73C52BC7C46D0074714B /* NewPaktoView.swift in Sources */,
