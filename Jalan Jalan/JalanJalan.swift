@@ -10,6 +10,11 @@ import SwiftData
 
 @main
 struct JalanJalan: App {
+    
+    // MARK: Properties
+    @State private var router: Router = .init()
+    @State private var theme: ThemeManager = .init()
+    
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Paakto.self,
@@ -27,6 +32,8 @@ struct JalanJalan: App {
         WindowGroup {
             AppTabView()
         }
+        .environment(router)
+        .environment(theme)
         .modelContainer(sharedModelContainer)
     }
 }

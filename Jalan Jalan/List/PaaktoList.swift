@@ -10,6 +10,7 @@ import SwiftData
 
 struct PaaktoList: View {
     
+    @Environment(Router.self) private var router
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Paakto]
 
@@ -18,9 +19,9 @@ struct PaaktoList: View {
     @State private var showSearch = false
 
     // Filtered
-    
     var body: some View {
-        NavigationSplitView {
+        @Bindable var router = router
+        NavigationStack(path: $router.navPath) {
             List {
                 ForEach(items) { item in
                     Text(item.note)
@@ -53,15 +54,17 @@ struct PaaktoList: View {
             .navigationBarTitleDisplayMode(.inline)
             /// Search Bar
             .searchable(text: $searchText, isPresented: $showSearch)
-        } detail: {
-            Text("Select an item")
+            .navigationDestination(for: Routes.self) { route in
+                NewPaktoView()
+            }
         }
     }
 
     private func addItem() {
         withAnimation {
-            let newItem = Paakto()
-            modelContext.insert(newItem)
+//            let newItem = Paakto()
+//            modelContext.insert(newItem)
+            router.navigate(to: Routes.addNew)
         }
     }
 
@@ -76,5 +79,6 @@ struct PaaktoList: View {
 
 #Preview {
     PaaktoList()
+        .environment(Router.init())
         .modelContainer(for: Paakto.self, inMemory: true)
 }
