@@ -10,6 +10,9 @@
 		9401267C2BC8BFAD00317A67 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = 9401267B2BC8BFAD00317A67 /* GooglePlaces */; };
 		9401267F2BC8BFDE00317A67 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9401267E2BC8BFDE00317A67 /* AppDelegate.swift */; };
 		940126812BC8C02900317A67 /* GooglePlacesPrivacy.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 940126802BC8C02900317A67 /* GooglePlacesPrivacy.bundle */; };
+		940126842BC8C43F00317A67 /* GooglePlacesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 940126832BC8C43F00317A67 /* GooglePlacesManager.swift */; };
+		940126862BC8D4A800317A67 /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = 940126852BC8D4A800317A67 /* Location.swift */; };
+		940126892BC8D64C00317A67 /* Extension+CLLocation2d.swift in Sources */ = {isa = PBXBuildFile; fileRef = 940126882BC8D64C00317A67 /* Extension+CLLocation2d.swift */; };
 		943E73C32BC7C2EC0074714B /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943E73C22BC7C2EC0074714B /* Router.swift */; };
 		943E73C52BC7C46D0074714B /* NewPaktoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943E73C42BC7C46D0074714B /* NewPaktoView.swift */; };
 		943E73C72BC7D18D0074714B /* LocationPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943E73C62BC7D18D0074714B /* LocationPickerCell.swift */; };
@@ -33,6 +36,9 @@
 /* Begin PBXFileReference section */
 		9401267E2BC8BFDE00317A67 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		940126802BC8C02900317A67 /* GooglePlacesPrivacy.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = GooglePlacesPrivacy.bundle; sourceTree = "<group>"; };
+		940126832BC8C43F00317A67 /* GooglePlacesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GooglePlacesManager.swift; sourceTree = "<group>"; };
+		940126852BC8D4A800317A67 /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
+		940126882BC8D64C00317A67 /* Extension+CLLocation2d.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension+CLLocation2d.swift"; sourceTree = "<group>"; };
 		943E73C22BC7C2EC0074714B /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 		943E73C42BC7C46D0074714B /* NewPaktoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPaktoView.swift; sourceTree = "<group>"; };
 		943E73C62BC7D18D0074714B /* LocationPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerCell.swift; sourceTree = "<group>"; };
@@ -72,6 +78,24 @@
 				9401267E2BC8BFDE00317A67 /* AppDelegate.swift */,
 			);
 			path = AppDelegate;
+			sourceTree = "<group>";
+		};
+		940126822BC8C42B00317A67 /* GooglePlaces */ = {
+			isa = PBXGroup;
+			children = (
+				940126872BC8D61A00317A67 /* Extensions */,
+				940126832BC8C43F00317A67 /* GooglePlacesManager.swift */,
+				940126852BC8D4A800317A67 /* Location.swift */,
+			);
+			path = GooglePlaces;
+			sourceTree = "<group>";
+		};
+		940126872BC8D61A00317A67 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				940126882BC8D64C00317A67 /* Extension+CLLocation2d.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 		943E73C12BC7C2C70074714B /* Navigation */ = {
@@ -119,6 +143,7 @@
 		9489C59E2BBB9D6600FBD9AA /* Jalan Jalan */ = {
 			isa = PBXGroup;
 			children = (
+				940126822BC8C42B00317A67 /* GooglePlaces */,
 				940126802BC8C02900317A67 /* GooglePlacesPrivacy.bundle */,
 				9401267D2BC8BFC100317A67 /* AppDelegate */,
 				943E73C82BC7D1B40074714B /* Utility */,
@@ -258,6 +283,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				940126842BC8C43F00317A67 /* GooglePlacesManager.swift in Sources */,
 				9489C5A22BBB9D6600FBD9AA /* PaaktoList.swift in Sources */,
 				9489C5B42BBB9E7400FBD9AA /* DateType.swift in Sources */,
 				943E73C32BC7C2EC0074714B /* Router.swift in Sources */,
@@ -266,11 +292,13 @@
 				9489C5BE2BBBA5D200FBD9AA /* Coordinate2D.swift in Sources */,
 				943E73CD2BC7D3FC0074714B /* SearchableMap.swift in Sources */,
 				943E73CF2BC7D4380074714B /* SheetView.swift in Sources */,
+				940126892BC8D64C00317A67 /* Extension+CLLocation2d.swift in Sources */,
 				943E73CA2BC7D1C60074714B /* ThemeManager.swift in Sources */,
 				943E73C72BC7D18D0074714B /* LocationPickerCell.swift in Sources */,
 				943E73D12BC7D48F0074714B /* LocationService.swift in Sources */,
 				9489C5C02BBBA6BD00FBD9AA /* Location.swift in Sources */,
 				9489C5BA2BBBA1F200FBD9AA /* HomeView.swift in Sources */,
+				940126862BC8D4A800317A67 /* Location.swift in Sources */,
 				943E73C52BC7C46D0074714B /* NewPaktoView.swift in Sources */,
 				9489C5A02BBB9D6600FBD9AA /* JalanJalan.swift in Sources */,
 				9401267F2BC8BFDE00317A67 /* AppDelegate.swift in Sources */,

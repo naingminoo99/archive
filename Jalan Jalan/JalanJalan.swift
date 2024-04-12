@@ -12,6 +12,7 @@ import SwiftData
 struct JalanJalan: App {
     
     // MARK: Properties
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var router: Router = .init()
     @State private var theme: ThemeManager = .init()
     

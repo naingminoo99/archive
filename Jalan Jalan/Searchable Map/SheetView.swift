@@ -9,6 +9,7 @@ import SwiftUI
 import MapKit
 
 struct SheetView: View {
+    @State private var googlePlaceManager: GooglePlacesManager = GooglePlacesManager.shared
     @State private var locationService = LocationService(completer: .init())
     @State private var search: String = ""
     @Binding var searchResults: [SearchResult]
@@ -31,20 +32,23 @@ struct SheetView: View {
             Spacer()
 
             List {
-                ForEach(locationService.completions) { completion in
-                    Button(action: { didTapOnCompletion(completion) }) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(completion.title)
-                                .font(.headline)
-                                .fontDesign(.rounded)
-                            Text(completion.subTitle)
-                            // What can we show?
-                            if let url = completion.url {
-                                Link(url.absoluteString, destination: url)
-                                    .lineLimit(1)
-                            }
-                        }
-                    }
+                ForEach(googlePlaceManager.places, id: \.identifier) { place in
+//                    Button(action: { didTapOnCompletion(completion) }) {
+//                        VStack(alignment: .leading, spacing: 4) {
+//                            Text(completion.title)
+//                                .font(.headline)
+//                                .fontDesign(.rounded)
+//                            Text(completion.subTitle)
+//                            // What can we show?
+//                            if let url = completion.url {
+//                                Link(url.absoluteString, destination: url)
+//                                    .lineLimit(1)
+//                            }
+//                        }
+//                    }
+                    Text(place.name)
+                        .font(.headline)
+                        .fontDesign(.rounded)
                     .listRowBackground(Color.clear)
                 }
             }
@@ -52,7 +56,7 @@ struct SheetView: View {
             .scrollContentBackground(.hidden)
         }
         .onChange(of: search) {
-            locationService.update(queryFragment: search)
+            googlePlaceManager.findPlaces(query: search)
         }
         .padding()
         .interactiveDismissDisabled()
