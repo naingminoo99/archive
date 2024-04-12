@@ -26,8 +26,8 @@ struct HomeView: View {
     @State private var scene: MKLookAroundScene?
 
     var body: some View {
-        @Bindable var googleplaceManager = gpm
-        Map(position: $position, selection: $googleplaceManager.selectedPlace) {
+        @Bindable var gpm = gpm
+        Map(position: $position, selection: $gpm.selectedPlace) {
             UserAnnotation()
             if let selection = gpm.selectedPlace {
                 Marker(coordinate: selection.coordinate) {
