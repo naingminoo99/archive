@@ -15,19 +15,18 @@ struct HomeView: View {
     @Environment(Router.self) private var router
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     
+    // Selection
+    @State private var selectedPlace: Location?
+
     // Search
     @State private var searchText = ""
     @State private var showSearch = false
-
-    // SHEET
-    @State var selectedDetent: PresentationDetent = .fraction(0.3)
-    @State private var isSheetPresented: Bool = true
     
     @State private var scene: MKLookAroundScene?
 
     var body: some View {
         @Bindable var gpm = gpm
-        Map(position: $position, selection: $gpm.selectedPlace) {
+        Map(position: $position, selection: $selectedPlace) {
             UserAnnotation()
             if let selection = gpm.selectedPlace {
                 Marker(coordinate: selection.coordinate) {
@@ -43,22 +42,19 @@ struct HomeView: View {
             MapCompass()
         }
         .background(ignoresSafeAreaEdges: .top )
-//        .onChange(of: googleplaceManager.selectedPlace) {
-//            isSheetPresented = googleplaceManager.selectedPlace == nil
-//        }
-//        .onChange(of: searchResults) {
-//            if let firstResult = searchResults.first, searchResults.count == 1 {
-//                selectedLocation = firstResult
-//            }
-//        }
-//        .sheet(isPresented: $isSheetPresented) {
-//            SheetView()
-//                .presentationDetents([.fraction(0.3), .large], selection: $selectedDetent)
-//        }
         .navigationTitle("Places")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    router.navigate(to: Routes.list)
+                } label : {
+                    Label("All Places", systemImage: "list.bullet.clipboard")
+                }
+            }
+        }
         /// Search Bar
         .searchable(text: $searchText, isPresented: $showSearch)
         .searchSuggestions {
@@ -66,17 +62,41 @@ struct HomeView: View {
                 Text(suggestion.name)
                     .onTapGesture {
                         gpm.resolveLocation(for: suggestion)
+                        showSearch.toggle()
                     }
-//                    .searchCompletion(suggestion.name)
             }
         }
         .onChange(of: searchText) {
             gpm.findPlaces(query: searchText)
         }
-//        .onSubmit(of: .search) { // 1
-//            print("submit")
-//            gpm.resolveLocation(for: <#T##SearchSuggestion#>)
-//        }
+        .onChange(of: gpm.selectedPlace) {
+            if let coordinate = gpm.selectedPlace?.coordinate {
+                self.position = .camera(MapCamera(centerCoordinate: coordinate, distance: 500))
+            }
+        }
+        /// Sheet
+        .sheet(item: $selectedPlace, onDismiss: {
+            
+        }, content: { location in
+            GooglePlaceDetailsView(location)
+                .interactiveDismissDisabled()
+                .presentationDetents([.fraction(0.3), .medium, .large])
+                .presentationBackgroundInteraction(
+                    .enabled(upThrough: .large)
+                )
+                .presentationBackground(.regularMaterial)
+        })
+
+        .navigationDestination(for: Routes.self) { route in
+            switch route {
+            case .list:
+                PaaktoList()
+            case .addNew:
+                NewPaktoView()
+//            default:
+//                ContentUnavailableView("Error", image: "warning")
+            }
+        }
         .onAppear {
             CLLocationManager().requestWhenInUseAuthorization()
         }

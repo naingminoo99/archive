@@ -44,10 +44,10 @@ class GooglePlacesManager {
     
     public func findPlaces(query: String) {
         let filter = GMSAutocompleteFilter()
-        filter.type = .geocode
+        filter.types = []
         client.findAutocompletePredictions(
             fromQuery: query,
-            filter: nil,
+            filter: filter,
             sessionToken: nil) {
                 results,
                 error in
@@ -67,7 +67,7 @@ class GooglePlacesManager {
     func resolveLocation(for place: SearchSuggestion) {
         client.fetchPlace(
             fromPlaceID: place.identifier,
-            placeFields: .coordinate,
+            placeFields: .all,
             sessionToken: nil
         ) {
             googlePlace,
@@ -75,7 +75,9 @@ class GooglePlacesManager {
             guard let googlePlace = googlePlace, error == nil else {
                 return
             }
-            self.selectedPlace = Location.init(objcPlace: googlePlace)
+            DispatchQueue.main.async {
+                self.selectedPlace = Location.init(objcPlace: googlePlace)
+            }
         }
     }
 }

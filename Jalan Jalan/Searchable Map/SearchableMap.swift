@@ -11,7 +11,7 @@ import MapKit
 struct SearchableMap: View {
     
     @Environment(GooglePlacesManager.self) private var gpm
-    @State private var position = MapCameraPosition.automatic
+    @State private var position = MapCameraPosition.userLocation(fallback: .automatic)
     @State private var isSheetPresented: Bool = true
 
     @State private var scene: MKLookAroundScene?

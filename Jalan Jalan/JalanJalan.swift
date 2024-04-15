@@ -40,7 +40,9 @@ struct JalanJalan: App {
 
     var body: some Scene {
         WindowGroup {
-            AppTabView()
+            NavigationStack(path: $router.navPath) {
+                HomeView()
+            }
         }
         .environment(gpm)
         .environment(router)

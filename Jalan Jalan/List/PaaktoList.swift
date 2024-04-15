@@ -21,43 +21,39 @@ struct PaaktoList: View {
     // Filtered
     var body: some View {
         @Bindable var router = router
-        NavigationStack(path: $router.navPath) {
-            List {
-                ForEach(items) { item in
-                    Text(item.note)
-                }
-                .onDelete(perform: deleteItems)
+        List {
+            ForEach(items) { item in
+                Text(item.note)
             }
-            .overlay {
-                ZStack {
-                    if items.isEmpty {
-                        if searchText.isEmpty {
-                            ContentUnavailableView("No Entry",systemImage: "wind",description: Text("Click the plus icon to create new entry"))
-                        } else {
-                            ContentUnavailableView.search(text: searchText)
-                        }
+            .onDelete(perform: deleteItems)
+        }
+        .overlay {
+            ZStack {
+                if items.isEmpty {
+                    if searchText.isEmpty {
+                        ContentUnavailableView("No Entry",systemImage: "wind",description: Text("Click the plus icon to create new entry"))
+                    } else {
+                        ContentUnavailableView.search(text: searchText)
                     }
                 }
+            }
 
+        }
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                EditButton()
             }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
+            ToolbarItem {
+                Button(action: addItem) {
+                    Label("Add Item", systemImage: "plus")
                 }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-            .navigationTitle("Dates")
-            .navigationBarTitleDisplayMode(.inline)
-            /// Search Bar
-            .searchable(text: $searchText, isPresented: $showSearch)
-            .navigationDestination(for: Routes.self) { route in
-                NewPaktoView()
             }
         }
+        .navigationTitle("Dates")
+        .navigationBarTitleDisplayMode(.inline)
+        /// Search Bar
+        .searchable(text: $searchText, isPresented: $showSearch)
+
     }
 
     private func addItem() {

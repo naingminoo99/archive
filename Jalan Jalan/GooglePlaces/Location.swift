@@ -60,6 +60,36 @@ struct Location {
         self.iconImageURL = objcPlace.iconImageURL
     }
 
+    private init() {
+        self.name = "Sample Location"
+        self.placeID = "abcd1234"
+        self.coordinate = CLLocationCoordinate2D(latitude: 37.7749, longitude: -122.4194) // San Francisco coordinates
+        self.phoneNumber = "+1234567890"
+        self.formattedAddress = "123 Main St, San Francisco, CA"
+        self.rating = 4.5
+        self.priceLevel = .free
+        self.types = ["restaurant", "cafe"]
+        self.website = URL(string: "https://www.example.com")
+        self.attributions = NSAttributedString(string: "Attributions Placeholder")
+        self.viewportInfo = nil
+        self.addressComponents = nil
+        self.plusCode = nil
+        self.openingHours = nil
+        self.currentOpeningHours = nil
+        self.secondaryOpeningHours = nil
+        self.userRatingsTotal = 100
+        self.photos = nil
+        self.UTCOffsetMinutes = nil
+        self.businessStatus = .operational
+        self.editorialSummary = "This is a sample location."
+        self.iconBackgroundColor = UIColor.blue
+        self.iconImageURL = URL(string: "https://www.example.com/image.png")
+    }
+    
+    static var dummy: Location {
+        self.init()
+    }
+
 }
 
 extension Location: Identifiable, Hashable {

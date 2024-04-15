@@ -7,7 +7,6 @@
 
 import SwiftUI
 import UIKit
-import GooglePlaces
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     
@@ -15,8 +14,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
     ) -> Bool {
-//        GooglePlacesManager.setUp()
-        GMSPlacesClient.provideAPIKey("AIzaSyCWJAJwYBpf6OZCu5iUOT08BYxtVVK-NiA")
+        GooglePlacesManager.setUp()
         UNUserNotificationCenter.current().delegate = self
         return true
     }
