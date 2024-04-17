@@ -18,12 +18,12 @@ struct GooglePlaceDetailsView: View {
     
     var body: some View {
         ScrollView(.vertical) {
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 10) {
                     
                     Text(location.name ?? "NA")
-                        .font(.largeTitle)
-//                        .fontDesign(.rounded)
+                        .font(.title)
+                        .fontWeight(.semibold)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .layoutPriority(1)
                     
@@ -41,9 +41,21 @@ struct GooglePlaceDetailsView: View {
                 Text(location.formattedAddress ?? "NA")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                
+                ScrollView(.horizontal) {
+                    location.placeTypeIndicator
+                    
+                    Spacer()
+                }
+                
+                GMSPlacePhotoWrapper(location)
+                    .contentMargins(.horizontal, 15, for: .scrollContent)
+                    .padding(.horizontal, -15.0)
+                
+                location.summaryView
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(10)
+            .padding(15)
         }
     }
 }

@@ -1,5 +1,5 @@
 {
-  "originHash" : "79dce5428caa1405ac606b31abf83743efd0ac04437577c389c94171977200ce",
+  "originHash" : "045efca5dd48c4d2a8899194a32ce1430af1bff6f835311c14410641216f6038",
   "pins" : [
     {
       "identity" : "ios-places-sdk",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "2a9c7305a0e5f83b9acdccfc74eb545ffeb476c3",
         "version" : "8.5.0"
+      }
+    },
+    {
+      "identity" : "kingfisher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/onevcat/Kingfisher",
+      "state" : {
+        "revision" : "5b92f029fab2cce44386d28588098b5be0824ef5",
+        "version" : "7.11.0"
       }
     }
   ],

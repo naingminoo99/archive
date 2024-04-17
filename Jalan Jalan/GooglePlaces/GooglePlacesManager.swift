@@ -80,4 +80,8 @@ class GooglePlacesManager {
             }
         }
     }
+    
+//    func fetchImages(place: GMSPlace) {
+//        client.loadPlacePhoto(<#T##photoMetadata: GMSPlacePhotoMetadata##GMSPlacePhotoMetadata#>, callback: <#T##GMSPlacePhotoImageResultCallback##GMSPlacePhotoImageResultCallback##(UIImage?, (any Error)?) -> Void#>)
+//    }
 }

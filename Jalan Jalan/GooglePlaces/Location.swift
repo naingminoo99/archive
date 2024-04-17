@@ -8,6 +8,7 @@
 import GooglePlaces
 import CoreLocation
 import UIKit
+import SwiftUI
 
 struct Location {
     let name: String?
@@ -34,6 +35,61 @@ struct Location {
     let iconBackgroundColor: UIColor?
     let iconImageURL: URL?
     
+    // MARK: Computed
+    
+    var placeDescription: String? {
+        if let desc = types?.first {
+            return desc.replacingOccurrences(of: "_", with: " ").capitalized
+        }
+        return nil
+    }
+    
+    var photoMetaDatas: [WrappedGMSPlacePhotoMetaData] {
+        if let photos = photos {
+            return photos.map { p in
+                WrappedGMSPlacePhotoMetaData(metadata: p)
+            }
+        }
+        return []
+    }
+    
+    // MARK: Views
+    
+    @ViewBuilder
+    var placeTypeIndicator: some View {
+        VStack(spacing: 5) {
+            LazyImageView(url: iconImageURL, width: 30, height: 30, placeholderName: "marker")
+            
+            if let desc = placeDescription {
+                Text(desc)
+                    .font(.caption)
+            }
+        }
+    }
+    
+    @ViewBuilder
+    var summaryView: some View {
+        if let summary = editorialSummary {
+            VStack(alignment: .leading, spacing: 5) {
+                Label("Summary", systemImage: "text.word.spacing")
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                Text(summary)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.leading)
+            }
+            .padding()
+            .background(.backgroundCard)
+            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+            .foregroundStyle(.text)
+            
+        } else {
+            EmptyView()
+        }
+    }
+    
+    
+    // MARK: Innits
     init(objcPlace: GMSPlace) {
         self.name = objcPlace.name
         self.placeID = objcPlace.placeID
@@ -59,7 +115,7 @@ struct Location {
         self.iconBackgroundColor = objcPlace.iconBackgroundColor
         self.iconImageURL = objcPlace.iconImageURL
     }
-
+    
     private init() {
         self.name = "Sample Location"
         self.placeID = "abcd1234"
@@ -89,7 +145,7 @@ struct Location {
     static var dummy: Location {
         self.init()
     }
-
+    
 }
 
 extension Location: Identifiable, Hashable {
@@ -97,17 +153,17 @@ extension Location: Identifiable, Hashable {
     var id: String {
         self.placeID ?? UUID().uuidString
     }
-
+    
     // Implementing Hashable by providing a custom hashValue
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
-
+    
     // Implementing Equatable to compare two Location instances
     static func == (lhs: Location, rhs: Location) -> Bool {
         return lhs.id == rhs.id
     }
-
+    
     // Implementing Codable to support encoding and decoding
     enum CodingKeys: String, CodingKey {
         case name, placeID, coordinate, phoneNumber, formattedAddress
@@ -116,4 +172,9 @@ extension Location: Identifiable, Hashable {
         case secondaryOpeningHours, userRatingsTotal, photos, UTCOffsetMinutes
         case businessStatus, editorialSummary, iconBackgroundColor, iconImageURL
     }
+}
+
+struct WrappedGMSPlacePhotoMetaData: Identifiable {
+    var id = UUID()
+    var metadata: GMSPlacePhotoMetadata
 }
