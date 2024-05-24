@@ -31,7 +31,7 @@ struct AppTabView: View {
         @Bindable var router = router
         TabView(selection: $selection) {
             NavigationStack(path: $router.navPath) {
-                HomeView()
+                HomeMapView()
             }
             .tabItem { Tab.home.label }
             .tag(Tab.home)
