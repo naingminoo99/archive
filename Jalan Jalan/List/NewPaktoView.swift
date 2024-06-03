@@ -19,77 +19,81 @@ struct NewPaktoView: View {
     @State private var amount = ""
     @State private var rating = 5.0
 
+    let location: Location
+    init(_ location: Location) {
+        self.location = location
+    }
+    
     var body: some View {
-//        Form {
-//            
-//            Section {
-//                
-//            } header: {
-//                Text("Location")
-//            }
-//            
-//            Section(header: Text("Type")) {
-//                Picker("Type", selection: $selectedType) {
-//                    ForEach(DateType.allCases, id: \.self) { type in
-//                        Text(type.label).tag(type)
+        Form {
+            
+            Section {
+                LocationCell(location)
+            } header: {
+                Text("Location")
+            }
+            
+            Section(header: Text("Type")) {
+                Picker("Type", selection: $selectedType) {
+                    ForEach(DateType.allCases, id: \.self) { type in
+                        Text(type.label).tag(type)
+                    }
+                }
+                .pickerStyle(MenuPickerStyle())
+            }
+
+            Section(header: Text("Date")) {
+                DatePicker("Date", selection: $selectedDate, displayedComponents: .date)
+                    .datePickerStyle(DefaultDatePickerStyle())
+            }
+
+//            Section(header: Text("Place")) {
+//                Picker("Place", selection: $selectedPlace) {
+//                    ForEach(Place.allCases, id: \.self) { place in
+//                        Text(place.rawValue.capitalized).tag(place)
 //                    }
 //                }
 //                .pickerStyle(MenuPickerStyle())
 //            }
-//
-//            Section(header: Text("Date")) {
-//                DatePicker("Date", selection: $selectedDate, displayedComponents: .date)
-//                    .datePickerStyle(DefaultDatePickerStyle())
-//            }
-//
-////            Section(header: Text("Place")) {
-////                Picker("Place", selection: $selectedPlace) {
-////                    ForEach(Place.allCases, id: \.self) { place in
-////                        Text(place.rawValue.capitalized).tag(place)
-////                    }
-////                }
-////                .pickerStyle(MenuPickerStyle())
-////            }
-//
-//            Section(header: Text("Note")) {
-//                TextField("Enter note", text: $note)
-//            }
-//
-//            Section(header: Text("Amount")) {
-//                TextField("Enter amount", text: $amount)
-//                    .keyboardType(.numberPad)
-//            }
-//
-//            Section(header: Text("Rating")) {
-//                Stepper(value: $rating, in: 1...10, step: 0.5) {
-//                    Text("Rating: \(rating)")
-//                }
-//            }
-//
-//            Section {
-//                Button("Save") {
-//                    // Create a new Paakto item with the entered data
-////                    let newItem = Paakto(
-////                        type: selectedType,
-////                        date: selectedDate,
-////                        place: Place(name: "", location: Coordinate2D),
-////                        note: note,
-////                        amount: amount,
-////                        rating: rating
-////                    )
-//                    // Perform any additional actions with the new item (e.g., saving to a data store)
-////                    print("New Paakto item created: \(newItem)")
-//                    // Reset form fields if needed
-//                }
-//                .foregroundColor(.blue)
-//            }
-//        }
-        SearchableMap()
+
+            Section(header: Text("Note")) {
+                TextField("Enter note", text: $note)
+            }
+
+            Section(header: Text("Amount")) {
+                TextField("Enter amount", text: $amount)
+                    .keyboardType(.numberPad)
+            }
+
+            Section(header: Text("Rating")) {
+                Stepper(value: $rating, in: 1...10, step: 0.5) {
+                    Text("Rating: \(rating)")
+                }
+            }
+
+            Section {
+                Button("Save") {
+                    // Create a new Paakto item with the entered data
+//                    let newItem = Paakto(
+//                        type: selectedType,
+//                        date: selectedDate,
+//                        place: Place(name: "", location: Coordinate2D),
+//                        note: note,
+//                        amount: amount,
+//                        rating: rating
+//                    )
+                    // Perform any additional actions with the new item (e.g., saving to a data store)
+//                    print("New Paakto item created: \(newItem)")
+                    // Reset form fields if needed
+                }
+                .foregroundColor(.blue)
+            }
+        }
         .navigationTitle("New Paakto")
     }
 }
 
 #Preview {
-    NewPaktoView()
+    NewPaktoView(Location.dummy)
         .environment(Router.init())
 }

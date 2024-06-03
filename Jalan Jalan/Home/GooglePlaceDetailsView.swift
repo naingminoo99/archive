@@ -11,7 +11,8 @@ struct GooglePlaceDetailsView: View {
     
     let location: Location
     @Environment(\.dismiss) private var dismiss
-    
+    @Environment(Router.self) private var router
+
     init(_ location: Location) {
         self.location = location
     }
@@ -20,9 +21,8 @@ struct GooglePlaceDetailsView: View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 10) {
-                    
                     Text(location.name ?? "NA")
-                        .font(.title)
+                        .font(.title2)
                         .fontWeight(.semibold)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .layoutPriority(1)
@@ -48,11 +48,26 @@ struct GooglePlaceDetailsView: View {
                     Spacer()
                 }
                 
+                HStack {
+                    
+                    Button {
+                        self.dismiss()
+                        router.navigate(to: Routes.addNew(self.location))
+                    } label: {
+                        HorizontalLabel(title: "Create", systemImage: "folder.fill.badge.plus")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                }
+                
+                location.summaryView
+
                 GMSPlacePhotoWrapper(location)
                     .contentMargins(.horizontal, 15, for: .scrollContent)
                     .padding(.horizontal, -15.0)
                 
-                location.summaryView
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(15)

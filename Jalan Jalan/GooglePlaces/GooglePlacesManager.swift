@@ -79,6 +79,7 @@ class GooglePlacesManager {
             }
             DispatchQueue.main.async {
                 self.selectedPlace = Location.init(objcPlace: googlePlace)
+                self.suggestions = []
             }
         }
     }

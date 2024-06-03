@@ -75,7 +75,7 @@ struct Location {
                     .font(.caption)
                     .fontWeight(.semibold)
                 Text(summary)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
             }
             .padding()

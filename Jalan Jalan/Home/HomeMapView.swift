@@ -21,6 +21,10 @@ struct HomeMapView: View {
 
     @State var detent: PresentationDetent = .medium
 
+    // Search
+    @State private var searchText = ""
+    @State private var showSearch = false
+
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.navPath) {
@@ -42,8 +46,23 @@ struct HomeMapView: View {
             }
             .background(ignoresSafeAreaEdges: .top )
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarBackground(.hidden, for: .navigationBar)
+            .navigationTitle("Places")
+//            .toolbarBackground(.visible, for: .navigationBar)
+//            .toolbarBackground(.hidden, for: .navigationBar)
+            .searchable(text: $searchText, isPresented: $showSearch)
+            .searchSuggestions {
+                ForEach(gpm.suggestions) { suggestion in
+                    Button {
+                        gpm.resolveLocation(for: suggestion)
+                        showSearch.toggle()
+                    } label: {
+                        Text(suggestion.name)
+                    }
+                }
+            }
+            .onChange(of: searchText) {
+                gpm.findPlaces(query: searchText)
+            }
             .onChange(of: gpm.selectedPlace) { oldValue, newValue in
                 if let coordinate = gpm.selectedPlace?.coordinate {
                     self.position = .camera(MapCamera(centerCoordinate: coordinate, distance: 500))
@@ -55,21 +74,21 @@ struct HomeMapView: View {
             }, content: { location in
                 GooglePlaceDetailsView(location)
                     .interactiveDismissDisabled()
-                    .presentationDetents([.fraction(0.3), .medium, .large])
+                    .presentationDetents([.medium, .large])
                     .presentationBackgroundInteraction(
                         .enabled(upThrough: .large)
                     )
                     .presentationBackground(.regularMaterial)
             })
-            .sheet(isPresented: .constant(true)) {
-                HomeSheetView()
-                    .interactiveDismissDisabled()
-                    .presentationDetents([.fraction(0.2), .medium, .large], selection: $detent)
-                    .presentationBackgroundInteraction(
-                        .enabled(upThrough: .large)
-                    )
-                    .presentationBackground(.regularMaterial)
-            }
+//            .sheet(isPresented: .constant(true)) {
+//                HomeSheetView()
+//                    .interactiveDismissDisabled()
+//                    .presentationDetents([.fraction(0.2), .medium, .large], selection: $detent)
+//                    .presentationBackgroundInteraction(
+//                        .enabled(upThrough: .large)
+//                    )
+//                    .presentationBackground(.regularMaterial)
+//            }
             .onAppear {
                 CLLocationManager().requestWhenInUseAuthorization()
             }

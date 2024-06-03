@@ -15,40 +15,11 @@ struct HomeSheetView: View {
 
 //    @Binding var detent: PresentationDetent
     
-    // Search
-    @State private var searchText = ""
-    @State private var showSearch = false
 
     var body: some View {
         NavigationStack {
-            List {
-                
-            }
+//            .listStyle(.plain)
             /// Search Bar
-            .searchable(text: $searchText, isPresented: $showSearch)
-            .searchSuggestions {
-                ForEach(gpm.suggestions) { suggestion in
-                    Button {
-                        gpm.resolveLocation(for: suggestion)
-                        showSearch.toggle()
-                    } label: {
-                        Text(suggestion.name)
-                    }
-                }
-            }
-    //        .searchSuggestions {
-    //            ForEach(gpm.suggestions) { suggestion in
-    //                Text(suggestion.name)
-    //                    .onTapGesture {
-    //                        gpm.selectedPlace = nil
-    //                        gpm.resolveLocation(for: suggestion)
-    //                        showSearch.toggle()
-    //                    }
-    //            }
-    //        }
-            .onChange(of: searchText) {
-                gpm.findPlaces(query: searchText)
-            }
         }
     }
 }

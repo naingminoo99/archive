@@ -44,7 +44,7 @@ struct PaaktoList: View {
                 EditButton()
             }
             ToolbarItem {
-                Button(action: addItem) {
+                Button(action: {}) {
                     Label("Add Item", systemImage: "plus")
                 }
             }
@@ -56,13 +56,6 @@ struct PaaktoList: View {
 
     }
 
-    private func addItem() {
-        withAnimation {
-//            let newItem = Paakto()
-//            modelContext.insert(newItem)
-            router.navigate(to: Routes.addNew)
-        }
-    }
 
     private func deleteItems(offsets: IndexSet) {
         withAnimation {

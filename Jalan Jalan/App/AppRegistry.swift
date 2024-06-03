@@ -22,8 +22,8 @@ extension View {
             switch route {
             case .list:
                 PaaktoList()
-            case .addNew:
-                NewPaktoView()
+            case .addNew(let location):
+                NewPaktoView(location)
             case .locationDetails(let location):
                 GooglePlaceDetailsView(location)
             }
