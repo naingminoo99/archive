@@ -29,7 +29,6 @@ struct HomeSheetView: View {
             .searchSuggestions {
                 ForEach(gpm.suggestions) { suggestion in
                     Button {
-                        gpm.selectedPlace = nil
                         gpm.resolveLocation(for: suggestion)
                         showSearch.toggle()
                     } label: {

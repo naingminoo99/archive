@@ -24,6 +24,8 @@ extension View {
                 PaaktoList()
             case .addNew:
                 NewPaktoView()
+            case .locationDetails(let location):
+                GooglePlaceDetailsView(location)
             }
         }
     }

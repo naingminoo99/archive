@@ -23,16 +23,16 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "9877EB79-70C1-4518-8F9F-548AB5C3C355"
+            uuid = "1DE9B5D0-F432-4430-AB83-5F9FBEB1DF54"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Jalan Jalan/Home/GMSPlacePhotoView.swift"
+            filePath = "Jalan Jalan/GooglePlaces/GooglePlacesManager.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "57"
-            endingLineNumber = "57"
-            landmarkName = "loadPhoto()"
+            startingLineNumber = "81"
+            endingLineNumber = "81"
+            landmarkName = "resolveLocation(for:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

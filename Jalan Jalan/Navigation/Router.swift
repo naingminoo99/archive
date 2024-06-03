@@ -9,7 +9,9 @@ import SwiftUI
 
 enum Routes: Hashable {
     // Home
-    case list,addNew
+    case list,
+         addNew,
+         locationDetails(Location)
 }
 
 @Observable
