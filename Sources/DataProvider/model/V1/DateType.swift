@@ -49,30 +49,30 @@ public enum DateType: CaseIterable, Codable {
     public var foregroundColor: Color {
         switch self {
         case .casual:
-            return Color(red: 255/255, green: 192/255, blue: 203/255) // Darker Pink
+            return Color(red: 60/255, green: 179/255, blue: 113/255) // Darker Medium Sea Green
         case .movie:
-            return Color(red: 135/255, green: 206/255, blue: 235/255) // Darker Blue
+            return Color(red: 100/255, green: 149/255, blue: 237/255) // Darker Cornflower Blue
         case .restaurant:
-            return Color(red: 152/255, green: 251/255, blue: 152/255) // Darker Green
+            return Color(red: 255/255, green: 105/255, blue: 180/255) // Darker Pink
         case .foodCourt:
-            return Color(red: 255/255, green: 239/255, blue: 160/255) // Darker Yellow
+            return Color(red: 255/255, green: 223/255, blue: 0/255)   // Darker Goldenrod
         case .activity:
-            return Color(red: 255/255, green: 182/255, blue: 193/255) // Darker Coral
+            return Color(red: 255/255, green: 140/255, blue: 0/255)   // Darker Orange
         }
     }
     
     public var backgroundColor: Color {
         switch self {
         case .casual:
-            return Color(red: 255/255, green: 228/255, blue: 225/255) // Subtle Pastel Pink
+            return Color(red: 230/255, green: 248/255, blue: 230/255) // Subtle Pastel Medium Sea Green
         case .movie:
-            return Color(red: 230/255, green: 247/255, blue: 255/255) // Subtle Pastel Blue
+            return Color(red: 230/255, green: 247/255, blue: 255/255) // Subtle Pastel Cornflower Blue
         case .restaurant:
-            return Color(red: 234/255, green: 255/255, blue: 234/255) // Subtle Pastel Green
+            return Color(red: 255/255, green: 200/255, blue: 220/255) // Subtle Pastel Pink
         case .foodCourt:
-            return Color(red: 255/255, green: 250/255, blue: 210/255) // Subtle Pastel Yellow
+            return Color(red: 255/255, green: 250/255, blue: 205/255) // Subtle Pastel Goldenrod
         case .activity:
-            return Color(red: 255/255, green: 182/255, blue: 193/255) // Subtle Pastel Coral
+            return Color(red: 255/255, green: 210/255, blue: 150/255)   // Subtle Pastel Orange
         }
     }
 
