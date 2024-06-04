@@ -41,9 +41,24 @@ struct PaaktoCell: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
-        .background(paakto.type.backgroundColor)
+        .background(gradient)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .shadow(radius: 0.5)
+    }
+    
+    // gradident
+    var gradient: some View {
+        LinearGradient(
+            gradient: Gradient(
+                colors: [
+                    .backgroundCard,
+//                    .backgroundCard,
+                     paakto.type.backgroundColor
+                ]
+            ),
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
     }
 }
 

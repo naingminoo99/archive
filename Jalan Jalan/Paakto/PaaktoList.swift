@@ -27,6 +27,7 @@ struct PaaktoList: View {
                 PaaktoCell(item)
                     .listRowSeparator(.hidden, edges: .all)
                     .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 7.5, leading: 10, bottom: 7.5, trailing: 10))
             }
             .onDelete(perform: deleteItems)
         }
