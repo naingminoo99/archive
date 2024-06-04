@@ -35,7 +35,6 @@ class GooglePlacesManager {
     }
     
     private init() {
-        
     }
     
     static func setUp() {
@@ -45,6 +44,7 @@ class GooglePlacesManager {
     public func findPlaces(query: String) {
         let filter = GMSAutocompleteFilter()
         filter.types = []
+        filter.locationBias = GMSPlaceCircularLocationOption(CLLocationCoordinate2D(latitude: 1.290270, longitude: 103.851959), CLLocationDistance(10))
         client.findAutocompletePredictions(
             fromQuery: query,
             filter: filter,
