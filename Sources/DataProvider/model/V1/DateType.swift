@@ -25,18 +25,55 @@ public enum DateType: CaseIterable, Codable {
         }
     }
     
-    public var tagView: some View {
+    private var imageName: String {
         switch self {
         case .casual:
-            return Label("Casual", systemImage: "person.fill")
+            return "casual"
         case .movie:
-            return Label("Movie", systemImage: "film.fill")
+            return "movie"
         case .restaurant:
-            return Label("Restaurant", systemImage: "fork.knife")
+            return "restaurant"
         case .foodCourt:
-            return Label("Food Court", systemImage: "tray.fill")
+            return "foodCourt"
         case .activity:
-            return Label("Activity", systemImage: "sportscourt.fill")
+            return "activity"
         }
     }
+    
+    public var tagView: some View {
+        Image(imageName)
+            .renderingMode(.template)
+            .foregroundStyle(self.foregroundColor)
+    }
+
+    public var foregroundColor: Color {
+        switch self {
+        case .casual:
+            return Color(red: 255/255, green: 192/255, blue: 203/255) // Darker Pink
+        case .movie:
+            return Color(red: 135/255, green: 206/255, blue: 235/255) // Darker Blue
+        case .restaurant:
+            return Color(red: 152/255, green: 251/255, blue: 152/255) // Darker Green
+        case .foodCourt:
+            return Color(red: 255/255, green: 239/255, blue: 160/255) // Darker Yellow
+        case .activity:
+            return Color(red: 255/255, green: 182/255, blue: 193/255) // Darker Coral
+        }
+    }
+    
+    public var backgroundColor: Color {
+        switch self {
+        case .casual:
+            return Color(red: 255/255, green: 228/255, blue: 225/255) // Subtle Pastel Pink
+        case .movie:
+            return Color(red: 230/255, green: 247/255, blue: 255/255) // Subtle Pastel Blue
+        case .restaurant:
+            return Color(red: 234/255, green: 255/255, blue: 234/255) // Subtle Pastel Green
+        case .foodCourt:
+            return Color(red: 255/255, green: 250/255, blue: 210/255) // Subtle Pastel Yellow
+        case .activity:
+            return Color(red: 255/255, green: 182/255, blue: 193/255) // Subtle Pastel Coral
+        }
+    }
+
 }
