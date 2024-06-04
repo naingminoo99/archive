@@ -18,7 +18,7 @@ extension SchemaV1 {
         public var coordinate: Coordinate2D
         public var formattedAddress: String?
         
-        @Relationship(deleteRule: .cascade, inverse: \Paakto.place) var dates: [Paakto]?
+        @Relationship(deleteRule: .cascade, inverse: \Paakto.place) public var dates: [Paakto]?
         
         public init(
             name: String,
@@ -41,6 +41,14 @@ extension SchemaV1 {
                          formattedAddress: "123 Sample St, Sample City, Country")
         }
         
+        public var suggestedPlaceType: DateType {
+            self.dates?.first?.type ?? .casual
+        }
+        
+        public var pinImageName: String {
+            suggestedPlaceType.imageName
+        }
+
     }
 }
 

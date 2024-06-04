@@ -32,7 +32,7 @@ extension Coordinate2D {
         self.longitude = location.longitude
     }
     
-    var location: CLLocationCoordinate2D {
+    public var location: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 }

@@ -25,14 +25,16 @@ public enum DateType: CaseIterable, Codable {
         }
     }
     
-    private var imageName: String {
+    public var imageName: String {
         switch self {
         case .casual:
-            return "casual"
+//            return "casual"
+            return "twoPerson"
         case .movie:
             return "movie"
         case .restaurant:
-            return "restaurant"
+//            return "restaurant"
+            return "chef"
         case .foodCourt:
             return "foodCourt"
         case .activity:
