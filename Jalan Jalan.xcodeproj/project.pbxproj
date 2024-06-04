@@ -169,9 +169,9 @@
 		9489C59E2BBB9D6600FBD9AA /* Jalan Jalan */ = {
 			isa = PBXGroup;
 			children = (
+				941C8ED72C0EBC3E00325242 /* DataProvider */,
 				943692D52C00677E002826EC /* Jalan Jalan.entitlements */,
 				940126802BC8C02900317A67 /* GooglePlacesPrivacy.bundle */,
-				941C8ED72C0EBC3E00325242 /* DataProvider */,
 				940126822BC8C42B00317A67 /* GooglePlaces */,
 				94FA8F5D2BCFB5AD00E20AD3 /* MediaCache */,
 				9401267D2BC8BFC100317A67 /* AppDelegate */,

@@ -39,16 +39,16 @@ struct PaaktoCell: View {
                 }
             }
         }
-        .padding(10)
-        .background(.backgroundCard)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(paakto.type.backgroundColor)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .shadow(radius: 1)
+        .shadow(radius: 0.5)
     }
 }
 
 #Preview {
-    let dataProvider = DataProvider()
-    return PaaktoCell(Paakto.dummy)
-        .modelContainer(dataProvider.previewContainer)
-
+    PaaktoCell(Paakto.dummy)
+        .modelContainer(DataProvider.shared.previewContainer)
+    
 }
