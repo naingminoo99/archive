@@ -10,7 +10,7 @@ import CoreLocation
 import UIKit
 import SwiftUI
 
-struct Location {
+struct GooglePlaceModel {
     let name: String?
     let placeID: String?
     let coordinate: CLLocationCoordinate2D
@@ -142,13 +142,13 @@ struct Location {
         self.iconImageURL = URL(string: "https://www.example.com/image.png")
     }
     
-    static var dummy: Location {
+    static var dummy: GooglePlaceModel {
         self.init()
     }
     
 }
 
-extension Location: Identifiable, Hashable {
+extension GooglePlaceModel: Identifiable, Hashable {
     // Conforming to Identifiable with a unique identifier
     var id: String {
         self.placeID ?? UUID().uuidString
@@ -160,7 +160,7 @@ extension Location: Identifiable, Hashable {
     }
     
     // Implementing Equatable to compare two Location instances
-    static func == (lhs: Location, rhs: Location) -> Bool {
+    static func == (lhs: GooglePlaceModel, rhs: GooglePlaceModel) -> Bool {
         return lhs.id == rhs.id
     }
     

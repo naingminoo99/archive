@@ -16,7 +16,7 @@ class Paakto {
     var place: Place
     var note: String
     var amount: String
-    var rating: String
+    var rating: Double
     
     init(
         type: DateType,
@@ -24,7 +24,7 @@ class Paakto {
         place: Place,
         note: String,
         amount: String,
-        rating: String
+        rating: Double
     ) {
         self.type = type
         self.date = date
@@ -37,10 +37,10 @@ class Paakto {
     init() {
         self.type = .casual
         self.date = .now
-        self.place = Place(name: "Test", location: Coordinate2D(latitude: 1.282302, longitude: 103.858528))
+        self.place = Place(name: "", googlePlaceID: "", coordinate: Coordinate2D.dummy, formattedAddress: "")
         self.note = "note"
         self.amount = "amount"
-        self.rating = "rating"
+        self.rating = 5.0
     }
 
 //    init() {

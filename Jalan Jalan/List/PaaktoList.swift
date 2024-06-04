@@ -23,7 +23,7 @@ struct PaaktoList: View {
         @Bindable var router = router
         List {
             ForEach(items) { item in
-                Text(item.note)
+                Text(item.place.name)
             }
             .onDelete(perform: deleteItems)
         }

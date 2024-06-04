@@ -10,9 +10,9 @@ import GooglePlaces
 
 struct GMSPlacePhotoWrapper: View {
     
-    let location: Location
+    let location: GooglePlaceModel
     
-    init(_ location: Location) {
+    init(_ location: GooglePlaceModel) {
         self.location = location
     }
     
@@ -30,5 +30,5 @@ struct GMSPlacePhotoWrapper: View {
 }
 
 #Preview {
-    GMSPlacePhotoWrapper(Location.dummy)
+    GMSPlacePhotoWrapper(GooglePlaceModel.dummy)
 }

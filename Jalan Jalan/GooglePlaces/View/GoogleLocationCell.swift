@@ -8,12 +8,12 @@
 import SwiftUI
 import MapKit
 
-struct LocationCell: View {
+struct GoogleLocationCell: View {
     
-    let location: Location
+    let location: GooglePlaceModel
     @State private var position: MapCameraPosition
     
-    init(_ location: Location) {
+    init(_ location: GooglePlaceModel) {
         self.location = location
         self.position = .camera(MapCamera(centerCoordinate: location.coordinate, distance: 500))
     }
@@ -40,5 +40,5 @@ struct LocationCell: View {
 }
 
 #Preview {
-    LocationCell(Location.dummy)
+    GoogleLocationCell(GooglePlaceModel.dummy)
 }

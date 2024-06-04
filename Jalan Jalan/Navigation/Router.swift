@@ -10,8 +10,8 @@ import SwiftUI
 enum Routes: Hashable {
     // Home
     case list,
-         addNew(Location),
-         locationDetails(Location)
+         addNew(GooglePlaceModel),
+         locationDetails(GooglePlaceModel)
 }
 
 @Observable

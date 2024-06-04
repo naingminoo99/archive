@@ -9,11 +9,11 @@ import SwiftUI
 
 struct GooglePlaceDetailsView: View {
     
-    let location: Location
+    let location: GooglePlaceModel
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
 
-    init(_ location: Location) {
+    init(_ location: GooglePlaceModel) {
         self.location = location
     }
     
@@ -76,5 +76,5 @@ struct GooglePlaceDetailsView: View {
 }
 
 #Preview {
-    GooglePlaceDetailsView(Location.dummy)
+    GooglePlaceDetailsView(GooglePlaceModel.dummy)
 }

@@ -24,7 +24,7 @@ class GooglePlacesManager {
     
     // MARK: Properties
     var suggestions: [SearchSuggestion] = []
-    var selectedPlace: Location?
+    var selectedPlace: GooglePlaceModel?
     
     static let shared = GooglePlacesManager()
     private let client = GMSPlacesClient.shared()
@@ -78,7 +78,7 @@ class GooglePlacesManager {
                 return
             }
             DispatchQueue.main.async {
-                self.selectedPlace = Location.init(objcPlace: googlePlace)
+                self.selectedPlace = GooglePlaceModel.init(objcPlace: googlePlace)
                 self.suggestions = []
             }
         }

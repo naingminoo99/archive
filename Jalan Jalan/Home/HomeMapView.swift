@@ -47,8 +47,6 @@ struct HomeMapView: View {
             .background(ignoresSafeAreaEdges: .top )
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("Places")
-//            .toolbarBackground(.visible, for: .navigationBar)
-//            .toolbarBackground(.hidden, for: .navigationBar)
             .searchable(text: $searchText, isPresented: $showSearch)
             .searchSuggestions {
                 ForEach(gpm.suggestions) { suggestion in
@@ -80,15 +78,15 @@ struct HomeMapView: View {
                     )
                     .presentationBackground(.regularMaterial)
             })
-//            .sheet(isPresented: .constant(true)) {
-//                HomeSheetView()
-//                    .interactiveDismissDisabled()
-//                    .presentationDetents([.fraction(0.2), .medium, .large], selection: $detent)
-//                    .presentationBackgroundInteraction(
-//                        .enabled(upThrough: .large)
-//                    )
-//                    .presentationBackground(.regularMaterial)
-//            }
+            .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        router.navigate(to: Routes.list)
+                    } label : {
+                        Label("All Places", systemImage: "list.bullet.clipboard")
+                    }
+                }
+            }
             .onAppear {
                 CLLocationManager().requestWhenInUseAuthorization()
             }

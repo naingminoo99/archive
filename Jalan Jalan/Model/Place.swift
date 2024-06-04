@@ -10,13 +10,22 @@ import SwiftUI
 
 @Model
 class Place {
-    var name: String
-    var location: Coordinate2D
-    @Relationship(deleteRule: .cascade, inverse: \Paakto.place) var dates: [Paakto]
+    let name: String
+    let googlePlaceID: String?
+    let coordinate: Coordinate2D
+    let formattedAddress: String?
 
-    init(name: String, location: Coordinate2D, dates: [Paakto] = []) {
+    @Relationship(deleteRule: .cascade, inverse: \Paakto.place) var dates: [Paakto]?
+    
+    init(
+        name: String,
+        googlePlaceID: String?,
+        coordinate: Coordinate2D,
+        formattedAddress: String?
+    ) {
         self.name = name
-        self.location = location
-        self.dates = dates
+        self.googlePlaceID = googlePlaceID
+        self.coordinate = coordinate
+        self.formattedAddress = formattedAddress
     }
 }
