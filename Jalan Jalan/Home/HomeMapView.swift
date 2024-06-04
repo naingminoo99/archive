@@ -8,6 +8,8 @@
 import SwiftUI
 import MapKit
 import CoreLocation
+import DataProvider
+import SwiftData
 
 struct HomeMapView: View {
     
@@ -18,25 +20,38 @@ struct HomeMapView: View {
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     
     @State private var scene: MKLookAroundScene?
-
+    
     @State var detent: PresentationDetent = .medium
-
+    
     // Search
     @State private var searchText = ""
     @State private var showSearch = false
-
+    
+    @Query private var places: [Place]
+    @State private var selectedPlace: Place?
+    
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.navPath) {
             @Bindable var gpm = gpm
-            Map(position: $position/*, selection: $gpm.selectedPlace*/ ,scope: jalanjalan) {
+            Map(position: $position, selection: $selectedPlace ,scope: jalanjalan) {
                 UserAnnotation()
-//                if let selection = gpm.selectedPlace {
-//                    Marker(coordinate: selection.coordinate) {
-//                        Image(systemName: "mappin")
-//                    }
-//                    .tag(selection)
-//                }
+                ForEach(places) { place in
+                    Marker(place.name, image: place.pinImageName, coordinate: place.coordinate.location)
+                        .tint(place.suggestedPlaceType.foregroundColor)
+                        .tag(place)
+//                    Annotation(
+//                        place.name,
+//                        coordinate: place.coordinate.location,
+//                        anchor: UnitPoint.init(x: 0, y: 0)) {
+//                            Image("placeholder")
+//                                .scaledToFit()
+//                                .frame(width: 50, height: 50)
+//                                .clipped()
+//                                .shadow(radius: 0.5)
+//                        }
+//                        .tag(place)
+                }
             }
             .mapStyle(.standard)
             .mapControls {
@@ -81,9 +96,16 @@ struct HomeMapView: View {
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Button {
-                        router.navigate(to: Routes.list)
+                        router.navigate(to: Routes.paaktoList)
                     } label : {
-                        Label("All Places", systemImage: "list.bullet.clipboard")
+                        Label("All Dates", systemImage: "list.bullet.clipboard")
+                    }
+                }
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        router.navigate(to: Routes.placeList)
+                    } label : {
+                        Label("All Places", systemImage: "map")
                     }
                 }
             }

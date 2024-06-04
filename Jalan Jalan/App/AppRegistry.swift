@@ -20,8 +20,10 @@ extension View {
     func withAppRouter() -> some View {
         navigationDestination(for: Routes.self) { route in
             switch route {
-            case .list:
+            case .paaktoList:
                 PaaktoList()
+            case .placeList:
+                PlacesList()
             case .addNew(let location):
                 NewPaktoView(location)
             case .locationDetails(let location):
