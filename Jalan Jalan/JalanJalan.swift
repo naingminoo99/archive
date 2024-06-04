@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import DataProvider
 
 @main
 struct JalanJalan: App {
@@ -16,19 +17,7 @@ struct JalanJalan: App {
     @State private var router: Router
     @State private var theme: ThemeManager
     @State private var gpm: GooglePlacesManager
-
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Paakto.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    let dataProvider = DataProvider.shared
     
     init() {
         GooglePlacesManager.setUp()
@@ -37,7 +26,7 @@ struct JalanJalan: App {
         self._gpm = State(initialValue: GooglePlacesManager.shared)
     }
     
-
+    
     var body: some Scene {
         WindowGroup {
             HomeMapView()
@@ -45,6 +34,6 @@ struct JalanJalan: App {
         .environment(gpm)
         .environment(router)
         .environment(theme)
-        .modelContainer(sharedModelContainer)
+        .modelContainer(dataProvider.sharedModelContainer)
     }
 }

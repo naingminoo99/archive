@@ -28,4 +28,14 @@ class Place {
         self.coordinate = coordinate
         self.formattedAddress = formattedAddress
     }
+    
+    // MARK: Computed
+
+    static var dummy: Place {
+        return Place(name: "Sample Place",
+                     googlePlaceID: "ChIJN1t_tDeuEmsRUsoyG83frY4",
+                     coordinate: Coordinate2D.dummy,
+                     formattedAddress: "123 Sample St, Sample City, Country")
+    }
+
 }

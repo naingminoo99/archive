@@ -34,21 +34,22 @@ class Paakto {
         self.rating = rating
     }
     
-    init() {
-        self.type = .casual
-        self.date = .now
-        self.place = Place(name: "", googlePlaceID: "", coordinate: Coordinate2D.dummy, formattedAddress: "")
-        self.note = "note"
-        self.amount = "amount"
-        self.rating = 5.0
+    // MARK: Computed
+    
+    var formattedDate: String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        return formatter.string(from: date)
     }
-
-//    init() {
-//        self.type = .casual
-//        self.name = "Test"
-//        self.price = "Test"
-//        self.rating = "Test"
-//        self.note = "Test"
-//        self.coordinate = Coordinate2D(latitude: 1.282302, longitude: 103.858528)
-//    }
+    
+    static var dummy: Paakto {
+        return Paakto(type: .restaurant,
+                      date: Date(),
+                      place: Place.dummy,
+                      note: "Sample note for the event",
+                      amount: "$50",
+                      rating: 4.0)
+    }
+    
+    
 }

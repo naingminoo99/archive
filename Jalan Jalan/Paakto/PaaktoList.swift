@@ -7,26 +7,31 @@
 
 import SwiftUI
 import SwiftData
+import DataProvider
 
 struct PaaktoList: View {
     
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Paakto]
-
+    
     // Search
     @State private var searchText = ""
     @State private var showSearch = false
-
+    
     // Filtered
     var body: some View {
         @Bindable var router = router
         List {
             ForEach(items) { item in
-                Text(item.place.name)
+                PaaktoCell(item)
+                    .listRowSeparator(.hidden, edges: .all)
+                    .listRowBackground(Color.clear)
             }
             .onDelete(perform: deleteItems)
         }
+        .listStyle(.plain)
+        .background(.backgroundUniform)
         .overlay {
             ZStack {
                 if items.isEmpty {
@@ -37,7 +42,7 @@ struct PaaktoList: View {
                     }
                 }
             }
-
+            
         }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -53,10 +58,10 @@ struct PaaktoList: View {
         .navigationBarTitleDisplayMode(.inline)
         /// Search Bar
         .searchable(text: $searchText, isPresented: $showSearch)
-
+        
     }
-
-
+    
+    
     private func deleteItems(offsets: IndexSet) {
         withAnimation {
             for index in offsets {
@@ -67,7 +72,8 @@ struct PaaktoList: View {
 }
 
 #Preview {
-    PaaktoList()
-        .environment(Router.init())
-        .modelContainer(for: Paakto.self, inMemory: true)
+    let dataProvider = DataProvider()
+    return PaaktoList()
+        .withEnvironments()
+        .modelContainer(dataProvider.previewContainer)
 }

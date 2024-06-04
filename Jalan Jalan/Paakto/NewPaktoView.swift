@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import DataProvider
 
 struct NewPaktoView: View {
     
@@ -81,30 +82,36 @@ struct NewPaktoView: View {
             
             Section {
                 Button("Save") {
-                    let place = Place(
-                        name: placeName,
-                        googlePlaceID: location.id,
-                        coordinate: Coordinate2D(location.coordinate),
-                        formattedAddress: location.formattedAddress
-                    )
-                    modelContext.insert(place)
-                    
-                    let date = Paakto(
-                        type: selectedType,
-                        date: selectedDate,
-                        place: place,
-                        note: note,
-                        amount: amount,
-                        rating: rating
-                    )
-                    modelContext.insert(date)
-                    
-                    dismiss()
+                    createPaakto()
                 }
                 .foregroundColor(.blue)
             }
         }
         .navigationTitle("New Paakto")
+    }
+    
+    // MARK: MEthods
+    
+    func createPaakto() {
+        let place = Place(
+            name: placeName,
+            googlePlaceID: location.id,
+            coordinate: Coordinate2D(location.coordinate),
+            formattedAddress: location.formattedAddress
+        )
+        modelContext.insert(place)
+        
+        let date = Paakto(
+            type: selectedType,
+            date: selectedDate,
+            place: place,
+            note: note,
+            amount: amount,
+            rating: rating
+        )
+        modelContext.insert(date)
+        
+        dismiss()
     }
 }
 
