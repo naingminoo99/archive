@@ -5,60 +5,71 @@
 //  Created by Ryan on 12/4/24.
 //
 
-import GooglePlaces
-import CoreLocation
-import UIKit
 import SwiftUI
+import CoreLocation
+import GooglePlacesSwift
 
-struct GooglePlaceModel {
-    let name: String?
+struct GooglePlaceModel: Identifiable, Hashable {
+
+    let displayName: String?
     let placeID: String?
-    let coordinate: CLLocationCoordinate2D
-    let phoneNumber: String?
+    let location: CLLocationCoordinate2D
+    let internationalPhoneNumber: String?
     let formattedAddress: String?
-    let rating: Float
-    let priceLevel: GMSPlacesPriceLevel
-    let types: [String]?
-    let website: URL?
-    let attributions: NSAttributedString?
-    let viewportInfo: GMSPlaceViewportInfo?
-    let addressComponents: [GMSAddressComponent]?
-    let plusCode: GMSPlusCode?
-    let openingHours: GMSOpeningHours?
-    let currentOpeningHours: GMSOpeningHours?
-    let secondaryOpeningHours: [GMSOpeningHours]?
-    let userRatingsTotal: UInt
-    let photos: [GMSPlacePhotoMetadata]?
-    let UTCOffsetMinutes: NSNumber?
-    let businessStatus: GMSPlacesBusinessStatus
+    let rating: Float?
+    let reviews: [GooglePlacesSwift.Review]?
+    let priceLevel: GooglePlacesSwift.PriceLevel
+    let types: Set<GooglePlacesSwift.PlaceType>?
+    let websiteURL: URL?
+    let attributions: AttributedString?
+    let legacyAttributions: NSAttributedString?
+    let viewportInfo: GooglePlacesSwift.RectangularCoordinateRegion?
+    let addressComponents: [GooglePlacesSwift.AddressComponent]?
+    let plusCode: GooglePlacesSwift.PlusCode?
+    let regularOpeningHours: GooglePlacesSwift.OpeningHours?
+    let currentOpeningHours: GooglePlacesSwift.OpeningHours?
+    let currentSecondaryOpeningHours: [GooglePlacesSwift.OpeningHours]?
+    let numberOfUserRatings: Int
+    let photos: [GooglePlacesSwift.Photo]?
+    let timeZone: TimeZone?
+    let businessStatus: GooglePlacesSwift.BusinessStatus
     let editorialSummary: String?
     let iconBackgroundColor: UIColor?
-    let iconImageURL: URL?
-    
+    let iconMaskURL: URL?
+    let supportsTakeout: Bool?
+    let supportsDelivery: Bool?
+    let supportsDineIn: Bool?
+    let supportsCurbsidePickup: Bool?
+    let isReservable: Bool?
+    let servesBreakfast: Bool?
+    let servesLunch: Bool?
+    let servesDinner: Bool?
+    let servesBeer: Bool?
+    let servesWine: Bool?
+    let servesBrunch: Bool?
+    let servesVegetarianFood: Bool?
+    let accessibilityOptions: GooglePlacesSwift.AccessibilityOptions?
+
     // MARK: Computed
-    
     var placeDescription: String? {
-        if let desc = types?.first {
-            return desc.replacingOccurrences(of: "_", with: " ").capitalized
+        if let types = types, let desc = types.first {
+            return desc.rawValue.replacingOccurrences(of: "_", with: " ").capitalized
         }
         return nil
     }
     
     var photoMetaDatas: [WrappedGMSPlacePhotoMetaData] {
         if let photos = photos {
-            return photos.map { p in
-                WrappedGMSPlacePhotoMetaData(metadata: p)
-            }
+            return photos.map { WrappedGMSPlacePhotoMetaData(metadata: $0) }
         }
         return []
     }
     
     // MARK: Views
-    
     @ViewBuilder
     var placeTypeIndicator: some View {
         VStack(spacing: 5) {
-            LazyImageView(url: iconImageURL, width: 30, height: 30, placeholderName: "marker")
+            LazyImageView(url: iconMaskURL, width: 30, height: 30, placeholderName: "marker")
             
             if let desc = placeDescription {
                 Text(desc)
@@ -82,99 +93,123 @@ struct GooglePlaceModel {
             .background(.backgroundCard)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
             .foregroundStyle(.text)
-            
         } else {
             EmptyView()
         }
     }
     
-    
-    // MARK: Innits
-    init(objcPlace: GMSPlace) {
-        self.name = objcPlace.name
-        self.placeID = objcPlace.placeID
-        self.coordinate = objcPlace.coordinate
-        self.phoneNumber = objcPlace.phoneNumber
-        self.formattedAddress = objcPlace.formattedAddress
-        self.rating = objcPlace.rating
-        self.priceLevel = objcPlace.priceLevel
-        self.types = objcPlace.types
-        self.website = objcPlace.website
-        self.attributions = objcPlace.attributions
-        self.viewportInfo = objcPlace.viewportInfo
-        self.addressComponents = objcPlace.addressComponents
-        self.plusCode = objcPlace.plusCode
-        self.openingHours = objcPlace.openingHours
-        self.currentOpeningHours = objcPlace.currentOpeningHours
-        self.secondaryOpeningHours = objcPlace.secondaryOpeningHours
-        self.userRatingsTotal = objcPlace.userRatingsTotal
-        self.photos = objcPlace.photos
-        self.UTCOffsetMinutes = objcPlace.utcOffsetMinutes
-        self.businessStatus = objcPlace.businessStatus
-        self.editorialSummary = objcPlace.editorialSummary
-        self.iconBackgroundColor = objcPlace.iconBackgroundColor
-        self.iconImageURL = objcPlace.iconImageURL
+    // MARK: Initializers
+    init(from place: any GooglePlacesSwift.PlaceProtocol) {
+        self.displayName = place.displayName
+        self.placeID = place.placeID
+        self.location = place.location
+        self.internationalPhoneNumber = place.internationalPhoneNumber
+        self.formattedAddress = place.formattedAddress
+        self.rating = place.rating
+        self.reviews = place.reviews
+        self.priceLevel = place.priceLevel
+        self.types = place.types
+        self.websiteURL = place.websiteURL
+        self.attributions = place.attributions
+        self.legacyAttributions = place.legacyAttributions
+        self.viewportInfo = place.viewportInfo
+        self.addressComponents = place.addressComponents
+        self.plusCode = place.plusCode
+        self.regularOpeningHours = place.regularOpeningHours
+        self.currentOpeningHours = place.currentOpeningHours
+        self.currentSecondaryOpeningHours = place.currentSecondaryOpeningHours
+        self.numberOfUserRatings = place.numberOfUserRatings
+        self.photos = place.photos
+        self.timeZone = place.timeZone
+        self.businessStatus = place.businessStatus
+        self.editorialSummary = place.editorialSummary
+        self.iconBackgroundColor = place.iconBackgroundColor
+        self.iconMaskURL = place.iconMaskURL
+        self.supportsTakeout = place.supportsTakeout
+        self.supportsDelivery = place.supportsDelivery
+        self.supportsDineIn = place.supportsDineIn
+        self.supportsCurbsidePickup = place.supportsCurbsidePickup
+        self.isReservable = place.isReservable
+        self.servesBreakfast = place.servesBreakfast
+        self.servesLunch = place.servesLunch
+        self.servesDinner = place.servesDinner
+        self.servesBeer = place.servesBeer
+        self.servesWine = place.servesWine
+        self.servesBrunch = place.servesBrunch
+        self.servesVegetarianFood = place.servesVegetarianFood
+        self.accessibilityOptions = place.accessibilityOptions
     }
-    
+
     private init() {
-        self.name = "Sample Location"
+        self.displayName = "Sample Location"
         self.placeID = "abcd1234"
-        self.coordinate = CLLocationCoordinate2D(latitude: 37.7749, longitude: -122.4194) // San Francisco coordinates
-        self.phoneNumber = "+1234567890"
+        self.location = CLLocationCoordinate2D(latitude: 37.7749, longitude: -122.4194) // San Francisco coordinates
+        self.internationalPhoneNumber = "+1234567890"
         self.formattedAddress = "123 Main St, San Francisco, CA"
         self.rating = 4.5
-        self.priceLevel = .free
-        self.types = ["restaurant", "cafe"]
-        self.website = URL(string: "https://www.example.com")
-        self.attributions = NSAttributedString(string: "Attributions Placeholder")
+        self.priceLevel = .unspecified
+        self.types = [.restaurant]
+        self.websiteURL = URL(string: "https://www.example.com")
+        self.attributions = nil
+        self.legacyAttributions = NSAttributedString(string: "Attributions Placeholder")
         self.viewportInfo = nil
         self.addressComponents = nil
         self.plusCode = nil
-        self.openingHours = nil
+        self.regularOpeningHours = nil
         self.currentOpeningHours = nil
-        self.secondaryOpeningHours = nil
-        self.userRatingsTotal = 100
+        self.currentSecondaryOpeningHours = nil
+        self.numberOfUserRatings = 100
         self.photos = nil
-        self.UTCOffsetMinutes = nil
+        self.timeZone = nil
         self.businessStatus = .operational
         self.editorialSummary = "This is a sample location."
         self.iconBackgroundColor = UIColor.blue
-        self.iconImageURL = URL(string: "https://www.example.com/image.png")
+        self.iconMaskURL = URL(string: "https://www.example.com/image.png")
+        self.supportsTakeout = nil
+        self.supportsDelivery = nil
+        self.supportsDineIn = nil
+        self.supportsCurbsidePickup = nil
+        self.isReservable = nil
+        self.servesBreakfast = nil
+        self.servesLunch = nil
+        self.servesDinner = nil
+        self.servesBeer = nil
+        self.servesWine = nil
+        self.servesBrunch = nil
+        self.servesVegetarianFood = nil
+        self.accessibilityOptions = nil
+        self.reviews = nil // Initialize as nil or provide proper initialization
     }
     
     static var dummy: GooglePlaceModel {
         self.init()
     }
     
-}
-
-extension GooglePlaceModel: Identifiable, Hashable {
-    // Conforming to Identifiable with a unique identifier
+    // MARK: Conformance to Identifiable, Hashable, and Codable
     var id: String {
         self.placeID ?? UUID().uuidString
     }
     
-    // Implementing Hashable by providing a custom hashValue
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
     
-    // Implementing Equatable to compare two Location instances
     static func == (lhs: GooglePlaceModel, rhs: GooglePlaceModel) -> Bool {
         return lhs.id == rhs.id
     }
-    
-    // Implementing Codable to support encoding and decoding
+
     enum CodingKeys: String, CodingKey {
-        case name, placeID, coordinate, phoneNumber, formattedAddress
-        case rating, priceLevel, types, website, attributions, viewportInfo
-        case addressComponents, plusCode, openingHours, currentOpeningHours
-        case secondaryOpeningHours, userRatingsTotal, photos, UTCOffsetMinutes
-        case businessStatus, editorialSummary, iconBackgroundColor, iconImageURL
+        case displayName, placeID, location, internationalPhoneNumber, formattedAddress
+        case rating, reviews, priceLevel, types, websiteURL, attributions, legacyAttributions
+        case viewportInfo, addressComponents, plusCode, regularOpeningHours, currentOpeningHours
+        case currentSecondaryOpeningHours, numberOfUserRatings, photos, timeZone, businessStatus
+        case editorialSummary, iconBackgroundColor, iconMaskURL, supportsTakeout, supportsDelivery
+        case supportsDineIn, supportsCurbsidePickup, isReservable, servesBreakfast, servesLunch
+        case servesDinner, servesBeer, servesWine, servesBrunch, servesVegetarianFood, accessibilityOptions
     }
 }
 
 struct WrappedGMSPlacePhotoMetaData: Identifiable {
     var id = UUID()
-    var metadata: GMSPlacePhotoMetadata
+    var metadata: GooglePlacesSwift.Photo
 }

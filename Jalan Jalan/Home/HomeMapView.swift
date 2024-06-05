@@ -17,6 +17,7 @@ struct HomeMapView: View {
     @Environment(GooglePlacesManager.self) private var gpm
     @Environment(Router.self) private var router
     @Namespace private var jalanjalan
+    @State private var locationManager = LocationManager()
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     
     @State private var scene: MKLookAroundScene?
@@ -40,17 +41,6 @@ struct HomeMapView: View {
                     Marker(place.name, image: place.pinImageName, coordinate: place.coordinate.location)
                         .tint(place.suggestedPlaceType.foregroundColor)
                         .tag(place)
-//                    Annotation(
-//                        place.name,
-//                        coordinate: place.coordinate.location,
-//                        anchor: UnitPoint.init(x: 0, y: 0)) {
-//                            Image("placeholder")
-//                                .scaledToFit()
-//                                .frame(width: 50, height: 50)
-//                                .clipped()
-//                                .shadow(radius: 0.5)
-//                        }
-//                        .tag(place)
                 }
             }
             .mapStyle(.standard)
@@ -77,10 +67,13 @@ struct HomeMapView: View {
                 gpm.findPlaces(query: searchText)
             }
             .onChange(of: gpm.selectedPlace) { oldValue, newValue in
-                if let coordinate = gpm.selectedPlace?.coordinate {
+                if let coordinate = gpm.selectedPlace?.location {
                     self.position = .camera(MapCamera(centerCoordinate: coordinate, distance: 500))
                 }
             }
+            .onChange(of: locationManager.location, { oldValue, newValue in
+                gpm.currentMapLocation = newValue
+            })
             /// Sheet
             .sheet(item: $gpm.selectedPlace, onDismiss: {
                 gpm.selectedPlace = nil
@@ -110,7 +103,7 @@ struct HomeMapView: View {
                 }
             }
             .onAppear {
-                CLLocationManager().requestWhenInUseAuthorization()
+//                CLLocationManager().requestWhenInUseAuthorization()
             }
             .withAppRouter()
         }

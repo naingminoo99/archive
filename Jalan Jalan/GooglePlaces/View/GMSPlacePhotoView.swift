@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import GooglePlaces
+import GooglePlacesSwift
 
 public enum ViewState {
     case loading, loaded, error(any Error)
@@ -14,11 +14,11 @@ public enum ViewState {
 
 struct GMSPlacePhotoView: View {
     
-    let metaData: GMSPlacePhotoMetadata
+    let metaData: GooglePlacesSwift.Photo
     @State private var image: UIImage?
     @State private var state: ViewState
     
-    init(_ metaData: GMSPlacePhotoMetadata) {
+    init(_ metaData: GooglePlacesSwift.Photo) {
         self.metaData = metaData
         self.state = .loading
     }
@@ -43,20 +43,17 @@ struct GMSPlacePhotoView: View {
         }
     }
     
-    func loadPhoto() {
-        let client = GMSPlacesClient.shared()
+    @MainActor func loadPhoto() {
+        let gpm = GooglePlacesManager.shared
         Task {
-            client.loadPlacePhoto(metaData) { image, error in
-                if let error = error {
-                    DispatchQueue.main.async {
-                        self.state = .error(error)
-                    }
-                } else {
-                    DispatchQueue.main.async {
-                        self.state = .loaded
-                        self.image = image
-                    }
+            do {
+                let uiImage = try await gpm.retrievePlacePhoto(for: metaData)
+                DispatchQueue.main.async {
+                    self.state = .loaded
+                    self.image = uiImage
                 }
+            } catch(let error) {
+                print(error.localizedDescription)
             }
         }
     }

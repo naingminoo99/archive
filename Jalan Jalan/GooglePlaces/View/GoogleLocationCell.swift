@@ -15,12 +15,12 @@ struct GoogleLocationCell: View {
     
     init(_ location: GooglePlaceModel) {
         self.location = location
-        self.position = .camera(MapCamera(centerCoordinate: location.coordinate, distance: 500))
+        self.position = .camera(MapCamera(centerCoordinate: location.location, distance: 500))
     }
     
     var body: some View {
         VStack(spacing: 5) {
-            Text(location.name ?? "NA")
+            Text(location.displayName ?? "NA")
                 .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -28,7 +28,7 @@ struct GoogleLocationCell: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             Map(position: $position) {
-                Marker(coordinate: location.coordinate) {
+                Marker(coordinate: location.location) {
                     Image(systemName: "mappin")
                 }
             }

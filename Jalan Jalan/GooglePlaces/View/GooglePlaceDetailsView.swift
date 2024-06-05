@@ -6,22 +6,23 @@
 //
 
 import SwiftUI
+import GooglePlacesSwift
 
 struct GooglePlaceDetailsView: View {
     
-    let location: GooglePlaceModel
+    let place: GooglePlaceModel
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
 
-    init(_ location: GooglePlaceModel) {
-        self.location = location
+    init(_ place: GooglePlaceModel) {
+        self.place = place
     }
     
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 10) {
-                    Text(location.name ?? "NA")
+                    Text(place.displayName ?? "NA")
                         .font(.title2)
                         .fontWeight(.semibold)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -38,12 +39,12 @@ struct GooglePlaceDetailsView: View {
                     .foregroundStyle(.secondary)
                 }
                 
-                Text(location.formattedAddress ?? "NA")
+                Text(place.formattedAddress ?? "NA")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 
                 ScrollView(.horizontal) {
-                    location.placeTypeIndicator
+                    place.placeTypeIndicator
                     
                     Spacer()
                 }
@@ -52,7 +53,7 @@ struct GooglePlaceDetailsView: View {
                     
                     Button {
                         self.dismiss()
-                        router.navigate(to: Routes.addNew(self.location))
+                        router.navigate(to: Routes.addNew(self.place))
                     } label: {
                         HorizontalLabel(title: "Create", systemImage: "folder.fill.badge.plus")
                             .frame(maxWidth: .infinity)
@@ -62,9 +63,9 @@ struct GooglePlaceDetailsView: View {
 
                 }
                 
-                location.summaryView
+                place.summaryView
 
-                GMSPlacePhotoWrapper(location)
+                GMSPlacePhotoWrapper(place)
                     .contentMargins(.horizontal, 15, for: .scrollContent)
                     .padding(.horizontal, -15.0)
                 

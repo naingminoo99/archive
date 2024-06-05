@@ -26,7 +26,7 @@ struct NewPaktoView: View {
     let location: GooglePlaceModel
     init(_ location: GooglePlaceModel) {
         self.location = location
-        self._placeName = State(initialValue: location.name ?? "")
+        self._placeName = State(initialValue: location.displayName ?? "")
     }
     
     var body: some View {
@@ -96,7 +96,7 @@ struct NewPaktoView: View {
         let place = Place(
             name: placeName,
             googlePlaceID: location.id,
-            coordinate: Coordinate2D(location.coordinate),
+            coordinate: Coordinate2D(location.location),
             formattedAddress: location.formattedAddress
         )
         modelContext.insert(place)
