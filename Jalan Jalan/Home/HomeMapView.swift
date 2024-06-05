@@ -37,6 +37,9 @@ struct HomeMapView: View {
             @Bindable var gpm = gpm
             Map(position: $position, selection: $selectedPlace ,scope: jalanjalan) {
                 UserAnnotation()
+                if let pin = gpm.selectedPlace {
+                    Marker(pin.displayName ?? "", coordinate: pin.location)
+                }
                 ForEach(places) { place in
                     Marker(place.name, image: place.pinImageName, coordinate: place.coordinate.location)
                         .tint(place.suggestedPlaceType.foregroundColor)
