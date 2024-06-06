@@ -19,7 +19,7 @@ extension SchemaV1 {
         public var place: Place
         public var note: String
         public var amount: String
-        public var rating: Double
+        public var rating: RatingType
         
         public init(
             type: DateType,
@@ -27,7 +27,7 @@ extension SchemaV1 {
             place: Place,
             note: String,
             amount: String,
-            rating: Double
+            rating: RatingType
         ) {
             self.type = type
             self.date = date
@@ -51,7 +51,7 @@ extension SchemaV1 {
                           place: Place.dummy,
                           note: "Sample note for the event",
                           amount: "$50",
-                          rating: 4.0)
+                          rating: .okok)
         }
         
         
