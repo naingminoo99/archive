@@ -79,6 +79,19 @@ struct GooglePlaceModel: Identifiable, Hashable {
     }
     
     @ViewBuilder
+    var staticPlaceTypeIndicator: some View {
+        VStack(spacing: 5) {
+            Image(systemName: self.sfSymbol)
+            if let desc = placeDescription {
+                Text(desc)
+                    .font(.caption)
+            }
+        }
+    }
+    
+    
+    
+    @ViewBuilder
     var summaryView: some View {
         if let summary = editorialSummary {
             VStack(alignment: .leading, spacing: 5) {
@@ -184,6 +197,208 @@ struct GooglePlaceModel: Identifiable, Hashable {
     static var dummy: GooglePlaceModel {
         self.init()
     }
+    
+    private var sfSymbol: String {
+        switch types?.first {
+        case .accounting:
+            return "dollarsign.circle"
+        case .airport:
+            return "airplane"
+        case .amusementPark:
+            return "ferriswheel"
+        case .aquarium:
+            return "tortoise"
+        case .artGallery:
+            return "paintpalette"
+        case .atm:
+            return "creditcard"
+        case .bakery:
+            return "birthday.cake"
+        case .bank:
+            return "building.columns"
+        case .bar:
+            return "wineglass"
+        case .beautySalon:
+            return "scissors"
+        case .bicycleStore:
+            return "bicycle"
+        case .bookStore:
+            return "book"
+        case .bowlingAlley:
+            return "figure.bowling"
+        case .busStation:
+            return "bus"
+        case .cafe:
+            return "cup.and.saucer"
+        case .campground:
+            return "tent"
+        case .carDealer:
+            return "car"
+        case .carRental:
+            return "car.2"
+        case .carRepair:
+            return "wrench"
+        case .carWash:
+            return "bubbles"
+        case .casino:
+            return "die.face.5"
+        case .cemetery:
+            return "cross"
+        case .church:
+            return "church"
+        case .cityHall:
+            return "building.2"
+        case .clothingStore:
+            return "tshirt"
+        case .convenienceStore:
+            return "cart"
+        case .courthouse:
+            return "building.columns"
+        case .dentist:
+            return "mouth"
+        case .departmentStore:
+            return "building"
+        case .doctor:
+            return "stethoscope"
+        case .drugstore:
+            return "pills"
+        case .electrician:
+            return "bolt"
+        case .electronicsStore:
+            return "tv"
+        case .embassy:
+            return "flag"
+        case .fireStation:
+            return "flame"
+        case .florist:
+            return "flower"
+        case .funeralHome:
+            return "coffin"
+        case .furnitureStore:
+            return "bed.double"
+        case .gasStation:
+            return "fuelpump"
+        case .groceryOrSupermarket:
+            return "cart.fill"
+        case .gym:
+            return "figure.walk"
+        case .hairCare:
+            return "comb"
+        case .hardwareStore:
+            return "hammer"
+        case .hinduTemple:
+            return "temple"
+        case .homeGoodsStore:
+            return "house"
+        case .hospital:
+            return "cross.case"
+        case .insuranceAgency:
+            return "shield"
+        case .jewelryStore:
+            return "diamond"
+        case .laundry:
+            return "washer"
+        case .lawyer:
+            return "scales"
+        case .library:
+            return "books.vertical"
+        case .lightRailStation:
+            return "tram"
+        case .liquorStore:
+            return "wine.bottle"
+        case .localGovernmentOffice:
+            return "building.2"
+        case .locksmith:
+            return "lock"
+        case .lodging:
+            return "bed.double"
+        case .mealDelivery:
+            return "takeoutbag.and.cup.and.straw"
+        case .mealTakeaway:
+            return "bag"
+        case .mosque:
+            return "mosque"
+        case .movieRental:
+            return "film"
+        case .movieTheater:
+            return "film.fill"
+        case .movingCompany:
+            return "truck"
+        case .museum:
+            return "paintbrush"
+        case .neighborhood:
+            return "house"
+        case .nightClub:
+            return "music.note"
+        case .painter:
+            return "paintbrush"
+        case .park:
+            return "leaf"
+        case .parking:
+            return "parkingsign"
+        case .petStore:
+            return "pawprint"
+        case .pharmacy:
+            return "pills"
+        case .physiotherapist:
+            return "figure.walk"
+        case .plumber:
+            return "wrench"
+        case .police:
+            return "shield"
+        case .primarySchool:
+            return "books.vertical"
+        case .realEstateAgency:
+            return "house"
+        case .restaurant:
+            return "fork.knife"
+        case .roofingContractor:
+            return "house"
+        case .rvPark:
+            return "car"
+        case .school:
+            return "books.vertical"
+        case .secondarySchool:
+            return "books.vertical"
+        case .shoeStore:
+            return "shoe"
+        case .shoppingMall:
+            return "bag"
+        case .spa:
+            return "leaf"
+        case .stadium:
+            return "sportscourt"
+        case .storage:
+            return "box"
+        case .store:
+            return "bag"
+        case .subwayStation:
+            return "tram"
+        case .supermarket:
+            return "cart.fill"
+        case .synagogue:
+            return "starofdavid"
+        case .taxiStand:
+            return "taxi"
+        case .trainStation:
+            return "train"
+        case .transitStation:
+            return "tram"
+        case .travelAgency:
+            return "airplane"
+        case .touristAttraction:
+            return "star"
+        case .university:
+            return "graduationcap"
+        case .veterinaryCare:
+            return "pawprint"
+        case .zoo:
+            return "pawprint"
+        default:
+            return "mappin.and.ellipse" // Default icon for any unhandled types
+        }
+    }
+
     
     // MARK: Conformance to Identifiable, Hashable, and Codable
     var id: String {

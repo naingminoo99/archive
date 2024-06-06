@@ -28,6 +28,9 @@ struct HomeMapView: View {
     @State private var searchText = ""
     @State private var showSearch = false
     
+    // Sheet
+    @State private var sheetHeight: CGFloat = .zero
+    
     @Query private var places: [Place]
     @State private var selectedPlace: Place?
     
@@ -83,7 +86,7 @@ struct HomeMapView: View {
             }, content: { location in
                 GooglePlaceDetailsView(location)
                     .interactiveDismissDisabled()
-                    .presentationDetents([.medium, .large])
+                    .presentationDetents([.fraction(0.3), .medium, .large])
                     .presentationBackgroundInteraction(
                         .enabled(upThrough: .large)
                     )
@@ -91,22 +94,27 @@ struct HomeMapView: View {
             })
             .toolbar {
                 ToolbarItem(placement: .automatic) {
-                    Button {
+                    Menu {
+                        Button("See all dates", systemImage: "list.bullet.clipboard") {
+                            router.navigate(to: Routes.paaktoList)
+                        }
+                        
+                        Button("See all places", systemImage: "map") {
+                            router.navigate(to: Routes.placeList)
+                        }
+                    } label: {
+                        Label("Options", systemImage: "ellipsis.circle")
+                    }
+                }
+                
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Settings", systemImage: "gearshape") {
                         router.navigate(to: Routes.paaktoList)
-                    } label : {
-                        Label("All Dates", systemImage: "list.bullet.clipboard")
                     }
                 }
-                ToolbarItem(placement: .automatic) {
-                    Button {
-                        router.navigate(to: Routes.placeList)
-                    } label : {
-                        Label("All Places", systemImage: "map")
-                    }
-                }
+
             }
             .onAppear {
-//                CLLocationManager().requestWhenInUseAuthorization()
             }
             .withAppRouter()
         }

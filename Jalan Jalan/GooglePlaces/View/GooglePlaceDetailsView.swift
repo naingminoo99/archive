@@ -21,50 +21,73 @@ struct GooglePlaceDetailsView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top, spacing: 10) {
-                    Text(place.displayName ?? "NA")
-                        .font(.title2)
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .layoutPriority(1)
-                    
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.headline)
+                
+                Group {
+                    HStack(alignment: .top, spacing: 10) {
+                        Text(place.displayName ?? "NA")
+                            .font(.title2)
+                            .fontWeight(.semibold)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .layoutPriority(1)
+                        
+                        Button {
+                            dismiss()
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.headline)
+                        }
+                        .buttonStyle(.bordered)
+                        .clipShape(.circle)
+                        .foregroundStyle(.secondary)
                     }
-                    .buttonStyle(.bordered)
-                    .clipShape(.circle)
-                    .foregroundStyle(.secondary)
-                }
-                
-                Text(place.formattedAddress ?? "NA")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                
-                ScrollView(.horizontal) {
-                    place.placeTypeIndicator
                     
-                    Spacer()
-                }
-                
-                HStack {
+                    Text(place.formattedAddress ?? "NA")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     
-                    Button {
-                        self.dismiss()
-                        router.navigate(to: Routes.addNew(self.place))
-                    } label: {
-                        HorizontalLabel(title: "Create", systemImage: "folder.fill.badge.plus")
-                            .frame(maxWidth: .infinity)
+                    //                ScrollView(.horizontal) {
+                    //                    place.staticPlaceTypeIndicator
+                    //                    Spacer()
+                    //                }
+                    
+                    HStack {
+                        
+                        Button {
+                            self.dismiss()
+                            router.navigate(to: Routes.addNew(self.place))
+                        } label: {
+                            VerticleLabel(title: "Create Place", systemImage: "folder.fill.badge.plus")
+                                .frame(maxWidth: .infinity)
+                                .clipShape(
+                                    RoundedRectangle(
+                                        cornerRadius: 15,
+                                        style: .continuous
+                                    )
+                                )
+                        }
+                        .buttonStyle(.borderedProminent)
+                        
+                        Button {
+                            self.dismiss()
+                            router.navigate(to: Routes.addNew(self.place))
+                        } label: {
+                            VerticleLabel(title: "Update Place", systemImage: "rectangle.stack.fill.badge.plus")
+                                .frame(maxWidth: .infinity)
+                                .clipShape(
+                                    RoundedRectangle(
+                                        cornerRadius: 15,
+                                        style: .continuous
+                                    )
+                                )
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(true)
+                        
                     }
-                    .buttonStyle(.borderedProminent)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-
                 }
-                
+                            
                 place.summaryView
-
+                
                 GMSPlacePhotoWrapper(place)
                     .contentMargins(.horizontal, 15, for: .scrollContent)
                     .padding(.horizontal, -15.0)

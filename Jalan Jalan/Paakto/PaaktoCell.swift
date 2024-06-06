@@ -31,13 +31,17 @@ struct PaaktoCell: View {
                 .lineLimit(2)
                 .font(.callout)
                 .foregroundColor(.primary)
-            HStack {
-                Spacer()
-                ForEach(0..<5) { star in
-                    Image(systemName: star < Int(paakto.rating) ? "star.fill" : "star")
-                        .foregroundColor(.yellow)
-                }
-            }
+            
+            Text(paakto.rating.title)
+                .font(.subheadline)
+
+//            HStack {
+//                Spacer()
+//                ForEach(0..<5) { star in
+//                    Image(systemName: star < Int(paakto.rating) ? "star.fill" : "star")
+//                        .foregroundColor(.yellow)
+//                }
+//            }
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)

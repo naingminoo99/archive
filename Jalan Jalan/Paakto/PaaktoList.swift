@@ -37,7 +37,13 @@ struct PaaktoList: View {
             ZStack {
                 if items.isEmpty {
                     if searchText.isEmpty {
-                        ContentUnavailableView("No Entry",systemImage: "wind",description: Text("Click the plus icon to create new entry"))
+                        ContentUnavailableView(
+                            "No Entry",
+                            systemImage: "questionmark.folder",
+                            description: Text(
+                                "Click the plus icon to create new entry"
+                            )
+                        )
                     } else {
                         ContentUnavailableView.search(text: searchText)
                     }

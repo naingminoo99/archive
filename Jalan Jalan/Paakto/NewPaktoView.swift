@@ -21,7 +21,7 @@ struct NewPaktoView: View {
     @State private var selectedPlace: Place?
     @State private var note = ""
     @State private var amount = ""
-    @State private var rating = 5.0
+    @State private var rating: RatingType = .okok
     
     let location: GooglePlaceModel
     init(_ location: GooglePlaceModel) {
@@ -73,9 +73,13 @@ struct NewPaktoView: View {
             }
             
             Section {
-                Stepper(value: $rating, in: 1...10, step: 0.5) {
-                    Text("Rating: \(rating)")
+                Picker("Rating", selection: $rating) {
+                    ForEach(RatingType.allCases, id: \.self) { rating in
+                        Text(rating.title)
+                    }
                 }
+                .pickerStyle(SegmentedPickerStyle())
+                
             }header: {
                 Text("Rating")
             }

@@ -21,6 +21,7 @@
 		943E73C52BC7C46D0074714B /* NewPaktoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943E73C42BC7C46D0074714B /* NewPaktoView.swift */; };
 		943E73CA2BC7D1C60074714B /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943E73C92BC7D1C60074714B /* ThemeManager.swift */; };
 		94563C4D2BCD1F26007ED211 /* GooglePlaceDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94563C4C2BCD1F26007ED211 /* GooglePlaceDetailsView.swift */; };
+		946DCF6D2C11457B00613A0E /* CustomRoundedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 946DCF6C2C11457B00613A0E /* CustomRoundedButton.swift */; };
 		94836D2B2C10057D00B98CB8 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 94836D2A2C10057D00B98CB8 /* GooglePlacesSwift */; };
 		9489C5A02BBB9D6600FBD9AA /* JalanJalan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C59F2BBB9D6600FBD9AA /* JalanJalan.swift */; };
 		9489C5A22BBB9D6600FBD9AA /* PaaktoList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5A12BBB9D6600FBD9AA /* PaaktoList.swift */; };
@@ -29,6 +30,7 @@
 		9489C5B82BBBA17B00FBD9AA /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */; };
 		9489C5BA2BBBA1F200FBD9AA /* HomeMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B92BBBA1F200FBD9AA /* HomeMapView.swift */; };
 		94B5F66E2C10381D001A6DD7 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B5F66D2C10381D001A6DD7 /* LocationManager.swift */; };
+		94B5F6702C105CC2001A6DD7 /* NavBarCustomDetent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */; };
 		94BEF4072C0EBF9E00B9F4F1 /* DataProvider in Frameworks */ = {isa = PBXBuildFile; productRef = 94BEF4062C0EBF9E00B9F4F1 /* DataProvider */; };
 		94FA8F5C2BCFB5A700E20AD3 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 94FA8F5B2BCFB5A700E20AD3 /* Kingfisher */; };
 		94FA8F602BCFB5DF00E20AD3 /* MediaCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FA8F5E2BCFB5DF00E20AD3 /* MediaCacheManager.swift */; };
@@ -54,6 +56,7 @@
 		943E73C42BC7C46D0074714B /* NewPaktoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPaktoView.swift; sourceTree = "<group>"; };
 		943E73C92BC7D1C60074714B /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		94563C4C2BCD1F26007ED211 /* GooglePlaceDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GooglePlaceDetailsView.swift; sourceTree = "<group>"; };
+		946DCF6C2C11457B00613A0E /* CustomRoundedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomRoundedButton.swift; sourceTree = "<group>"; };
 		9489C59C2BBB9D6600FBD9AA /* Jalan Jalan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Jalan Jalan.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9489C59F2BBB9D6600FBD9AA /* JalanJalan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JalanJalan.swift; sourceTree = "<group>"; };
 		9489C5A12BBB9D6600FBD9AA /* PaaktoList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaaktoList.swift; sourceTree = "<group>"; };
@@ -62,6 +65,7 @@
 		9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
 		9489C5B92BBBA1F200FBD9AA /* HomeMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMapView.swift; sourceTree = "<group>"; };
 		94B5F66D2C10381D001A6DD7 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBarCustomDetent.swift; sourceTree = "<group>"; };
 		94FA8F5E2BCFB5DF00E20AD3 /* MediaCacheManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MediaCacheManager.swift; sourceTree = "<group>"; };
 		94FA8F5F2BCFB5DF00E20AD3 /* LazyImageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LazyImageView.swift; sourceTree = "<group>"; };
 		94FA8F622BCFC10100E20AD3 /* GMSPlacePhotoWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GMSPlacePhotoWrapper.swift; sourceTree = "<group>"; };
@@ -134,6 +138,8 @@
 			children = (
 				9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */,
 				9409C3672C0DA3EA00378858 /* VerticleLabel.swift */,
+				946DCF6C2C11457B00613A0E /* CustomRoundedButton.swift */,
+				94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -336,9 +342,11 @@
 				94FA8F612BCFB5DF00E20AD3 /* LazyImageView.swift in Sources */,
 				94FA8F652BCFC11100E20AD3 /* GMSPlacePhotoView.swift in Sources */,
 				941C8ED42C0EB3F600325242 /* PaaktoCell.swift in Sources */,
+				946DCF6D2C11457B00613A0E /* CustomRoundedButton.swift in Sources */,
 				9489C5A22BBB9D6600FBD9AA /* PaaktoList.swift in Sources */,
 				94FA8F632BCFC10100E20AD3 /* GMSPlacePhotoWrapper.swift in Sources */,
 				943E73C32BC7C2EC0074714B /* Router.swift in Sources */,
+				94B5F6702C105CC2001A6DD7 /* NavBarCustomDetent.swift in Sources */,
 				94563C4D2BCD1F26007ED211 /* GooglePlaceDetailsView.swift in Sources */,
 				9409C3682C0DA3EA00378858 /* VerticleLabel.swift in Sources */,
 				943692D82C006901002826EC /* AppRegistry.swift in Sources */,

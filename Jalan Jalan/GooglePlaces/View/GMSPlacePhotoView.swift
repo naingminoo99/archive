@@ -32,7 +32,7 @@ struct GMSPlacePhotoView: View {
                 Image(uiImage: image!)
                     .resizable()
                     .scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: 5.0))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
                     .shadow(radius: 1)
             case .error(let error):
                 ContentUnavailableView("Error", image: "exclamation.mark", description: Text(verbatim: error.localizedDescription))

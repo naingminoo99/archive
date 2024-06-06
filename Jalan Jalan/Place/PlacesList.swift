@@ -16,7 +16,7 @@ struct PlacesList: View {
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var modelContext
     @Query private var places: [Place]
-    
+
     // Search
     @State private var searchText = ""
     @State private var showSearch = false
@@ -39,7 +39,13 @@ struct PlacesList: View {
             ZStack {
                 if places.isEmpty {
                     if searchText.isEmpty {
-                        ContentUnavailableView("No Entry",systemImage: "wind",description: Text("Click the plus icon to create new entry"))
+                        ContentUnavailableView(
+                            "No Entry",
+                            systemImage: "map",
+                            description: Text(
+                                "Click the plus icon to create new entry"
+                            )
+                        )
                     } else {
                         ContentUnavailableView.search(text: searchText)
                     }
@@ -57,7 +63,7 @@ struct PlacesList: View {
                 }
             }
         }
-        .navigationTitle("Dates")
+        .navigationTitle("Places")
         .navigationBarTitleDisplayMode(.inline)
         /// Search Bar
         .searchable(text: $searchText, isPresented: $showSearch)
