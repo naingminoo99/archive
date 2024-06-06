@@ -12,24 +12,25 @@ enum Routes: Hashable {
     case paaktoList,
          placeList,
          addNew(GooglePlaceModel),
-         locationDetails(GooglePlaceModel)
+         locationDetails(GooglePlaceModel),
+         analytics
 }
 
 @Observable
 class Router {
     
     var navPath = NavigationPath()
-
+    
     public init() {}
-
+    
     public func navigate(to destination: any Hashable) {
         navPath.append(destination)
     }
-
+    
     public func navigateBack() {
         navPath.removeLast()
     }
-
+    
     public func navigateToRoot() {
         navPath.removeLast(navPath.count)
     }

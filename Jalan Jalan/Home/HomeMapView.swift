@@ -88,19 +88,21 @@ struct HomeMapView: View {
                     .interactiveDismissDisabled()
                     .presentationDetents([.fraction(0.3), .medium, .large])
                     .presentationBackgroundInteraction(
-                        .enabled(upThrough: .large)
+                        .disabled
                     )
                     .presentationBackground(.regularMaterial)
             })
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Menu {
-                        Button("See all dates", systemImage: "list.bullet.clipboard") {
+                        Button("Dates", systemImage: "list.bullet.clipboard") {
                             router.navigate(to: Routes.paaktoList)
                         }
-                        
-                        Button("See all places", systemImage: "map") {
+                        Button("Places", systemImage: "map") {
                             router.navigate(to: Routes.placeList)
+                        }
+                        Button("Analytics", systemImage: "chart.pie") {
+                            router.navigate(to: Routes.analytics)
                         }
                     } label: {
                         Label("Options", systemImage: "ellipsis.circle")

@@ -28,6 +28,8 @@ extension View {
                 NewPaktoView(location)
             case .locationDetails(let location):
                 GooglePlaceDetailsView(location)
+            case .analytics:
+                AnalyticsView()
             }
         }
     }

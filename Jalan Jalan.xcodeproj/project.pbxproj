@@ -29,6 +29,8 @@
 		9489C5A92BBB9D6800FBD9AA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9489C5A82BBB9D6800FBD9AA /* Preview Assets.xcassets */; };
 		9489C5B82BBBA17B00FBD9AA /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */; };
 		9489C5BA2BBBA1F200FBD9AA /* HomeMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9489C5B92BBBA1F200FBD9AA /* HomeMapView.swift */; };
+		94B192A52C118E6900A89913 /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B192A42C118E6900A89913 /* AnalyticsView.swift */; };
+		94B192A72C11930C00A89913 /* MonthPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B192A62C11930C00A89913 /* MonthPicker.swift */; };
 		94B5F66E2C10381D001A6DD7 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B5F66D2C10381D001A6DD7 /* LocationManager.swift */; };
 		94B5F6702C105CC2001A6DD7 /* NavBarCustomDetent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */; };
 		94BEF4072C0EBF9E00B9F4F1 /* DataProvider in Frameworks */ = {isa = PBXBuildFile; productRef = 94BEF4062C0EBF9E00B9F4F1 /* DataProvider */; };
@@ -64,6 +66,8 @@
 		9489C5A82BBB9D6800FBD9AA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		9489C5B72BBBA17B00FBD9AA /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
 		9489C5B92BBBA1F200FBD9AA /* HomeMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMapView.swift; sourceTree = "<group>"; };
+		94B192A42C118E6900A89913 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
+		94B192A62C11930C00A89913 /* MonthPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthPicker.swift; sourceTree = "<group>"; };
 		94B5F66D2C10381D001A6DD7 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBarCustomDetent.swift; sourceTree = "<group>"; };
 		94FA8F5E2BCFB5DF00E20AD3 /* MediaCacheManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MediaCacheManager.swift; sourceTree = "<group>"; };
@@ -200,6 +204,7 @@
 				9489C5AF2BBB9D9C00FBD9AA /* Home */,
 				94178D652C0F00960067E053 /* Place */,
 				9489C5B12BBB9DA900FBD9AA /* Paakto */,
+				94B192A32C118E5100A89913 /* Analytic */,
 				943692D62C006838002826EC /* App */,
 				9489C59F2BBB9D6600FBD9AA /* JalanJalan.swift */,
 				9489C5A52BBB9D6800FBD9AA /* Assets.xcassets */,
@@ -240,6 +245,15 @@
 				941C8ED32C0EB3F600325242 /* PaaktoCell.swift */,
 			);
 			path = Paakto;
+			sourceTree = "<group>";
+		};
+		94B192A32C118E5100A89913 /* Analytic */ = {
+			isa = PBXGroup;
+			children = (
+				94B192A42C118E6900A89913 /* AnalyticsView.swift */,
+				94B192A62C11930C00A89913 /* MonthPicker.swift */,
+			);
+			path = Analytic;
 			sourceTree = "<group>";
 		};
 		94BEF4052C0EBF9E00B9F4F1 /* Frameworks */ = {
@@ -346,11 +360,13 @@
 				9489C5A22BBB9D6600FBD9AA /* PaaktoList.swift in Sources */,
 				94FA8F632BCFC10100E20AD3 /* GMSPlacePhotoWrapper.swift in Sources */,
 				943E73C32BC7C2EC0074714B /* Router.swift in Sources */,
+				94B192A72C11930C00A89913 /* MonthPicker.swift in Sources */,
 				94B5F6702C105CC2001A6DD7 /* NavBarCustomDetent.swift in Sources */,
 				94563C4D2BCD1F26007ED211 /* GooglePlaceDetailsView.swift in Sources */,
 				9409C3682C0DA3EA00378858 /* VerticleLabel.swift in Sources */,
 				943692D82C006901002826EC /* AppRegistry.swift in Sources */,
 				94FA8F602BCFB5DF00E20AD3 /* MediaCacheManager.swift in Sources */,
+				94B192A52C118E6900A89913 /* AnalyticsView.swift in Sources */,
 				940126892BC8D64C00317A67 /* Extension+CLLocation2d.swift in Sources */,
 				943E73CA2BC7D1C60074714B /* ThemeManager.swift in Sources */,
 				94178D642C0F008C0067E053 /* PlacesList.swift in Sources */,
