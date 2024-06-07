@@ -8,10 +8,6 @@
 import SwiftUI
 import GooglePlacesSwift
 
-public enum ViewState {
-    case loading, loaded, error(any Error)
-}
-
 struct GMSPlacePhotoView: View {
     
     let metaData: GooglePlacesSwift.Photo

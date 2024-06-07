@@ -34,6 +34,7 @@
 		94B5F66E2C10381D001A6DD7 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B5F66D2C10381D001A6DD7 /* LocationManager.swift */; };
 		94B5F6702C105CC2001A6DD7 /* NavBarCustomDetent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */; };
 		94BEF4072C0EBF9E00B9F4F1 /* DataProvider in Frameworks */ = {isa = PBXBuildFile; productRef = 94BEF4062C0EBF9E00B9F4F1 /* DataProvider */; };
+		94EC92722C129D0200006A83 /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94EC92712C129D0200006A83 /* ViewState.swift */; };
 		94FA8F5C2BCFB5A700E20AD3 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 94FA8F5B2BCFB5A700E20AD3 /* Kingfisher */; };
 		94FA8F602BCFB5DF00E20AD3 /* MediaCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FA8F5E2BCFB5DF00E20AD3 /* MediaCacheManager.swift */; };
 		94FA8F612BCFB5DF00E20AD3 /* LazyImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FA8F5F2BCFB5DF00E20AD3 /* LazyImageView.swift */; };
@@ -70,6 +71,7 @@
 		94B192A62C11930C00A89913 /* MonthPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthPicker.swift; sourceTree = "<group>"; };
 		94B5F66D2C10381D001A6DD7 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		94B5F66F2C105CC2001A6DD7 /* NavBarCustomDetent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBarCustomDetent.swift; sourceTree = "<group>"; };
+		94EC92712C129D0200006A83 /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
 		94FA8F5E2BCFB5DF00E20AD3 /* MediaCacheManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MediaCacheManager.swift; sourceTree = "<group>"; };
 		94FA8F5F2BCFB5DF00E20AD3 /* LazyImageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LazyImageView.swift; sourceTree = "<group>"; };
 		94FA8F622BCFC10100E20AD3 /* GMSPlacePhotoWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GMSPlacePhotoWrapper.swift; sourceTree = "<group>"; };
@@ -233,6 +235,7 @@
 			isa = PBXGroup;
 			children = (
 				941C8ECF2C0EB26D00325242 /* Components */,
+				94EC92712C129D0200006A83 /* ViewState.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -357,6 +360,7 @@
 				94FA8F652BCFC11100E20AD3 /* GMSPlacePhotoView.swift in Sources */,
 				941C8ED42C0EB3F600325242 /* PaaktoCell.swift in Sources */,
 				946DCF6D2C11457B00613A0E /* CustomRoundedButton.swift in Sources */,
+				94EC92722C129D0200006A83 /* ViewState.swift in Sources */,
 				9489C5A22BBB9D6600FBD9AA /* PaaktoList.swift in Sources */,
 				94FA8F632BCFC10100E20AD3 /* GMSPlacePhotoWrapper.swift in Sources */,
 				943E73C32BC7C2EC0074714B /* Router.swift in Sources */,

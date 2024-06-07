@@ -102,4 +102,25 @@ extension Date {
         return "\(Calendar.current.shortMonthSymbols[month - 1]) \(year)"
     }
     
+    /// Returns the start date of the current month.
+    var startOfMonth: Date? {
+        let calendar = Calendar.current
+        let components = calendar.dateComponents([.year, .month], from: self)
+        return calendar.date(from: components)
+    }
+
+    /// Returns the end date of the current month.
+    var endOfMonth: Date? {
+        let calendar = Calendar.current
+        guard let startOfNextMonth = calendar.date(byAdding: .month, value: 1, to: self.startOfMonth ?? self) else {
+            return nil
+        }
+        let endOfMonth = calendar.date(byAdding: .second, value: -1, to: startOfNextMonth)
+        return endOfMonth
+    }
+    
+    func isBetween(_ startDate: Date, and endDate: Date) -> Bool {
+        return self >= startDate && self <= endDate
+    }
+
 }
