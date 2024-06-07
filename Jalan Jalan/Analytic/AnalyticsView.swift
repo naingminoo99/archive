@@ -21,8 +21,8 @@ struct AnalyticsView: View {
     @State private var previousMonthDates: [Paakto] = []
     @State private var currentMonthDates: [Paakto] = []
     
-    @State private var mostVisitedCategory: DateType?
-    @State private var mostSpentCategory: DateType?
+    @State private var mostVisitedCategory: (type: DateType?, message: String)?
+    @State private var mostSpentCategory: (type: DateType?, message: String)?
     @State private var averageRating: Double?
     @State private var highestRatedPlace: Place?
     
@@ -121,10 +121,15 @@ struct AnalyticsView: View {
             // Most Visited Category Section
             Section {
                 HStack {
-                    mostVisitedCategory?.roundedTagView
+                    mostVisitedCategory?.type?.roundedTagView
                     
-                    Text(mostVisitedCategory?.label ?? "Not Enough Data")
-                        .font(.headline)
+                    VStack(alignment: .leading) {
+                        Text(mostVisitedCategory?.type?.label ?? "Not Enough Data")
+                            .font(.headline)
+                        
+                        Text("Total \(mostVisitedCategory?.message ?? "") times ")
+                            .font(.callout)
+                    }
 
                 }
             } header: {
@@ -134,9 +139,14 @@ struct AnalyticsView: View {
             // Most Spent Category Section
             Section {
                 HStack {
-                    mostSpentCategory?.roundedTagView
-                    Text(mostSpentCategory?.label ?? "Not Enough Data")
-                        .font(.headline)
+                    mostSpentCategory?.type?.roundedTagView
+                    
+                    VStack(alignment: .leading) {
+                        Text(mostSpentCategory?.type?.label ?? "Not Enough Data")
+                            .font(.headline)
+                        Text("Spent \(mostSpentCategory?.message ?? "")")
+                            .font(.callout)
+                    }
 
                 }
             } header: {
@@ -230,8 +240,8 @@ struct AnalyticsView: View {
         do {
             let fetchDescriptor = FetchDescriptor<Paakto>(predicate: predicate, sortBy: [SortDescriptor(\.date, order: .reverse)])
             currentMonthDates = try modelContext.fetch(fetchDescriptor)
-            mostVisitedCategory = currentMonthDates.mostVisitedType
-            mostSpentCategory = currentMonthDates.mostSpentCategory
+            mostVisitedCategory = currentMonthDates.mostVisitedTypeInfo
+            mostSpentCategory = currentMonthDates.mostSpentCategoryInfo
             averageRating = currentMonthDates.averageRating
             highestRatedPlace = currentMonthDates.highestRatedPlace
         } catch(let error) {
@@ -246,38 +256,56 @@ struct AnalyticsView: View {
     }
 }
 
-
 // Extension for array of Paakto to add computed properties
 extension Array where Element == Paakto {
-    
-    // Most visited type
-    var mostVisitedType: DateType? {
+
+    // Most visited type and its count
+    var mostVisitedTypeInfo: (type: DateType?, message: String) {
         let counts = self.reduce(into: [DateType: Int]()) { counts, paakto in
             counts[paakto.type, default: 0] += 1
         }
-        return counts.max { $0.value < $1.value }?.key
+        if let mostVisited = counts.max(by: { $0.value < $1.value }) {
+            return (mostVisited.key, mostVisited.value.formatted())
+        }
+        return (nil, "")
     }
-    
-    // Most spent category
-    var mostSpentCategory: DateType? {
+
+    // Most spent category and its total amount
+    var mostSpentCategoryInfo: (type: DateType?, message: String) {
         let amountFormatter = NumberFormatter()
         amountFormatter.numberStyle = .decimal
-        
+
         let amounts = self.reduce(into: [DateType: Double]()) { amounts, paakto in
             if let amount = amountFormatter.number(from: paakto.amount)?.doubleValue {
                 amounts[paakto.type, default: 0.0] += amount
             }
         }
-        return amounts.max { $0.value < $1.value }?.key
+        if let mostSpent = amounts.max(by: { $0.value < $1.value }) {
+            return (mostSpent.key, String(format: "%.2f", mostSpent.value))
+        }
+        return (nil, "")
     }
-    
+
+    // Total amount spent across all items
+    var totalAmountSpent: Double {
+        let amountFormatter = NumberFormatter()
+        amountFormatter.numberStyle = .decimal
+
+        return self.reduce(0.0) { total, paakto in
+            if let amount = amountFormatter.number(from: paakto.amount)?.doubleValue {
+                return total + amount
+            }
+            return total
+        }
+    }
+
     // Average rating
     var averageRating: Double {
         let ratings = self.compactMap { $0.rating.ratingValue }
         guard !ratings.isEmpty else { return 0.0 }
         return ratings.reduce(0, +) / Double(ratings.count)
     }
-    
+
     var averageRatingType: RatingType? {
         let ratings = self.compactMap { $0.rating.ratingValue }
         guard !ratings.isEmpty else { return nil }
@@ -290,13 +318,68 @@ extension Array where Element == Paakto {
         let ratings = self.reduce(into: [Place: [RatingType]]()) { result, paakto in
             result[paakto.place, default: []].append(paakto.rating)
         }
-        
+
         let averageRatings = ratings.mapValues { ratings -> Double in
             let ratingValues = ratings.compactMap { $0.ratingValue }
             return ratingValues.reduce(0, +) / Double(ratingValues.count)
         }
-        
+
         return averageRatings.max { $0.value < $1.value }?.key
     }
 }
 
+
+
+//// Extension for array of Paakto to add computed properties
+//extension Array where Element == Paakto {
+//    
+//    // Most visited type
+//    var mostVisitedType: DateType? {
+//        let counts = self.reduce(into: [DateType: Int]()) { counts, paakto in
+//            counts[paakto.type, default: 0] += 1
+//        }
+//        return counts.max { $0.value < $1.value }?.key
+//    }
+//    
+//    // Most spent category
+//    var mostSpentCategory: DateType? {
+//        let amountFormatter = NumberFormatter()
+//        amountFormatter.numberStyle = .decimal
+//        
+//        let amounts = self.reduce(into: [DateType: Double]()) { amounts, paakto in
+//            if let amount = amountFormatter.number(from: paakto.amount)?.doubleValue {
+//                amounts[paakto.type, default: 0.0] += amount
+//            }
+//        }
+//        return amounts.max { $0.value < $1.value }?.key
+//    }
+//    
+//    // Average rating
+//    var averageRating: Double {
+//        let ratings = self.compactMap { $0.rating.ratingValue }
+//        guard !ratings.isEmpty else { return 0.0 }
+//        return ratings.reduce(0, +) / Double(ratings.count)
+//    }
+//    
+//    var averageRatingType: RatingType? {
+//        let ratings = self.compactMap { $0.rating.ratingValue }
+//        guard !ratings.isEmpty else { return nil }
+//        let averageValue = ratings.reduce(0, +) / Double(ratings.count)
+//        return RatingType.from(value: averageValue)
+//    }
+//
+//    // Highest rated place
+//    var highestRatedPlace: Place? {
+//        let ratings = self.reduce(into: [Place: [RatingType]]()) { result, paakto in
+//            result[paakto.place, default: []].append(paakto.rating)
+//        }
+//        
+//        let averageRatings = ratings.mapValues { ratings -> Double in
+//            let ratingValues = ratings.compactMap { $0.ratingValue }
+//            return ratingValues.reduce(0, +) / Double(ratingValues.count)
+//        }
+//        
+//        return averageRatings.max { $0.value < $1.value }?.key
+//    }
+//}
+//
