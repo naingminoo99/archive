@@ -47,6 +47,17 @@ public enum DateType: CaseIterable, Codable {
             .renderingMode(.template)
             .foregroundStyle(self.foregroundColor)
     }
+    
+    public var roundedTagView: some View {
+        Image(imageName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 30, height: 30)
+            .foregroundStyle(self.foregroundColor)
+            .padding(10)
+            .background(self.backgroundColor)
+            .clipShape(.circle)
+    }
 
     public var foregroundColor: Color {
         switch self {
