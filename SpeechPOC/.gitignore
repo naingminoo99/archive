@@ -1,0 +1,6 @@
+cloud/functions/node_modules/
+cloud/functions/lib/
+*.local
+xcuserdata/
+__pycache__/
+!cloud/.secret.local
