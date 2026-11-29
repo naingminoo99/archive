@@ -1,0 +1,14 @@
+{
+  "images" : [
+    {
+      "filename" : "book-icon_4x_4x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
